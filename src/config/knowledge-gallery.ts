@@ -432,6 +432,19 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     imageSource: "openai",
   },
   {
+    slug: "lean",
+    title: "Lean",
+    summary:
+      "A programming language that is also a proof assistant — mathematics written as code, where every proof is checked by a small trusted kernel before it is accepted.",
+    systemPath:
+      "Human Knowledge/Formal Sciences/Computer Science/Software Engineering/Programming Languages/Lean",
+    breadcrumb: "Formal Sciences · Programming Languages",
+    category: "formal",
+    kind: "other",
+    thumbnail: "/Lean.webp",
+    imageSource: "first-party",
+  },
+  {
     slug: "software-modularity",
     title: "Software Modularity",
     summary:

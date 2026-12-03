@@ -229,7 +229,10 @@ export const DATA: KnowledgeNode = {
             {
               name: "Software Engineering",
               c: [
-                { name: "Programming Languages" },
+                {
+                  name: "Programming Languages",
+                  c: [{ name: "Lean" }],
+                },
                 { name: "Compilers" },
                 { name: "Software Design Patterns" },
                 { name: "Software Modularity" },

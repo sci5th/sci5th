@@ -361,6 +361,40 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
       body: "Gödel's incompleteness theorems (1931) showed that any axiom system strong enough to describe arithmetic must contain true statements it cannot prove. For ZFC specifically, some natural questions — like the Continuum Hypothesis (is there a size of infinity strictly between ℕ and ℝ?) — are independent: neither provable nor disprovable from the axioms. Set theory gave mathematics a foundation, and then showed that foundation has permanent, irreducible gaps.",
     },
   ],
+  lean: [
+    {
+      title: "1 · A language where proofs are programs",
+      body: "Lean is two things at once: a functional programming language and an interactive theorem prover. You write a mathematical statement, then write a proof of it, and Lean checks the proof line by line. If anything is wrong — a missing case, a step that does not follow — it refuses. The point is not to replace mathematicians' judgement but to remove the need to trust that a long argument has no hidden gap.",
+    },
+    {
+      title: "2 · Propositions as types",
+      body: "The trick underneath is the Curry–Howard correspondence: a statement is a type, and a proof of it is a value of that type. A proof of 'p and q' is literally a pair (a proof of p, a proof of q); a proof of 'p implies q' is a function that turns proofs of p into proofs of q. So checking a proof is the same job as type-checking a program. Lean's logic is a dependent type theory — the calculus of inductive constructions — in which types can depend on values, which is enough to express essentially all of modern mathematics.",
+    },
+    {
+      title: "3 · A small trusted kernel",
+      body: "Lean can be large and clever — elaborators, automation, user-written tactics — because none of that has to be trusted. Everything is eventually reduced to a low-level proof term and checked by a small kernel that implements only the core type theory. A bug in a tactic can stop a proof from being found, but it cannot make a false proof pass the kernel. Proofs can also be exported and re-checked by independent kernel implementations, so trust rests on a short, auditable piece of code.",
+    },
+    {
+      title: "4 · Tactics: proving interactively",
+      body: "Writing proof terms by hand is tedious, so Lean lets you build them with tactics: commands like 'intro', 'induction', 'constructor', 'simp' or 'omega' that transform the current goal. In the editor you watch the goal state update as you type — hypotheses above a turnstile (⊢), the remaining target below — until Lean reports 'No goals'. The thumbnail shows exactly this: 'constructor' splits q ∧ p into two goals, each closed by one 'exact'. Tactics are themselves written in Lean, so users can add their own automation.",
+    },
+    {
+      title: "5 · From research project to Lean 4",
+      body: "Leonardo de Moura started Lean at Microsoft Research in 2013, originally aiming at transparent proof automation. Lean 2 (2015) and Lean 3 (2017) drew in a community of mathematicians and computer scientists. Lean 4, described in 2021 by de Moura and Sebastian Ullrich, was a ground-up rewrite largely in Lean itself; it compiles to C, which makes it a fast general-purpose language as well as a prover, and it is not backward-compatible with Lean 3. Since 2023 development has been run by the non-profit Lean Focused Research Organization (FRO).",
+    },
+    {
+      title: "6 · Mathlib: mathematics as a shared codebase",
+      body: "Mathlib is Lean's community library of formalized mathematics — algebra, analysis, topology, number theory, measure theory, category theory and more — maintained like a large open-source project with code review and continuous integration. By 2026 it held well over a hundred thousand definitions and more than a quarter of a million theorems, contributed by hundreds of people. Because every result builds on checked results below it, Mathlib behaves like a single, machine-verified textbook that keeps growing.",
+    },
+    {
+      title: "7 · Landmark formalizations",
+      body: "The Liquid Tensor Experiment (completed 2022) checked a hard theorem of Peter Scholze's in condensed mathematics, at his own invitation. In 2023 Terence Tao led a formalization of the Polynomial Freiman–Ruzsa conjecture within weeks of its proof. Larger projects followed, including the formalization of the prime number theorem and an ongoing effort, led by Kevin Buzzard, toward Fermat's Last Theorem. Outside pure mathematics, Lean is used to verify software and hardware — for example cryptographic code and cloud authorization systems.",
+    },
+    {
+      title: "8 · Lean and AI",
+      body: "Because Lean gives a definite yes or no on every proof, it has become a natural partner for AI systems that generate mathematics: a model can propose proofs freely, and Lean filters out the ones that are wrong. Systems trained this way have solved olympiad problems and contributed to research-level results, with Lean as the arbiter. The broader shift is cultural as much as technical — from trusting a proof because experts read it to trusting it because a small kernel checked it. Formalization is still slow and labour-intensive, and a formal statement can still fail to say what its author intended, so human judgement about what is being proved remains essential.",
+    },
+  ],
   "model-theory": [
     {
       title: "1 · Syntax vs. semantics",
