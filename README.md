@@ -54,7 +54,7 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │               └── page.tsx        # Knowledge Gallery entry
 │   ├── components/
 │   │   ├── BackButton.tsx              # Shared back-link with history fallback
-│   │   ├── FiveDimensionsHero.tsx      # Animated landing-page hero (React, rAF)
+│   │   ├── ScienceTreeHero.tsx         # Animated landing-page hero: science tree (React, rAF)
 │   │   ├── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   │   ├── KnowledgeGallery.tsx        # Gallery index (cards + sub-navbar)
 │   │   ├── KnowledgeGalleryEntry.tsx   # Gallery entry view (hero + steps)
