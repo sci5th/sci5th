@@ -38,6 +38,7 @@
   --cat-humanities-dim: #68b893;
   --cat-professions: #c4b0e3; /* lilac — violet     · hue ~262° */
   --cat-professions-dim: #9470cc;
+  --cat-nature: #ffe3a8; /* gold — the tree's "Nature" root · matches the Home hero's Nature orb */
 
   /* Feedback */
   --feedback-error: #d98b8b;
@@ -621,6 +622,13 @@ html {
 }
 .cat-professions .km-glyph {
   color: var(--cat-professions-dim);
+}
+
+/* The "Nature" root row sits above every domain and has no category,
+   so it gets its own colour. Rows are flat siblings, so this touches
+   only the Nature row itself. */
+.km-node[data-path="Nature"] .km-label {
+  color: var(--cat-nature);
 }
 
 /* Reduced-motion courtesy */
