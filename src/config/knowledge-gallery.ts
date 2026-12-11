@@ -88,7 +88,7 @@ export interface KnowledgeGalleryEntry {
   slug: string;
   title: string;
   summary: string;
-  /** Path within System of Human Knowledge, e.g. "Human Knowledge/Formal Sciences/Systems Science/Chaos Theory". */
+  /** Path within System of Human Knowledge, e.g. "Nature/Human Knowledge/Formal Sciences/Systems Science/Chaos Theory". */
   systemPath: string;
   /** Visible breadcrumb shown on cards, derived from systemPath tail. */
   breadcrumb: string;
@@ -221,7 +221,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Human Knowledge",
     summary:
       "A map of what humans have figured out — organized into six great branches that together cover the formal, the natural, the made, the social, the interpretive, and the practical.",
-    systemPath: "Human Knowledge",
+    systemPath: "Nature/Human Knowledge",
     breadcrumb: "System of Human Knowledge",
     category: "formal",
     kind: "other",
@@ -233,7 +233,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Formal Sciences",
     summary:
       "The study of form, structure, and valid inference — the branch of knowledge whose results are established by proof rather than experiment.",
-    systemPath: "Human Knowledge/Formal Sciences",
+    systemPath: "Nature/Human Knowledge/Formal Sciences",
     breadcrumb: "Human Knowledge · Formal Sciences",
     category: "formal",
     kind: "other",
@@ -245,7 +245,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Natural Sciences",
     summary:
       "The empirical study of the physical world and the life within it — from subatomic particles to galaxies, from molecules to ecosystems.",
-    systemPath: "Human Knowledge/Natural Sciences",
+    systemPath: "Nature/Human Knowledge/Natural Sciences",
     breadcrumb: "Human Knowledge · Natural Sciences",
     category: "natural",
     kind: "other",
@@ -257,7 +257,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Applied Sciences & Technology",
     summary:
       "The branches where knowledge becomes things that work — engineering, medicine, biotech, agriculture, materials, and information technology.",
-    systemPath: "Human Knowledge/Applied Sciences & Technology",
+    systemPath: "Nature/Human Knowledge/Applied Sciences & Technology",
     breadcrumb: "Human Knowledge · Applied Sciences & Technology",
     category: "applied",
     kind: "other",
@@ -269,7 +269,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Social Sciences",
     summary:
       "The study of humans as individuals and in groups — the disciplines that try to turn something as messy as human behavior into something scientifically tractable.",
-    systemPath: "Human Knowledge/Social Sciences",
+    systemPath: "Nature/Human Knowledge/Social Sciences",
     breadcrumb: "Human Knowledge · Social Sciences",
     category: "social",
     kind: "other",
@@ -281,7 +281,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Humanities",
     summary:
       "The interpretive disciplines — the branches of knowledge that ask not what the world is made of but what it means.",
-    systemPath: "Human Knowledge/Humanities",
+    systemPath: "Nature/Human Knowledge/Humanities",
     breadcrumb: "Human Knowledge · Humanities",
     category: "humanities",
     kind: "other",
@@ -293,7 +293,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Professions & Interdisciplinary",
     summary:
       "The branches organized around practice — fields that cut across theory and are judged by whether the work actually works.",
-    systemPath: "Human Knowledge/Professions & Interdisciplinary",
+    systemPath: "Nature/Human Knowledge/Professions & Interdisciplinary",
     breadcrumb: "Human Knowledge · Professions & Interdisciplinary",
     category: "professions",
     kind: "other",
@@ -306,7 +306,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The mathematics of collections — the language and foundation on which almost all modern mathematics is built.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Mathematics/Pure Mathematics/Logic & Foundations/Set Theory",
+      "Nature/Human Knowledge/Formal Sciences/Mathematics/Pure Mathematics/Logic & Foundations/Set Theory",
     breadcrumb: "Formal Sciences · Logic & Foundations",
     category: "formal",
     kind: "theory",
@@ -319,7 +319,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The branch of mathematical logic that studies the relationship between formal languages and the mathematical structures that satisfy them — the bridge between syntax and semantics.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Mathematics/Pure Mathematics/Logic & Foundations/Model Theory",
+      "Nature/Human Knowledge/Formal Sciences/Mathematics/Pure Mathematics/Logic & Foundations/Model Theory",
     breadcrumb: "Formal Sciences · Logic & Foundations",
     category: "formal",
     kind: "theory",
@@ -332,7 +332,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The mathematics of chance — how a handful of axioms about uncertain events yield laws precise enough to predict the shape of randomness itself.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Mathematics/Applied Mathematics/Statistics & Probability/Probability Theory",
+      "Nature/Human Knowledge/Formal Sciences/Mathematics/Applied Mathematics/Statistics & Probability/Probability Theory",
     breadcrumb: "Formal Sciences · Statistics & Probability",
     category: "formal",
     kind: "theory",
@@ -346,7 +346,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The mathematics of strategic decisions — what rational players should do when their best move depends on what everyone else does.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Mathematics/Applied Mathematics/Game Theory",
+      "Nature/Human Knowledge/Formal Sciences/Mathematics/Applied Mathematics/Game Theory",
     breadcrumb: "Formal Sciences · Applied Mathematics",
     category: "formal",
     kind: "theory",
@@ -359,7 +359,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Sort by repeatedly partitioning around a pivot — the divide-and-conquer algorithm that is, in practice, the fastest general-purpose sort.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Sorting & Searching/Quicksort",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Sorting & Searching/Quicksort",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "algorithm",
@@ -372,7 +372,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Find an item in a sorted list by repeatedly halving the search range — turning a million-item lookup into about twenty comparisons.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Sorting & Searching/Binary Search",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Sorting & Searching/Binary Search",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "algorithm",
@@ -385,7 +385,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Find the shortest path from a source to every other node in a weighted graph, greedily settling the closest unvisited node each step.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Graph Algorithms/Dijkstra's Algorithm",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Algorithms & Data Structures/Graph Algorithms/Dijkstra's Algorithm",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "algorithm",
@@ -398,7 +398,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Claude Shannon's 1948 theory that made information a measurable quantity — bits, entropy, and the hard limits on compression and communication.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Information Theory",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Theoretical CS/Information Theory",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "theory",
@@ -411,7 +411,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The software layer between a computer's hardware and everything that runs on it — managing processes, memory, files, and the illusion that each program has the machine to itself.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Systems/Operating Systems",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Systems/Operating Systems",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "system",
@@ -424,7 +424,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A collection of independent computers that appears to users as a single coherent system — and the decades of theory and trade-offs required to make that illusion hold.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Systems/Distributed Systems",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Systems/Distributed Systems",
     breadcrumb: "Formal Sciences · Computer Science",
     category: "formal",
     kind: "system",
@@ -437,7 +437,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A programming language that is also a proof assistant — mathematics written as code, where every proof is checked by a small trusted kernel before it is accepted.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Software Engineering/Programming Languages/Lean",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Software Engineering/Programming Languages/Lean",
     breadcrumb: "Formal Sciences · Programming Languages",
     category: "formal",
     kind: "other",
@@ -450,7 +450,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The engineering principle of splitting a program into self-contained pieces that hide their internals and expose narrow interfaces — arguably the single most important idea in software design.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Software Engineering/Software Modularity",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Software Engineering/Software Modularity",
     breadcrumb: "Formal Sciences · Software Engineering",
     category: "formal",
     kind: "modularity",
@@ -463,7 +463,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Machine-learning models that learn the distribution of a dataset well enough to produce new samples from it — the technology behind modern image, video, audio, and text synthesis.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Deep Learning/Generative Models",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Deep Learning/Generative Models",
     breadcrumb: "Formal Sciences · Artificial Intelligence",
     category: "formal",
     kind: "model",
@@ -476,7 +476,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A classical-AI planning technique where agents choose what to do by searching backward from a goal through a library of actions — a staple of game AI and autonomous behavior.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Robotics & Embodied AI/Goal-Oriented Action Planning",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Robotics & Embodied AI/Goal-Oriented Action Planning",
     breadcrumb: "Formal Sciences · Artificial Intelligence",
     category: "formal",
     kind: "algorithm",
@@ -499,7 +499,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A hierarchical, modular way to structure agent decision-making — the dominant AI architecture in modern games and a growing standard in robotics.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Robotics & Embodied AI/Behavior Trees",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Robotics & Embodied AI/Behavior Trees",
     breadcrumb: "Formal Sciences · Artificial Intelligence",
     category: "formal",
     kind: "algorithm",
@@ -522,7 +522,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Enormous neural networks trained on broad data at scale, adaptable to a wide range of downstream tasks with minimal further training — the architectural core of the 2020s AI wave.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Foundation Models & LLMs",
+      "Nature/Human Knowledge/Formal Sciences/Computer Science/Artificial Intelligence/Foundation Models & LLMs",
     breadcrumb: "Formal Sciences · Artificial Intelligence",
     category: "formal",
     kind: "model",
@@ -535,7 +535,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A unifying framework proposing that the same structural principles — wholeness, feedback, openness, hierarchy — govern systems across biology, engineering, and the social sciences.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Systems Science/General Systems Theory",
+      "Nature/Human Knowledge/Formal Sciences/Systems Science/General Systems Theory",
     breadcrumb: "Formal Sciences · Systems Science",
     category: "formal",
     kind: "theory",
@@ -548,7 +548,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Systems composed of many interacting components whose collective behavior cannot be inferred from the parts alone — a field that cuts across physics, biology, economics, and the social sciences.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Systems Science/Complex Systems",
+      "Nature/Human Knowledge/Formal Sciences/Systems Science/Complex Systems",
     breadcrumb: "Formal Sciences · Systems Science",
     category: "formal",
     kind: "system",
@@ -561,7 +561,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Systems of many interacting agents that learn, adapt, and produce emergent behavior at the group level — from ant colonies and immune systems to economies and the internet.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Systems Science/Complex Adaptive Systems",
+      "Nature/Human Knowledge/Formal Sciences/Systems Science/Complex Adaptive Systems",
     breadcrumb: "Formal Sciences · Systems Science",
     category: "formal",
     kind: "system",
@@ -573,7 +573,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Chaos Theory",
     summary:
       "How simple deterministic rules can produce unpredictable behavior — and why that unpredictability is not randomness.",
-    systemPath: "Human Knowledge/Formal Sciences/Systems Science/Chaos Theory",
+    systemPath:
+      "Nature/Human Knowledge/Formal Sciences/Systems Science/Chaos Theory",
     breadcrumb: "Formal Sciences · Systems Science",
     category: "formal",
     kind: "theory",
@@ -586,7 +587,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The modularity principle in network science: real networks split into communities — densely connected clusters with sparse links between them — and a single number measures how cleanly.",
     systemPath:
-      "Human Knowledge/Formal Sciences/Systems Science/Network Science/Network Modularity",
+      "Nature/Human Knowledge/Formal Sciences/Systems Science/Network Science/Network Modularity",
     breadcrumb: "Formal Sciences · Systems Science",
     category: "formal",
     kind: "modularity",
@@ -599,7 +600,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Three short rules, published in 1687, that turned motion from philosophy into prediction — the foundation of classical mechanics and engineering for three centuries.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Newton's Laws of Motion",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Newton's Laws of Motion",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "law",
@@ -613,7 +614,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Every mass attracts every other with a force that falls off as the square of the distance — the law that unified falling apples and orbiting planets.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Law of Universal Gravitation",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Law of Universal Gravitation",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "law",
@@ -627,7 +628,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Certain quantities — energy, momentum, angular momentum, charge — never change in a closed system. Among the deepest and most useful principles in all of physics.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Conservation Laws (Energy, Momentum, Angular Momentum)",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Classical Mechanics/Newtonian Mechanics/Conservation Laws (Energy, Momentum, Angular Momentum)",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "law",
@@ -639,7 +640,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Quantum Mechanics",
     summary:
       "The physics of the very small — where particles behave as waves, measurement changes what's measured, and classical intuitions break down.",
-    systemPath: "Human Knowledge/Natural Sciences/Physics/Quantum Mechanics",
+    systemPath:
+      "Nature/Human Knowledge/Natural Sciences/Physics/Quantum Mechanics",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "theory",
@@ -652,7 +654,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The quantum field theory that classifies every known elementary particle and describes three of the four fundamental forces — arguably the most precisely tested theory in the history of science.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Quantum Mechanics/Quantum Field Theory/Standard Model",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Quantum Mechanics/Quantum Field Theory/Standard Model",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "model",
@@ -664,7 +666,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Laws of Thermodynamics",
     summary:
       "Four laws governing energy, heat, and entropy — they set the hard limits on every engine, refrigerator, and living cell, and point time in one direction.",
-    systemPath: "Human Knowledge/Natural Sciences/Physics/Thermodynamics",
+    systemPath:
+      "Nature/Human Knowledge/Natural Sciences/Physics/Thermodynamics",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "law",
@@ -677,7 +680,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Four equations that unified electricity, magnetism, and light into a single theory — and predicted electromagnetic waves before anyone had made one.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Electromagnetism/Maxwell's Equations",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Electromagnetism/Maxwell's Equations",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "law",
@@ -690,7 +693,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Einstein's 1905 theory: the speed of light is the same for everyone, so space and time themselves stretch and bend to keep it that way.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Relativity/Special Relativity",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Relativity/Special Relativity",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "theory",
@@ -703,7 +706,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Einstein's theory of gravity — not a force pulling on things, but the geometry of spacetime curved by mass and energy.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Relativity/General Relativity",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Relativity/General Relativity",
     breadcrumb: "Natural Sciences · Physics",
     category: "natural",
     kind: "theory",
@@ -716,7 +719,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The universe began in a hot, dense state ~13.8 billion years ago and has been expanding and cooling ever since — with the fossil light and element ratios to prove it.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Big Bang Theory",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Big Bang Theory",
     breadcrumb: "Natural Sciences · Astrophysics & Cosmology",
     category: "natural",
     kind: "theory",
@@ -729,7 +732,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The reigning model of the universe: a Big Bang followed by expansion driven by dark energy (Λ) and structured by cold dark matter — fit to the data with just six numbers.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Standard Model of Cosmology (ΛCDM)",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Standard Model of Cosmology (ΛCDM)",
     breadcrumb: "Natural Sciences · Astrophysics & Cosmology",
     category: "natural",
     kind: "model",
@@ -742,7 +745,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A region of spacetime where gravity is so strong that nothing — not even light — can escape. Predicted by general relativity, dismissed as a curiosity, now photographed and heard.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Black Hole",
+      "Nature/Human Knowledge/Natural Sciences/Physics/Astrophysics & Cosmology/Black Hole",
     breadcrumb: "Natural Sciences · Astrophysics & Cosmology",
     category: "natural",
     kind: "other",
@@ -755,7 +758,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Atomic Theory",
     summary:
       "The idea that matter is made of discrete atoms — and the two centuries of experiments that turned a philosophical guess into modern chemistry.",
-    systemPath: "Human Knowledge/Natural Sciences/Chemistry/Atomic Theory",
+    systemPath:
+      "Nature/Human Knowledge/Natural Sciences/Chemistry/Atomic Theory",
     breadcrumb: "Natural Sciences · Chemistry",
     category: "natural",
     kind: "theory",
@@ -768,7 +772,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Electrons orbit the nucleus only in fixed energy levels, jumping between them by emitting or absorbing light — the model that explained atomic spectra and seeded quantum theory.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Chemistry/Atomic Theory/Bohr Model of the Atom",
+      "Nature/Human Knowledge/Natural Sciences/Chemistry/Atomic Theory/Bohr Model of the Atom",
     breadcrumb: "Natural Sciences · Chemistry",
     category: "natural",
     kind: "model",
@@ -781,7 +785,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Matter is neither created nor destroyed in a chemical reaction — the insight that turned alchemy into quantitative chemistry.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Chemistry/Law of Conservation of Mass",
+      "Nature/Human Knowledge/Natural Sciences/Chemistry/Law of Conservation of Mass",
     breadcrumb: "Natural Sciences · Chemistry",
     category: "natural",
     kind: "law",
@@ -793,7 +797,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Periodic Law",
     summary:
       "Arrange the elements by atomic number and their properties repeat in regular cycles — the principle behind the periodic table and the predictive power of modern chemistry.",
-    systemPath: "Human Knowledge/Natural Sciences/Chemistry/Periodic Law",
+    systemPath:
+      "Nature/Human Knowledge/Natural Sciences/Chemistry/Periodic Law",
     breadcrumb: "Natural Sciences · Chemistry",
     category: "natural",
     kind: "law",
@@ -807,7 +812,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Two strands twisted around each other, paired by complementary bases — the 1953 structural model that revealed how life stores and copies its information.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Molecular Biology/DNA Double Helix",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Molecular Biology/DNA Double Helix",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "model",
@@ -820,7 +825,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "All living things are made of cells, cells are the basic unit of life, and every cell comes from a pre-existing cell — the organizing principle of biology.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Cell Biology/Cell Theory",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Cell Biology/Cell Theory",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "theory",
@@ -833,7 +838,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Mendel's three rules of heredity — discovered in a monastery pea garden, ignored for 35 years, then made the foundation of genetics.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Genetics & Genomics/Laws of Inheritance (Mendelian Genetics)",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Genetics & Genomics/Laws of Inheritance (Mendelian Genetics)",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "law",
@@ -846,7 +851,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "How heritable variation plus differential survival produces, over deep time, the complexity and diversity of all living things.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Evolutionary Biology/Theory of Evolution",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Evolutionary Biology/Theory of Evolution",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "theory",
@@ -859,7 +864,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The idea that organisms, genomes, and development are built from semi-independent units that can vary and evolve without breaking the whole — a central concept in evo-devo.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Evolutionary Biology/Biological Modularity",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Evolutionary Biology/Biological Modularity",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "modularity",
@@ -871,7 +876,8 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     title: "Ecosystems",
     summary:
       "A community of living things plus their physical environment, linked by flows of energy and cycles of matter — the fundamental unit of ecology.",
-    systemPath: "Human Knowledge/Natural Sciences/Biology/Ecology/Ecosystems",
+    systemPath:
+      "Nature/Human Knowledge/Natural Sciences/Biology/Ecology/Ecosystems",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "system",
@@ -884,7 +890,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Many diseases are caused by microscopic organisms — the theory that overturned centuries of 'bad air' and created modern medicine.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Microbiology/Germ Theory of Disease",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Microbiology/Germ Theory of Disease",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "theory",
@@ -897,7 +903,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The body's communication network — billions of neurons signaling electrically and chemically to sense, decide, and act in milliseconds.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Biology/Neuroscience/Nervous System",
+      "Nature/Human Knowledge/Natural Sciences/Biology/Neuroscience/Nervous System",
     breadcrumb: "Natural Sciences · Biology",
     category: "natural",
     kind: "system",
@@ -911,7 +917,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Earth's outer shell is broken into rigid plates drifting on a ductile mantle — the unifying theory of how continents, oceans, mountains, and earthquakes all fit together.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Earth Sciences/Geology/Plate Tectonics",
+      "Nature/Human Knowledge/Natural Sciences/Earth Sciences/Geology/Plate Tectonics",
     breadcrumb: "Natural Sciences · Earth Sciences",
     category: "natural",
     kind: "theory",
@@ -924,7 +930,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The Sun and everything gravitationally bound to it — eight planets, moons, asteroids, and comets — formed from one collapsing cloud 4.6 billion years ago.",
     systemPath:
-      "Human Knowledge/Natural Sciences/Astronomy/Planetary Science/Solar System",
+      "Nature/Human Knowledge/Natural Sciences/Astronomy/Planetary Science/Solar System",
     breadcrumb: "Natural Sciences · Astronomy",
     category: "natural",
     kind: "system",
@@ -937,7 +943,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The modularity principle in engineering: build complex products from interchangeable, independently-designed components that connect through standardized interfaces.",
     systemPath:
-      "Human Knowledge/Applied Sciences & Technology/Engineering/Mechanical Engineering/Machine Design & Manufacturing/Modular Design",
+      "Nature/Human Knowledge/Applied Sciences & Technology/Engineering/Mechanical Engineering/Machine Design & Manufacturing/Modular Design",
     breadcrumb: "Applied Sciences · Engineering",
     category: "applied",
     kind: "modularity",
@@ -950,7 +956,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A folder of plain Markdown files, linked by `[[wikilinks]]`, treated as a personal knowledge graph — the modern incarnation of Niklas Luhmann's index-card method.",
     systemPath:
-      "Human Knowledge/Applied Sciences & Technology/Information Science & Library Science/Document & File Formats as Data Structures/Office & Document Databases/Obsidian Vaults & Zettelkasten",
+      "Nature/Human Knowledge/Applied Sciences & Technology/Information Science & Library Science/Document & File Formats as Data Structures/Office & Document Databases/Obsidian Vaults & Zettelkasten",
     breadcrumb: "Applied Sciences · Information Science",
     category: "applied",
     kind: "system",
@@ -963,7 +969,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The modularity principle in economics and management: firms and whole industries decompose into loosely-coupled units coordinated through standardized interfaces rather than central control.",
     systemPath:
-      "Human Knowledge/Professions & Interdisciplinary/Business & Management/Strategy/Modular Organizations",
+      "Nature/Human Knowledge/Professions & Interdisciplinary/Business & Management/Strategy/Modular Organizations",
     breadcrumb: "Professions · Business & Management",
     category: "professions",
     kind: "modularity",
@@ -976,7 +982,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "The framework that treats the mind as an information-processing system — thoughts, memory, attention, and learning studied as computation rather than behavior.",
     systemPath:
-      "Human Knowledge/Social Sciences/Psychology/Cognitive Psychology/Cognitive Theory",
+      "Nature/Human Knowledge/Social Sciences/Psychology/Cognitive Psychology/Cognitive Theory",
     breadcrumb: "Social Sciences · Psychology",
     category: "social",
     kind: "theory",
@@ -989,7 +995,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Robert Agnew's account of why pressure turns into crime — not blocked opportunity alone, but strain that produces anger, and anger with nowhere legitimate to go.",
     systemPath:
-      "Human Knowledge/Social Sciences/Sociology/Criminology & Deviance/General Strain Theory",
+      "Nature/Human Knowledge/Social Sciences/Sociology/Criminology & Deviance/General Strain Theory",
     breadcrumb: "Social Sciences · Criminology & Deviance",
     category: "social",
     kind: "theory",
@@ -1003,7 +1009,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "Jerry Fodor's thesis that much of the mind is built from specialized, domain-specific processors — fast, automatic, encapsulated, and innate — rather than one general-purpose reasoning engine.",
     systemPath:
-      "Human Knowledge/Professions & Interdisciplinary/Cognitive Science/Philosophy of Mind/Modularity of Mind",
+      "Nature/Human Knowledge/Professions & Interdisciplinary/Cognitive Science/Philosophy of Mind/Modularity of Mind",
     breadcrumb: "Professions & Interdisciplinary · Cognitive Science",
     category: "professions",
     kind: "modularity",

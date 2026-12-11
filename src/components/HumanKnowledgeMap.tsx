@@ -11,6 +11,8 @@ import {
 } from "@heroicons/react/24/outline";
 import {
   DATA,
+  DEFAULT_OPEN_PATHS,
+  normalizeSystemPath,
   iconFor,
   type KnowledgeNode,
 } from "@/config/human-knowledge-tree";
@@ -110,7 +112,10 @@ export default function HumanKnowledgeMap() {
   const [highlightPath, setHighlightPath] = useState<string | null>(null);
   const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
   const searchParams = useSearchParams();
-  const focusParam = searchParams.get("focus");
+  // Old links (from before "Nature" became the root) start at
+  // "Human Knowledge/…"; normalize them so they still land on their row.
+  const rawFocus = searchParams.get("focus");
+  const focusParam = rawFocus ? normalizeSystemPath(rawFocus) : null;
   const handledFocusRef = useRef<string | null>(null);
   // Timer that clears the deep-link highlight. Held in a ref so it isn't
   // torn down by unrelated re-renders of the focus effect (rows is recreated
@@ -130,7 +135,7 @@ export default function HumanKnowledgeMap() {
       // If absent, fall back to the node's `o`; here we just flip the explicit entry.
       const current = prev[path];
       const explicit = current !== undefined;
-      const defaultOpen = path === "Human Knowledge" ? true : false; // only the root is open by default
+      const defaultOpen = DEFAULT_OPEN_PATHS.includes(path); // only the top rows are open by default
       const next = explicit ? !current : !defaultOpen;
       return { ...prev, [path]: next };
     });
@@ -150,8 +155,8 @@ export default function HumanKnowledgeMap() {
   }, []);
 
   const collapseAll = useCallback(() => {
-    // Keep only the root open; collapse everything else.
-    setOpenMap({ "Human Knowledge": true });
+    // Keep only the top rows (Nature, Human Knowledge) open.
+    setOpenMap(Object.fromEntries(DEFAULT_OPEN_PATHS.map((p) => [p, true])));
   }, []);
 
   const isFiltering = query.trim().length > 0;
@@ -169,8 +174,8 @@ export default function HumanKnowledgeMap() {
     if (handledFocusRef.current === focusParam) return;
 
     // Step 1 — expand ancestors of focusParam so the node becomes visible.
-    // Example: "Human Knowledge/Formal Sciences/Systems Science/Chaos Theory"
-    // → open "Human Knowledge", ".../Formal Sciences", ".../Systems Science".
+    // Example: "Nature/Human Knowledge/Formal Sciences/Systems Science/Chaos Theory"
+    // → open "Nature", ".../Human Knowledge", ".../Formal Sciences", ".../Systems Science".
     const segments = focusParam.split("/");
     const ancestors: Record<string, boolean> = {};
     for (let i = 1; i < segments.length; i += 1) {

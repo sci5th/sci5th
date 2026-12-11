@@ -10,7 +10,7 @@
 //   - c:    ordered children.
 //
 // Two-tier icon system:
-//   - DOMAIN_ICONS: the six top-level branches under "Human Knowledge".
+//   - DOMAIN_ICONS: the six top-level branches under "Nature/Human Knowledge".
 //   - FIELD_ICONS:  the named field underneath each branch. Unmatched
 //                   nodes inherit their ancestor's category color but
 //                   have no icon glyph (rendered as a "." leaf marker).
@@ -113,7 +113,7 @@ export function iconFor(name: string): IconComponent | null {
 
 // ── Tree data ────────────────────────────────────────────────────────────────
 
-export const DATA: KnowledgeNode = {
+const HUMAN_KNOWLEDGE: KnowledgeNode = {
   name: "Human Knowledge",
   o: true,
   c: [
@@ -1190,3 +1190,29 @@ export const DATA: KnowledgeNode = {
     },
   ],
 };
+
+// "Nature" sits above "Human Knowledge" as the tree's true root: human
+// knowledge is part of, and about, nature. Both rows are open by default.
+// Every path in the site therefore starts "Nature/Human Knowledge/…".
+export const DATA: KnowledgeNode = {
+  name: "Nature",
+  o: true,
+  c: [HUMAN_KNOWLEDGE],
+};
+
+/** Rows that start open, and that "Collapse" keeps open. */
+export const DEFAULT_OPEN_PATHS: readonly string[] = [
+  "Nature",
+  "Nature/Human Knowledge",
+];
+
+/**
+ * Upgrades a path written before "Nature" became the root
+ * ("Human Knowledge/…") to the current shape ("Nature/Human Knowledge/…"),
+ * so old `?focus=` links keep working. Other paths pass through unchanged.
+ */
+export function normalizeSystemPath(path: string): string {
+  return path === "Human Knowledge" || path.startsWith("Human Knowledge/")
+    ? `Nature/${path}`
+    : path;
+}

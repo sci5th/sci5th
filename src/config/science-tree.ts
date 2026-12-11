@@ -37,7 +37,7 @@ export interface ScienceNode {
   focusPath: string;
 }
 
-const HK = "Human Knowledge";
+const HK = "Nature/Human Knowledge";
 const NAT = `${HK}/Natural Sciences`;
 const CS = `${HK}/Formal Sciences/Computer Science`;
 
@@ -49,7 +49,7 @@ export const SCIENCE_NODES: readonly ScienceNode[] = [
     color: "#FFE3A8",
     size: 88,
     appear: 1.0,
-    focusPath: NAT,
+    focusPath: "Nature",
   },
   {
     key: "physics",

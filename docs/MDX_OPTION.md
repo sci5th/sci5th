@@ -78,7 +78,7 @@ const knowledgeGalleryEntry = defineCollection({
     summary: z.string().min(20).max(220),
     systemPath: z
       .string()
-      .startsWith("Human Knowledge/", "must root at the tree"),
+      .startsWith("Nature/Human Knowledge/", "must root at the tree"),
     breadcrumb: z.string().min(1),
     category: z.enum([
       "formal",
@@ -121,7 +121,7 @@ An editor adds an entry by dropping in one Markdown file.
 slug: chaos-theory
 title: Chaos Theory
 summary: How tiny initial differences can grow into wildly different futures in deterministic systems.
-systemPath: Human Knowledge/Formal Sciences/Systems Science/Chaos Theory
+systemPath: Nature/Human Knowledge/Formal Sciences/Systems Science/Chaos Theory
 breadcrumb: Systems Science · Chaos Theory
 category: formal
 kind: theory
