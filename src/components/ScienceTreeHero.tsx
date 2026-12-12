@@ -3,40 +3,59 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  CYCLE2_START,
   SCIENCE_BRANCHES,
-  SCIENCE_BRIDGE,
+  SCIENCE_BRIDGES,
+  SCIENCE_CAMERA,
   SCIENCE_CROSS_LINKS,
   SCIENCE_LAYOUTS,
   SCIENCE_NODES,
   SCIENCE_TREE_DURATION,
   humanKnowledgeHref,
+  type ScienceBridge,
+  type ScienceCycle,
   type ScienceLayout,
   type ScienceLayoutName,
   type ScienceLink,
   type ScienceNode,
-  type ScienceNodeKey,
 } from "@/config/science-tree";
 
 // ────────────────────────────────────────────────────────────────────────────
 // ScienceTreeHero — autoplay once, then hold the final frame.
-// A "science tree" that grows downward from Nature:
+//
+// Cycle 1 grows from Nature:
 //
 //   row 1                 Nature
 //   row 2        Physics  ·······  Mathematics     (· every left↔right
 //   row 3        Chemistry ······  Programming        pair is linked by
 //   row 4        Biology  ·······  Data               a coloured dotted
-//   row 5        [Human] ━━━━━━━━━ [AI]               thread)
+//   row 5        [Human]           [AI]               thread)
+//                      ╲         ╱
+//                         ●  ← Human and AI merge (mirror of Nature's split)
 //
-// Branches draw parent → child, then each node blooms in. Dotted threads
-// show cross-influences; the finale joins Human and AI. Every node is a
-// link into the Human Knowledge map (`?focus=`).
+// Cycle 1 ends the way it began, mirrored: branches from Human and AI
+// merge into one point below them. Cycle 2 grows straight out of that end
+// point (its root is an invisible anchor placed exactly there) while the
+// view glides down: New Physics, New Mathematics, … and it ends with
+//
+//   row 5        [Human] ━━ [Android] ━━ [Super AI]
+//                      ╲       │        ╱
+//                              ●   ← all three merge, like Cycle 1's end
+//                      "to be continued ..."
+//
+// (lines from Human and Super AI meet, and the Android is born there).
+// The animation plays once and holds on Cycle 2. Scrolling (wheel /
+// trackpad) or swiping over the hero moves the view back up to Cycle 1 and
+// down again; tabbing to a link in the other cycle glides the view to it.
+// Every node is a link into the Human Knowledge map (`?focus=`).
 //
 // Data (subjects, timing, links, layouts) lives in `@/config/science-tree`.
-// Two stages: a 1920×1080 "landscape" stage with side labels, and a
-// 1000×1720 "portrait" stage with labels under the nodes, picked from the
-// container's shape and contain-scaled to fit. Same visual language as
-// the earlier Five Dimensions hero (pastel orbs, soft cloud, particles, grain).
-// Reduced-motion users see the static final frame.
+// Two stages: 1920×1080 "landscape" with side labels, and 1000×1720
+// "portrait" with labels under the nodes, picked from the container's
+// shape and contain-scaled to fit. Each cycle fills one stage-sized panel
+// of a larger "world" that the camera pans across.
+// Reduced-motion users see the static final frame (Cycle 2); keyboard
+// focus still switches the view, instantly, without the glide.
 // ────────────────────────────────────────────────────────────────────────────
 
 const DURATION = SCIENCE_TREE_DURATION;
@@ -81,6 +100,7 @@ const PAGE_BG = "#2a3140";
 
 // ── Placement ───────────────────────────────────────────────────────────────
 interface PlacedNode extends ScienceNode {
+  /** World position (Cycle 2 is shifted by the layout's cycleOffset). */
   x: number;
   y: number;
   /** Visual radius (stage px). */
@@ -93,30 +113,51 @@ interface PlacedNode extends ScienceNode {
   bottom: number;
 }
 
-type Placed = Record<ScienceNodeKey, PlacedNode>;
+type Placed = Record<string, PlacedNode>;
 
 function placeNodes(layout: ScienceLayout): Placed {
-  const out = {} as Placed;
+  const out: Placed = {};
   for (const n of SCIENCE_NODES) {
-    const pos = layout.positions[n.key];
+    const pos = layout.positions[n.slot];
+    const off = n.cycle === 2 ? layout.cycleOffset : { x: 0, y: 0 };
     const r = (n.size * layout.nodeScale) / 2;
-    const below = layout.labelPlacement === "below";
-    const fontPx = (n.key === "nature" ? 26 : 21) * layout.labelFontScale;
+    const below =
+      layout.labelPlacement === "below" || pos.labelSide === "below";
+    const isRoot = n.slot === "root";
+    const fontPx = (isRoot ? 26 : 21) * layout.labelFontScale;
     const labelGap = below ? 12 * layout.labelFontScale : 22;
-    const labelBlock = below && n.label ? labelGap + fontPx * 1.3 + 12 : 0;
+    const eyebrow =
+      below && splitNew(n.label).eyebrow ? fontPx * 0.62 * 1.4 : 0;
+    const labelBlock =
+      below && n.label ? labelGap + eyebrow + fontPx * 1.3 + 12 : 0;
+    const y = pos.y + off.y;
     out[n.key] = {
       ...n,
-      x: pos.x,
-      y: pos.y,
+      x: pos.x + off.x,
+      y,
       r,
-      labelSide: below ? "below" : (pos.labelSide ?? "right"),
+      labelSide: below ? "below" : pos.labelSide === "left" ? "left" : "right",
       fontPx,
       labelGap,
-      bottom: pos.y + r + labelBlock,
+      bottom: y + r + labelBlock,
     };
   }
   return out;
 }
+
+/**
+ * "NEW PHYSICS" → eyebrow "NEW" + main "PHYSICS". Used when labels sit
+ * under nodes (phones), so long Cycle 2 names stay inside their column.
+ */
+function splitNew(label: string): { eyebrow: string | null; main: string } {
+  return label.startsWith("NEW ")
+    ? { eyebrow: "NEW", main: label.slice(4) }
+    : { eyebrow: null, main: label };
+}
+
+/** A cycle's last bridge — its ending, which the shared glow follows. */
+const bridgeOf = (cycle: ScienceCycle): ScienceBridge =>
+  SCIENCE_BRIDGES.filter((b) => b.cycle === cycle).slice(-1)[0];
 
 // ── Geometry ────────────────────────────────────────────────────────────────
 interface Pt {
@@ -347,11 +388,14 @@ function Lines({
   placed,
   width,
   height,
+  rowGap,
 }: {
   t: number;
   placed: Placed;
   width: number;
   height: number;
+  /** Root-to-first-row distance; forks merge this far below their row. */
+  rowGap: number;
 }) {
   return (
     <svg
@@ -397,7 +441,20 @@ function Lines({
       </defs>
       <Branches t={t} placed={placed} />
       <CrossLinks t={t} placed={placed} />
-      <Bridge t={t} placed={placed} />
+      {SCIENCE_BRIDGES.map((b, i) =>
+        b.shape === "fork" ? (
+          <ForkBridge
+            key={i}
+            index={i}
+            bridge={b}
+            t={t}
+            placed={placed}
+            drop={rowGap}
+          />
+        ) : (
+          <Bridge key={i} index={i} bridge={b} t={t} placed={placed} />
+        )
+      )}
     </svg>
   );
 }
@@ -543,23 +600,168 @@ function CrossLinks({ t, placed }: { t: number; placed: Placed }) {
   );
 }
 
-/** Finale: two lines grow from Human and AI and meet in the middle. */
-function Bridge({ t, placed }: { t: number; placed: Placed }) {
-  const { a: ak, b: bk, start, dur } = SCIENCE_BRIDGE;
+/**
+ * Cycle 1's ending: two branches drop from under Human and AI and merge
+ * into one point below them (the node the bridge `spawns`, which the
+ * layout places exactly there) — Nature's opening split, mirrored.
+ */
+function ForkBridge({
+  bridge,
+  index,
+  t,
+  placed,
+  drop,
+}: {
+  bridge: ScienceBridge;
+  index: number;
+  t: number;
+  placed: Placed;
+  /** Distance below a/b where the branches merge (one row-gap). */
+  drop: number;
+}) {
+  const raw = clamp((t - bridge.start) / bridge.dur, 0, 1);
+  if (raw <= 0) return null;
+  const p = easeInOutSine(raw);
+  // End point: centred between a and b, one row-gap below them (the same
+  // point the config's meetingPoint() gives for Cycle 1).
+  const A = placed[bridge.a];
+  const B = placed[bridge.b];
+  const m = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 + drop };
+  const join = bridge.start + bridge.dur;
+  const spark = interpolate(
+    [join - 0.1, join + 0.25, join + 1.6],
+    [0, 1, 0.5],
+    easeInOutSine
+  )(t);
+  return (
+    <g>
+      {[A, B, ...(bridge.also ?? []).map((k) => placed[k])].map((s, side) => {
+        const p0 = { x: s.x, y: s.y + s.r };
+        const dy = m.y - p0.y;
+        const curve: Curve = [
+          p0,
+          { x: p0.x, y: p0.y + dy * 0.6 },
+          { x: m.x, y: m.y - dy * 0.6 },
+          m,
+        ];
+        const [c0, c1, c2, c3] = curve;
+        const d = `M ${c0.x} ${c0.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${c3.x} ${c3.y}`;
+        const gradId = `tree-fork-grad-${index}-${side}`;
+        const tip = bezierAt(curve, p);
+        return (
+          <g key={side}>
+            <defs>
+              <linearGradient
+                id={gradId}
+                x1={c0.x}
+                y1={c0.y}
+                x2={c3.x}
+                y2={c3.y}
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor={s.color} stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.9" />
+              </linearGradient>
+            </defs>
+            <path
+              d={d}
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - p}
+              stroke={`url(#${gradId})`}
+              strokeWidth={8}
+              strokeLinecap="round"
+              fill="none"
+              opacity={0.25}
+              filter="url(#tree-branch-glow)"
+            />
+            <path
+              d={d}
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - p}
+              stroke={`url(#${gradId})`}
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              fill="none"
+              opacity={0.8}
+              filter="url(#tree-branch-soft)"
+            />
+            {raw < 1 && (
+              <circle
+                cx={tip.x}
+                cy={tip.y}
+                r={2.8}
+                fill="#ffffff"
+                opacity={0.9}
+              />
+            )}
+          </g>
+        );
+      })}
+      {spark > 0 && (
+        <>
+          <circle
+            cx={m.x}
+            cy={m.y}
+            r={24}
+            fill="#ffffff"
+            opacity={spark * 0.4}
+            filter="url(#tree-spark-glow)"
+          />
+          <circle cx={m.x} cy={m.y} r={4} fill="#ffffff" opacity={spark} />
+        </>
+      )}
+    </g>
+  );
+}
+
+/** Midpoint of a bridge's two lines, in world coordinates. */
+function bridgeMid(b: ScienceBridge, placed: Placed): Pt {
+  // Halfway between the two node centres — the same point the config's
+  // `meetingPoint()` uses to anchor Cycle 2's root.
+  const a = placed[b.a];
+  const c = placed[b.b];
+  return { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+}
+
+/**
+ * Two lines grow from `a` and `b` and meet in the middle with a spark.
+ * When the bridge spawns a node at its midpoint (Cycle 2's Android), the
+ * lines stop at that node's edge instead of running under it.
+ */
+function Bridge({
+  bridge,
+  index,
+  t,
+  placed,
+}: {
+  bridge: ScienceBridge;
+  index: number;
+  t: number;
+  placed: Placed;
+}) {
+  const { start, dur } = bridge;
   const raw = clamp((t - start) / dur, 0, 1);
   if (raw <= 0) return null;
   const p = easeInOutCubic(raw);
-  const a = placed[ak];
-  const b = placed[bk];
+  const a = placed[bridge.a];
+  const b = placed[bridge.b];
   const x0 = a.x + a.r + 16;
   const x1 = b.x - b.r - 16;
   const y0 = a.y;
   const y1 = b.y;
-  const mx = (x0 + x1) / 2;
-  const my = (y0 + y1) / 2;
-  const lx = x0 + (mx - x0) * p;
+  const { x: mx, y: my } = bridgeMid(bridge, placed);
+  const child = bridge.spawns ? placed[bridge.spawns] : undefined;
+  const gap =
+    child && !child.hidden && Math.hypot(child.x - mx, child.y - my) < 5
+      ? child.r + 12
+      : 0;
+  const lTarget = mx - gap;
+  const rTarget = mx + gap;
+  const lx = x0 + (lTarget - x0) * p;
   const ly = y0 + (my - y0) * p;
-  const rx = x1 - (x1 - mx) * p;
+  const rx = x1 - (x1 - rTarget) * p;
   const ry = y1 - (y1 - my) * p;
   const join = start + dur;
   const spark = interpolate(
@@ -567,6 +769,7 @@ function Bridge({ t, placed }: { t: number; placed: Placed }) {
     [0, 1, 0.45],
     easeInOutSine
   )(t);
+  const gradId = `tree-bridge-grad-${index}`;
   const seg = (
     xa: number,
     ya: number,
@@ -581,7 +784,7 @@ function Bridge({ t, placed }: { t: number; placed: Placed }) {
       y1={ya}
       x2={xb}
       y2={yb}
-      stroke="url(#tree-bridge-grad)"
+      stroke={`url(#${gradId})`}
       strokeWidth={w}
       strokeLinecap="round"
       opacity={op}
@@ -592,7 +795,7 @@ function Bridge({ t, placed }: { t: number; placed: Placed }) {
     <g>
       <defs>
         <linearGradient
-          id="tree-bridge-grad"
+          id={gradId}
           x1={x0}
           y1={y0}
           x2={x1}
@@ -600,7 +803,7 @@ function Bridge({ t, placed }: { t: number; placed: Placed }) {
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0%" stopColor={a.color} />
-          <stop offset="50%" stopColor="#ffffff" />
+          <stop offset="50%" stopColor={child?.color ?? "#ffffff"} />
           <stop offset="100%" stopColor={b.color} />
         </linearGradient>
       </defs>
@@ -624,7 +827,9 @@ function Bridge({ t, placed }: { t: number; placed: Placed }) {
             opacity={spark * 0.35}
             filter="url(#tree-spark-glow)"
           />
-          <circle cx={mx} cy={my} r={3.5} fill="#ffffff" opacity={spark} />
+          {!gap && (
+            <circle cx={mx} cy={my} r={3.5} fill="#ffffff" opacity={spark} />
+          )}
         </>
       )}
     </g>
@@ -769,13 +974,220 @@ function HumanGlyph(props: GlyphProps) {
   );
 }
 
+/**
+ * The Android: an armoured humanoid in silver — the human figure's
+ * proportions with a domed helmet and dark visor (red eye-line), shoulder
+ * plates, a chest panel with a red core light, waist seams and knee joints.
+ */
+function AndroidGlyph(props: GlyphProps) {
+  const { color, size } = props;
+  const EYE = "#FF8A8A";
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 100"
+      width={size}
+      height={size}
+      style={glyphStyle(props)}
+    >
+      <defs>
+        <linearGradient
+          id="tree-android-fill"
+          x1={50}
+          y1={4}
+          x2={50}
+          y2={96}
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="35%" stopColor={color} />
+          <stop offset="100%" stopColor={color} stopOpacity="0.75" />
+        </linearGradient>
+      </defs>
+      {/* Helmet with visor and eye-line */}
+      <path
+        d="M 41 9 Q 50 2 59 9 L 59 20 Q 50 25 41 20 Z"
+        fill="url(#tree-android-fill)"
+      />
+      <path
+        d="M 43 12 L 57 12 L 55 15.5 L 50 17 L 45 15.5 Z"
+        fill={PAGE_BG}
+        opacity={0.85}
+      />
+      <path
+        d="M 45 13.2 L 55 13.2"
+        stroke={EYE}
+        strokeWidth={1.2}
+        strokeLinecap="round"
+      />
+      {/* Body: arms, torso, legs */}
+      <g
+        fill="none"
+        stroke="url(#tree-android-fill)"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M 29 58 L 35 33" strokeWidth={7} />
+        <path d="M 71 58 L 65 33" strokeWidth={7} />
+        <path d="M 50 30 L 50 62" strokeWidth={15} />
+        <path d="M 41 93 L 46 62 L 54 62 L 59 93" strokeWidth={8} />
+      </g>
+      {/* Shoulder plates */}
+      <path
+        d="M 30 33 Q 35 26 42 29 L 40 36 Z"
+        fill="url(#tree-android-fill)"
+      />
+      <path
+        d="M 70 33 Q 65 26 58 29 L 60 36 Z"
+        fill="url(#tree-android-fill)"
+      />
+      {/* Chest panel and core light */}
+      <path
+        d="M 44 30 L 56 30 L 54 44 L 46 44 Z"
+        fill={PAGE_BG}
+        opacity={0.35}
+      />
+      <circle cx={50} cy={36} r={2.4} fill={EYE} />
+      {/* Waist seams and knee joints */}
+      <g stroke={PAGE_BG} strokeWidth={1} opacity={0.5}>
+        <line x1={44} y1={50} x2={56} y2={50} />
+        <line x1={44} y1={55} x2={56} y2={55} />
+      </g>
+      <g fill={PAGE_BG} opacity={0.5}>
+        <circle cx={43.7} cy={77} r={2.4} />
+        <circle cx={56.3} cy={77} r={2.4} />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The Super AI: a glowing core in Cycle 1's AI lavender reading
+ * "SUPER AI", with three tilted orbits of different sizes and colours
+ * (lavender, sky blue, pink). Each orbit has a fixed white dot at its own
+ * spot and a coloured dot slowly circling it.
+ */
+function SuperAiGlyph(props: GlyphProps & { t: number }) {
+  const { color, size, t } = props;
+  // Three orbits of different sizes (the longest reach past the 100-unit
+  // box; the svg overflows visibly), tilts and colours. Each has a fixed
+  // dot at its own spot (angle `dot`, degrees round the orbit) and a
+  // second dot travelling at its own speed.
+  // `rest`: where the travelling dot comes to rest when the animation ends
+  // (degrees past the fixed dot), so the two never sit side by side.
+  const orbits = [
+    { tilt: 0, rx: 54, ry: 13, color, dot: 200, speed: 0.55, rest: 150 },
+    {
+      tilt: 58,
+      rx: 48,
+      ry: 12,
+      color: "#9FD8FF",
+      dot: -28,
+      speed: 0.8,
+      rest: 200,
+    },
+    {
+      tilt: -64,
+      rx: 52,
+      ry: 10,
+      color: "#FFB8DC",
+      dot: 152,
+      speed: 1.05,
+      rest: 190,
+    },
+  ];
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 100"
+      width={size}
+      height={size}
+      style={glyphStyle(props)}
+    >
+      <defs>
+        <radialGradient id="tree-superai-fill" cx="38%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="35%" stopColor={color} />
+          <stop offset="100%" stopColor={color} stopOpacity="0.7" />
+        </radialGradient>
+      </defs>
+      {/* Orbits */}
+      {orbits.map((o, k) => {
+        const fixed = (o.dot * Math.PI) / 180;
+        const moving =
+          ((o.dot + o.rest) * Math.PI) / 180 +
+          (t - SCIENCE_TREE_DURATION) * o.speed;
+        return (
+          <g key={k} transform={`rotate(${o.tilt} 50 50)`}>
+            <ellipse
+              cx={50}
+              cy={50}
+              rx={o.rx}
+              ry={o.ry}
+              fill="none"
+              stroke={o.color}
+              strokeWidth={1.3}
+              opacity={0.9}
+            />
+            {/* Fixed dot, each at a different place on its orbit */}
+            <circle
+              cx={50 + o.rx * Math.cos(fixed)}
+              cy={50 + o.ry * Math.sin(fixed)}
+              r={2.8}
+              fill="#ffffff"
+            />
+            {/* Travelling dot in the orbit's colour */}
+            <circle
+              cx={50 + o.rx * Math.cos(moving)}
+              cy={50 + o.ry * Math.sin(moving)}
+              r={2.1}
+              fill={o.color}
+            />
+          </g>
+        );
+      })}
+      {/* Core */}
+      <circle cx={50} cy={50} r={28} fill="url(#tree-superai-fill)" />
+      <text
+        x={50}
+        y={43}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={10}
+        fontWeight={700}
+        letterSpacing={1.6}
+        fill={PAGE_BG}
+        fontFamily='var(--font-accent), Roboto, "Helvetica Neue", sans-serif'
+      >
+        SUPER
+      </text>
+      <text
+        x={50}
+        y={57}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={17}
+        fontWeight={800}
+        letterSpacing={1}
+        fill={PAGE_BG}
+        fontFamily='var(--font-accent), Roboto, "Helvetica Neue", sans-serif'
+      >
+        AI
+      </text>
+    </svg>
+  );
+}
+
 // ── Nodes ───────────────────────────────────────────────────────────────────
 function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
   const op = easeOutCubic(clamp((t - node.appear - 0.3) / 1.0, 0, 1));
   if (op <= 0 || !node.label) return null;
-  const isRoot = node.key === "nature";
+  const isRoot = node.slot === "root";
   const tracking = isRoot ? "0.38em" : "0.28em";
   const below = node.labelSide === "below";
+  const { eyebrow, main } = below
+    ? splitNew(node.label)
+    : { eyebrow: null, main: node.label };
   const text = (
     <span
       className="block text-[rgba(232,236,245,0.8)] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
@@ -789,7 +1201,21 @@ function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
         textShadow: isRoot ? "0 0 30px rgba(255, 227, 168, 0.3)" : undefined,
       }}
     >
-      {node.label}
+      {eyebrow && (
+        <span
+          className="block"
+          style={{
+            fontSize: node.fontPx * 0.62,
+            letterSpacing: "0.4em",
+            paddingLeft: "0.4em",
+            lineHeight: 1.4,
+            opacity: 0.7,
+          }}
+        >
+          {eyebrow}
+        </span>
+      )}
+      {main}
     </span>
   );
   const box = node.r * 2;
@@ -804,6 +1230,7 @@ function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
           top: box + node.labelGap,
           transform: `translate(-50%, ${slide}px)`,
           whiteSpace: "nowrap",
+          textAlign: "center",
           opacity: op,
           willChange: "opacity, transform",
         }}
@@ -905,19 +1332,23 @@ function NodeView({
   node,
   index,
   t,
+  onFocusCycle,
 }: {
   node: PlacedNode;
   index: number;
   t: number;
+  /** Keyboard focus on a node shows its cycle. */
+  onFocusCycle: (cycle: ScienceCycle) => void;
 }) {
   const reveal = easeInOutCubic(clamp((t - node.appear) / 1.2, 0, 1));
-  if (reveal <= 0) return null;
+  if (reveal <= 0 || node.hidden) return null;
 
   const pulseFreq = 0.8 + index * 0.07;
   const pulsePhase = index * 1.1;
   const pulse = 1 + Math.sin(t * pulseFreq + pulsePhase) * 0.04;
-  // Shared "the whole tree is alive" glow as Human and AI meet.
-  const join = SCIENCE_BRIDGE.start + SCIENCE_BRIDGE.dur;
+  // Shared "the whole tree is alive" glow as its cycle's bridge meets.
+  const bridge = bridgeOf(node.cycle);
+  const join = bridge.start + bridge.dur;
   const settle = interpolate(
     [join, join + 0.8, join + 1.9],
     [0, 0.07, 0],
@@ -930,7 +1361,8 @@ function NodeView({
   return (
     <Link
       href={humanKnowledgeHref(node.focusPath)}
-      aria-label={`${node.name} — open in the Human Knowledge map`}
+      aria-label={`${node.name} (cycle ${node.cycle}) — open in the Human Knowledge map`}
+      onFocus={() => onFocusCycle(node.cycle)}
       className="group absolute block rounded-full focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-blue"
       style={{
         left: node.x - node.r,
@@ -977,6 +1409,16 @@ function NodeView({
           <AiGlyph color={c} size={size} scale={s} opacity={reveal} />
         ) : node.glyph === "human" ? (
           <HumanGlyph color={c} size={size} scale={s} opacity={reveal} />
+        ) : node.glyph === "android" ? (
+          <AndroidGlyph color={c} size={size} scale={s} opacity={reveal} />
+        ) : node.glyph === "superai" ? (
+          <SuperAiGlyph
+            color={c}
+            size={size}
+            scale={s}
+            opacity={reveal}
+            t={t}
+          />
         ) : (
           <>
             <span
@@ -1011,12 +1453,60 @@ function NodeView({
             />
           </>
         )}
-        {node.key === "nature" && (
+        {node.slot === "root" && (
           <RootRing t={t} reveal={reveal} color={c} size={size} />
         )}
       </span>
       <NodeLabel node={node} t={t} />
     </Link>
+  );
+}
+
+// ── Ending caption ──────────────────────────────────────────────────────────
+/**
+ * "to be continued ..." under the point where Cycle 2's branches merge,
+ * fading in once they have met.
+ */
+function ToBeContinued({
+  t,
+  placed,
+  layout,
+}: {
+  t: number;
+  placed: Placed;
+  layout: ScienceLayout;
+}) {
+  const last = SCIENCE_BRIDGES[SCIENCE_BRIDGES.length - 1];
+  const join = last.start + last.dur;
+  const op = easeOutCubic(clamp((t - join - 0.4) / 1.4, 0, 1));
+  if (op <= 0) return null;
+  const a = placed[last.a];
+  const b = placed[last.b];
+  const drop = layout.positions.physics.y - layout.positions.root.y;
+  const x = (a.x + b.x) / 2;
+  const y = (a.y + b.y) / 2 + drop;
+  const fs = 20 * layout.labelFontScale;
+  return (
+    <span
+      style={{
+        position: "absolute",
+        left: x,
+        top: y + 26 * layout.labelFontScale,
+        transform: `translate(-50%, ${(1 - op) * 8}px)`,
+        whiteSpace: "nowrap",
+        fontSize: fs,
+        fontWeight: 300,
+        fontStyle: "italic",
+        letterSpacing: "0.3em",
+        paddingLeft: "0.3em",
+        color: "rgba(232, 236, 245, 0.75)",
+        textShadow: "0 0 24px rgba(217, 200, 255, 0.35)",
+        opacity: op,
+        pointerEvents: "none",
+      }}
+    >
+      to be continued ...
+    </span>
   );
 }
 
@@ -1033,9 +1523,24 @@ export default function ScienceTreeHero() {
   const [scale, setScale] = useState(1);
   const [layoutName, setLayoutName] = useState<ScienceLayoutName>("landscape");
   const [reducedMotion, setReducedMotion] = useState(false);
+  /** null = follow the timeline; 1 / 2 = the visitor picked a cycle. */
+  /**
+   * null = the camera follows the timeline. A number (0 = Cycle 1,
+   * 1 = Cycle 2, anything between) = the visitor has scrolled / swiped, or
+   * keyboard focus moved to a node in the other cycle.
+   */
+  const [manualCam, setManualCam] = useState<number | null>(null);
+  /** Glide (CSS transition) only for focus jumps, not while scrolling. */
+  const [camGlide, setCamGlide] = useState(false);
+  // Latest values for the wheel / touch listeners (bound once).
+  const camRef = useRef(0);
+  const timeRef = useRef(0);
+  const spanRef = useRef(1);
 
   const layout = SCIENCE_LAYOUTS[layoutName];
   const placed = useMemo(() => placeNodes(layout), [layout]);
+  const worldW = layout.width + layout.cycleOffset.x;
+  const worldH = layout.height + layout.cycleOffset.y;
 
   useEffect(() => {
     setMounted(true);
@@ -1098,10 +1603,90 @@ export default function ScienceTreeHero() {
     };
   }, [mounted, reducedMotion]);
 
+  // Camera: 0 = Cycle 1 panel, 1 = Cycle 2 panel. It follows the timeline;
+  // if keyboard focus lands on a node in the other cycle, it glides there
+  // (CSS transition) so the focused link is on screen.
+  const autoCam = easeInOutCubic(
+    clamp((time - SCIENCE_CAMERA.start) / SCIENCE_CAMERA.dur, 0, 1)
+  );
+  const cam = manualCam ?? autoCam;
+  // Keyboard focus on a node shows its cycle; only Cycle 2 nodes that have
+  // already appeared can pull the view over.
+  const pickView = (c: ScienceCycle) => {
+    if (c === 2 && time < CYCLE2_START) return;
+    setCamGlide(true);
+    setManualCam(c === 2 ? 1 : 0);
+  };
+
+  // Keep the listeners' view of the world current.
+  useEffect(() => {
+    camRef.current = cam;
+    timeRef.current = time;
+    // Screen pixels for a full Cycle 1 → Cycle 2 move.
+    spanRef.current = Math.max(
+      1,
+      Math.hypot(layout.cycleOffset.x, layout.cycleOffset.y) * scale
+    );
+  });
+
+  // Scrolling (wheel / trackpad) and swiping move the view between the two
+  // cycles once Cycle 2 has started. At either end the event is left alone,
+  // so the page itself can still scroll.
+  useEffect(() => {
+    if (!mounted) return;
+    const el = containerRef.current;
+    if (!el) return;
+    const move = (dy: number): boolean => {
+      if (timeRef.current < CYCLE2_START) return false;
+      const cur = camRef.current;
+      const next = clamp(cur + dy / spanRef.current, 0, 1);
+      if (Math.abs(next - cur) < 1e-4) return false;
+      camRef.current = next;
+      setCamGlide(false);
+      setManualCam(next);
+      return true;
+    };
+    const onWheel = (e: WheelEvent) => {
+      const dy =
+        e.deltaMode === 1
+          ? e.deltaY * 16
+          : e.deltaMode === 2
+            ? e.deltaY * el.clientHeight
+            : e.deltaY;
+      if (move(dy)) e.preventDefault();
+    };
+    let lastY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      lastY = e.touches.length === 1 ? e.touches[0].clientY : null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (lastY == null || e.touches.length !== 1) return;
+      const y = e.touches[0].clientY;
+      const dy = lastY - y;
+      lastY = y;
+      if (move(dy)) e.preventDefault();
+    };
+    const onTouchEnd = () => {
+      lastY = null;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [mounted]);
+
   return (
     <nav
       ref={containerRef}
-      aria-label="Science tree: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI. Dotted threads link every subject on the left to every subject on the right. Each subject opens in the Human Knowledge map."
+      aria-label="Science tree in two cycles. Cycle 1: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI; dotted threads link every subject on the left to every subject on the right; Human and AI merge into one point, mirroring how Nature split. Cycle 2 grows straight out of that point into New Physics, New Mathematics, New Chemistry, New Programming, New Biology and New Data, and ends with Human, Android and Super AI, which merge into one point the way Cycle 1 ended, followed by the words to be continued. Each subject opens in the Human Knowledge map."
       style={{
         position: "absolute",
         inset: 0,
@@ -1124,24 +1709,81 @@ export default function ScienceTreeHero() {
             overflow: "hidden",
           }}
         >
-          <Cloud t={time} width={layout.width} height={layout.height} />
-          {!reducedMotion && (
-            <Particles
+          {/* The world: two stage-sized panels, panned by the camera. */}
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: worldW,
+              height: worldH,
+              transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
+              transition:
+                camGlide && !reducedMotion
+                  ? "transform 1.2s cubic-bezier(0.65, 0, 0.35, 1)"
+                  : undefined,
+              willChange: "transform",
+            }}
+          >
+            {([1, 2] as const).map((c) => (
+              <div
+                key={c}
+                style={{
+                  position: "absolute",
+                  left: c === 2 ? layout.cycleOffset.x : 0,
+                  top: c === 2 ? layout.cycleOffset.y : 0,
+                  width: layout.width,
+                  height: layout.height,
+                  pointerEvents: "none",
+                }}
+              >
+                <Cloud
+                  t={c === 1 ? time : time - (CYCLE2_START - 1)}
+                  width={layout.width}
+                  height={layout.height}
+                />
+              </div>
+            ))}
+            {!reducedMotion && (
+              <Particles t={time} width={worldW} height={worldH} count={120} />
+            )}
+            <Lines
               t={time}
-              width={layout.width}
-              height={layout.height}
-              count={70}
+              placed={placed}
+              width={worldW}
+              height={worldH}
+              rowGap={layout.positions.physics.y - layout.positions.root.y}
             />
-          )}
-          <Lines
-            t={time}
-            placed={placed}
-            width={layout.width}
-            height={layout.height}
+            {SCIENCE_NODES.map((n, i) => (
+              <NodeView
+                key={n.key}
+                node={placed[n.key]}
+                index={i}
+                t={time}
+                onFocusCycle={pickView}
+              />
+            ))}
+            <ToBeContinued t={time} placed={placed} layout={layout} />
+          </div>
+          {/* Soft fade at the top edge when the view has moved down, so the
+              bottom of Cycle 1 dissolves instead of being cut off. */}
+          <div
+            aria-hidden
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              height: layout.height * 0.13,
+              background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
+              opacity: cam,
+              transition:
+                camGlide && !reducedMotion
+                  ? "opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1)"
+                  : undefined,
+              pointerEvents: "none",
+            }}
           />
-          {SCIENCE_NODES.map((n, i) => (
-            <NodeView key={n.key} node={placed[n.key]} index={i} t={time} />
-          ))}
           {!reducedMotion && <Grain t={time} />}
         </div>
       )}
