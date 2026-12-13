@@ -13,11 +13,12 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="relative flex flex-1 flex-col">
-      {/* Tagline — its own strip above the animation, so it never covers
-          the tree on any screen size. */}
-      <div className="flex justify-center px-4 pb-1 pt-4 md:px-8 md:pt-6">
+      {/* Tagline — its own compact strip above the animation, so it never
+          covers the tree on any screen size. Kept short (24 px on phones,
+          31 px on desktop) so the tree gets as much height as possible. */}
+      <div className="flex justify-center px-4 pb-1 pt-1.5 md:px-8 md:pt-[11px]">
         <p
-          className="whitespace-nowrap text-sm text-text-300 md:text-base"
+          className="whitespace-nowrap text-sm leading-none text-text-300 md:text-base md:leading-none"
           aria-label="knowledge to projects to new knowledge"
         >
           knowledge -{">"} projects -{">"} new knowledge
