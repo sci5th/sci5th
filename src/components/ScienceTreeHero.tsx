@@ -47,7 +47,7 @@ import {
 // down again. The tree is a picture only: nodes are not links.
 //
 // Data (subjects, timing, links, layouts) lives in `@/config/science-tree`.
-// Two stages: 1920×1064 "landscape" with side labels, and 1000×1354
+// Two stages: 1920×974 "landscape" with side labels, and 1000×1294
 // "portrait" with labels under the nodes, picked from the container's
 // shape and contain-scaled to fit. Each cycle fills one stage-sized panel
 // of a larger "world" that the camera pans across.
@@ -337,7 +337,9 @@ function Cloud({
         left: "50%",
         top: "50%",
         width: width * 0.85,
-        height: height * 1.05,
+        // Kept inside the stage so the glow fades out before the stage's
+        // top / bottom edges instead of being cut off by them.
+        height: height * 0.82,
         transform: `translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`,
         opacity: reveal,
         willChange: "transform, opacity",
@@ -1568,7 +1570,9 @@ export default function ScienceTreeHero() {
       layoutRef.current = name;
       const L = SCIENCE_LAYOUTS[name];
       setLayoutName(name);
-      setScale(Math.max(0.05, Math.min(w / L.width, h / L.height)));
+      // Fit the tree's width (not the whole stage) and the stage height;
+      // the stage's empty sides may be cropped by the container.
+      setScale(Math.max(0.05, Math.min(w / L.fitWidth, h / L.height)));
     };
     measure();
     const ro = new ResizeObserver(measure);

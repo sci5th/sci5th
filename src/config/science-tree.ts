@@ -458,6 +458,13 @@ export interface ScienceLayout {
   labelFontScale: number;
   /** "side": labels beside nodes; "below": labels centred under nodes. */
   labelPlacement: "side" | "below";
+  /**
+   * Width (stage units, centred) that must stay visible: the tree and its
+   * labels. The hero is scaled to fit this width and the stage height, and
+   * the empty sides of the stage may be cropped, so wide-but-short and
+   * narrow-but-tall screens don't get empty bands above and below.
+   */
+  fitWidth: number;
   positions: Record<
     ScienceSlot,
     { x: number; y: number; labelSide?: "left" | "right" | "below" }
@@ -468,18 +475,21 @@ const L_LEFT = 740;
 const L_MID = 960;
 const L_RIGHT = 1180;
 // Row gap 160 leaves one more gap below Human / AI for Cycle 1's merge point
-// (950), so the ending has the same margin at the bottom as Nature at the top.
-const L_ROWS = [150, 310, 470, 630, 790] as const;
+// (881). The empty space above Nature (top of its sphere at 37) equals the
+// space under "to be continued ..." at the end (stage height 974), so the
+// gaps logo-strip → tree and tree → footer are the same size.
+const L_ROWS = [81, 241, 401, 561, 721] as const;
 
 // Wide columns and tighter rows leave room for "NEW …" labels (stacked
 // on two lines) and the three-figure final row.
 const P_LEFT = 250;
 const P_MID = 500;
 const P_RIGHT = 750;
-// Row gap 225 and a 1354-tall stage (aspect ≈ 0.74) match the box a phone
+// Row gap 225 and a 1294-tall stage (aspect ≈ 0.77) match the box a phone
 // actually leaves between the logo strip and the footer, so the tree is
-// drawn as large as possible there. Merge point at 1245.
-const P_ROWS = [120, 345, 570, 795, 1020] as const;
+// drawn as large as possible there. Merge point at 1193. As on desktop,
+// the space above Nature equals the space under "to be continued ...".
+const P_ROWS = [68, 293, 518, 743, 968] as const;
 
 type LayoutInput = Omit<ScienceLayout, "cycleOffset">;
 
@@ -505,12 +515,11 @@ const withCycleOffset = (layout: LayoutInput): ScienceLayout => {
 const LAYOUT_INPUTS: Record<ScienceLayoutName, LayoutInput> = {
   landscape: {
     width: 1920,
-    // 1064 (not 1080) trims the empty strip under "to be continued ..."
-    // so the gap above the site footer is 20% smaller.
-    height: 1064,
+    height: 974,
     nodeScale: 1,
     labelFontScale: 1,
     labelPlacement: "side",
+    fitWidth: 1300,
     positions: {
       root: { x: L_MID, y: L_ROWS[0], labelSide: "right" },
       physics: { x: L_LEFT, y: L_ROWS[1], labelSide: "left" },
@@ -526,10 +535,11 @@ const LAYOUT_INPUTS: Record<ScienceLayoutName, LayoutInput> = {
   },
   portrait: {
     width: 1000,
-    height: 1354, // trimmed from 1360: 20% less gap above the footer
+    height: 1294,
     nodeScale: 1.2,
     labelFontScale: 1.55,
     labelPlacement: "below",
+    fitWidth: 1000,
     positions: {
       root: { x: P_MID, y: P_ROWS[0] },
       physics: { x: P_LEFT, y: P_ROWS[1] },
