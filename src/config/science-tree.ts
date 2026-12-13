@@ -19,10 +19,10 @@
 // which is derived so Cycle 2's root lands on Cycle 1's meeting point),
 // so editing a Cycle 1 subject updates both cycles.
 //
-// Kept separate from the component so editors can rename a subject,
-// retime a branch or repoint a link without touching animation code.
-// `science-tree.test.ts` checks every `focusPath` exists in the Human
-// Knowledge map and that the timeline is consistent.
+// Kept separate from the component so editors can rename a subject or
+// retime a branch without touching animation code. `science-tree.test.ts`
+// checks that the timeline and layouts are consistent. The tree is a
+// picture only: it does not link to the Human Knowledge map.
 
 export type ScienceGlyph = "ai" | "human" | "android" | "superai";
 
@@ -55,11 +55,9 @@ export interface ScienceNode {
   /** Seconds — when the node starts blooming in. */
   appear: number;
   glyph?: ScienceGlyph;
-  /** Path in the Human Knowledge map, used for `?focus=` deep links. */
-  focusPath: string;
   /**
-   * An invisible anchor: no sphere, label or link, only a point that
-   * branches grow from (Cycle 2's root, on Cycle 1's meeting point).
+   * An invisible anchor: no sphere or label, only a point that branches
+   * grow from (Cycle 2's root, on Cycle 1's meeting point).
    */
   hidden?: boolean;
 }
@@ -99,11 +97,6 @@ export interface ScienceBridge {
   shape?: "line" | "fork";
 }
 
-const HK = "Nature/Human Knowledge";
-const NAT = `${HK}/Natural Sciences`;
-const CS = `${HK}/Formal Sciences/Computer Science`;
-const AI_PATH = `${CS}/Artificial Intelligence`;
-
 // ── Cycle 1 ────────────────────────────────────────────────────────────────
 
 const CYCLE1_NODES: readonly ScienceNode[] = [
@@ -116,7 +109,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#FFE3A8",
     size: 88,
     appear: 1.0,
-    focusPath: "Nature",
   },
   {
     key: "physics",
@@ -127,7 +119,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#B8D4FF",
     size: 68,
     appear: 3.3,
-    focusPath: `${NAT}/Physics`,
   },
   {
     key: "math",
@@ -138,7 +129,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#C9B8FF",
     size: 68,
     appear: 3.5,
-    focusPath: `${HK}/Formal Sciences/Mathematics`,
   },
   {
     key: "chemistry",
@@ -149,7 +139,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#FFD4B8",
     size: 64,
     appear: 5.3,
-    focusPath: `${NAT}/Chemistry`,
   },
   {
     key: "programming",
@@ -160,7 +149,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#B8E4F5",
     size: 64,
     appear: 5.5,
-    focusPath: `${CS}/Software Engineering/Programming Languages`,
   },
   {
     key: "biology",
@@ -171,7 +159,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#B8E6D2",
     size: 64,
     appear: 7.3,
-    focusPath: `${NAT}/Biology`,
   },
   {
     key: "data",
@@ -182,7 +169,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     color: "#C2CCFF",
     size: 64,
     appear: 7.5,
-    focusPath: `${HK}/Professions & Interdisciplinary/Data Science`,
   },
   {
     key: "human",
@@ -194,7 +180,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     size: 96,
     appear: 9.3,
     glyph: "human",
-    focusPath: `${HK}/Applied Sciences & Technology/Medicine & Health Sciences/Basic Medical Sciences/Anatomy`,
   },
   {
     key: "ai",
@@ -206,7 +191,6 @@ const CYCLE1_NODES: readonly ScienceNode[] = [
     size: 84,
     appear: 9.5,
     glyph: "ai",
-    focusPath: AI_PATH,
   },
 ];
 
@@ -335,7 +319,6 @@ const CYCLE2_NODES: readonly ScienceNode[] = CYCLE1_NODES.map((n) => {
         color: "#F2DDF0",
         size: 0,
         hidden: true,
-        focusPath: `${HK}/Professions & Interdisciplinary/Cognitive Science/AI & Cognition/Human-AI Interaction`,
       };
     case "human":
       return base;
@@ -348,7 +331,6 @@ const CYCLE2_NODES: readonly ScienceNode[] = CYCLE1_NODES.map((n) => {
         // Larger than the other figures so "SUPER AI" on the core stays legible.
         size: 124,
         glyph: "superai" as const,
-        focusPath: `${AI_PATH}/AI Safety & Alignment`,
       };
     default:
       return { ...base, name: `New ${n.name}`, label: `NEW ${n.label}` };
@@ -374,7 +356,6 @@ const ANDROID: ScienceNode = {
   size: 96,
   appear: +(CYCLE2_BRIDGE.start + CYCLE2_BRIDGE.dur - 0.1).toFixed(3),
   glyph: "android",
-  focusPath: `${AI_PATH}/Robotics & Embodied AI`,
 };
 
 const mapLink = <T extends ScienceLink>(l: T): T => ({
@@ -566,8 +547,3 @@ export const SCIENCE_LAYOUTS: Record<ScienceLayoutName, ScienceLayout> = {
   landscape: withCycleOffset(LAYOUT_INPUTS.landscape),
   portrait: withCycleOffset(LAYOUT_INPUTS.portrait),
 };
-
-/** Deep link into the Human Knowledge map, highlighting `path`. */
-export function humanKnowledgeHref(path: string): string {
-  return `/human-knowledge?focus=${encodeURIComponent(path)}`;
-}

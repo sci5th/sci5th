@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CYCLE2_START,
@@ -11,7 +10,6 @@ import {
   SCIENCE_LAYOUTS,
   SCIENCE_NODES,
   SCIENCE_TREE_DURATION,
-  humanKnowledgeHref,
   type ScienceBridge,
   type ScienceCycle,
   type ScienceLayout,
@@ -46,16 +44,14 @@ import {
 // (lines from Human and Super AI meet, and the Android is born there).
 // The animation plays once and holds on Cycle 2. Scrolling (wheel /
 // trackpad) or swiping over the hero moves the view back up to Cycle 1 and
-// down again; tabbing to a link in the other cycle glides the view to it.
-// Every node is a link into the Human Knowledge map (`?focus=`).
+// down again. The tree is a picture only: nodes are not links.
 //
 // Data (subjects, timing, links, layouts) lives in `@/config/science-tree`.
 // Two stages: 1920×1080 "landscape" with side labels, and 1000×1720
 // "portrait" with labels under the nodes, picked from the container's
 // shape and contain-scaled to fit. Each cycle fills one stage-sized panel
 // of a larger "world" that the camera pans across.
-// Reduced-motion users see the static final frame (Cycle 2); keyboard
-// focus still switches the view, instantly, without the glide.
+// Reduced-motion users see the static final frame (Cycle 2).
 // ────────────────────────────────────────────────────────────────────────────
 
 const DURATION = SCIENCE_TREE_DURATION;
@@ -1196,7 +1192,7 @@ function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
     : { eyebrow: null, main: node.label };
   const text = (
     <span
-      className="block text-[rgba(232,236,245,0.8)] transition-colors duration-300 group-hover:text-white group-focus-visible:text-white motion-reduce:transition-none"
+      className="block text-[rgba(232,236,245,0.8)]"
       style={{
         fontSize: node.fontPx,
         fontWeight: isRoot ? 300 : 400,
@@ -1338,13 +1334,10 @@ function NodeView({
   node,
   index,
   t,
-  onFocusCycle,
 }: {
   node: PlacedNode;
   index: number;
   t: number;
-  /** Keyboard focus on a node shows its cycle. */
-  onFocusCycle: (cycle: ScienceCycle) => void;
 }) {
   const reveal = easeInOutCubic(clamp((t - node.appear) / 1.2, 0, 1));
   if (reveal <= 0 || node.hidden) return null;
@@ -1365,22 +1358,17 @@ function NodeView({
   const c = node.color;
 
   return (
-    <Link
-      href={humanKnowledgeHref(node.focusPath)}
-      aria-label={`${node.name} (cycle ${node.cycle}) — open in the Human Knowledge map`}
-      onFocus={() => onFocusCycle(node.cycle)}
-      className="group absolute block rounded-full focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-blue"
+    <div
+      aria-hidden
       style={{
+        position: "absolute",
         left: node.x - node.r,
         top: node.y - node.r,
         width: size,
         height: size,
       }}
     >
-      <span
-        aria-hidden
-        className="absolute inset-0 block transition-transform duration-300 ease-out group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transition-none"
-      >
+      <span aria-hidden className="absolute inset-0 block">
         {/* Wide bloom */}
         <span
           style={{
@@ -1464,7 +1452,7 @@ function NodeView({
         )}
       </span>
       <NodeLabel node={node} t={t} />
-    </Link>
+    </div>
   );
 }
 
@@ -1529,15 +1517,11 @@ export default function ScienceTreeHero() {
   const [scale, setScale] = useState(1);
   const [layoutName, setLayoutName] = useState<ScienceLayoutName>("landscape");
   const [reducedMotion, setReducedMotion] = useState(false);
-  /** null = follow the timeline; 1 / 2 = the visitor picked a cycle. */
   /**
    * null = the camera follows the timeline. A number (0 = Cycle 1,
-   * 1 = Cycle 2, anything between) = the visitor has scrolled / swiped, or
-   * keyboard focus moved to a node in the other cycle.
+   * 1 = Cycle 2, anything between) = the visitor has scrolled / swiped.
    */
   const [manualCam, setManualCam] = useState<number | null>(null);
-  /** Glide (CSS transition) only for focus jumps, not while scrolling. */
-  const [camGlide, setCamGlide] = useState(false);
   // Latest values for the wheel / touch listeners (bound once).
   const camRef = useRef(0);
   const timeRef = useRef(0);
@@ -1618,20 +1602,12 @@ export default function ScienceTreeHero() {
     };
   }, [mounted, reducedMotion]);
 
-  // Camera: 0 = Cycle 1 panel, 1 = Cycle 2 panel. It follows the timeline;
-  // if keyboard focus lands on a node in the other cycle, it glides there
-  // (CSS transition) so the focused link is on screen.
+  // Camera: 0 = Cycle 1 panel, 1 = Cycle 2 panel. It follows the timeline
+  // until the visitor scrolls / swipes.
   const autoCam = easeInOutCubic(
     clamp((time - SCIENCE_CAMERA.start) / SCIENCE_CAMERA.dur, 0, 1)
   );
   const cam = manualCam ?? autoCam;
-  // Keyboard focus on a node shows its cycle; only Cycle 2 nodes that have
-  // already appeared can pull the view over.
-  const pickView = (c: ScienceCycle) => {
-    if (c === 2 && time < CYCLE2_START) return;
-    setCamGlide(true);
-    setManualCam(c === 2 ? 1 : 0);
-  };
 
   // Keep the listeners' view of the world current.
   useEffect(() => {
@@ -1657,7 +1633,6 @@ export default function ScienceTreeHero() {
       const next = clamp(cur + dy / spanRef.current, 0, 1);
       if (Math.abs(next - cur) < 1e-4) return false;
       camRef.current = next;
-      setCamGlide(false);
       setManualCam(next);
       return true;
     };
@@ -1697,44 +1672,29 @@ export default function ScienceTreeHero() {
       lastY = y;
       if (move(dy)) e.preventDefault();
     };
-    // A drag must never end as a tap on whichever link slid under the
-    // finger: cancel the touch's click, and swallow any click that still
-    // arrives right after a drag.
-    let dragEndedAt = 0;
-    const onTouchEnd = (e: TouchEvent) => {
-      if (lastY != null) {
-        dragEndedAt = Date.now();
-        if (e.cancelable) e.preventDefault();
-      }
+    const onTouchEnd = () => {
       lastY = null;
       start = null;
-    };
-    const onClickCapture = (e: MouseEvent) => {
-      if (Date.now() - dragEndedAt < 500) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("touchstart", onTouchStart, { passive: true });
     el.addEventListener("touchmove", onTouchMove, { passive: false });
-    el.addEventListener("touchend", onTouchEnd, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
     el.addEventListener("touchcancel", onTouchEnd);
-    el.addEventListener("click", onClickCapture, true);
     return () => {
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("touchstart", onTouchStart);
       el.removeEventListener("touchmove", onTouchMove);
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
-      el.removeEventListener("click", onClickCapture, true);
     };
   }, [mounted]);
 
   return (
-    <nav
+    <div
       ref={containerRef}
-      aria-label="Science tree in two cycles. Cycle 1: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI; dotted threads link every subject on the left to every subject on the right; Human and AI merge into one point, mirroring how Nature split. Cycle 2 grows straight out of that point into New Physics, New Mathematics, New Chemistry, New Programming, New Biology and New Data, and ends with Human, Android and Super AI, which merge into one point the way Cycle 1 ended, followed by the words to be continued. Each subject opens in the Human Knowledge map."
+      role="img"
+      aria-label="Science tree in two cycles. Cycle 1: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI; dotted threads link every subject on the left to every subject on the right; Human and AI merge into one point, mirroring how Nature split. Cycle 2 grows straight out of that point into New Physics, New Mathematics, New Chemistry, New Programming, New Biology and New Data, and ends with Human, Android and Super AI, which merge into one point the way Cycle 1 ended, followed by the words to be continued."
       style={{
         position: "absolute",
         inset: 0,
@@ -1769,10 +1729,6 @@ export default function ScienceTreeHero() {
               width: worldW,
               height: worldH,
               transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
-              transition:
-                camGlide && !reducedMotion
-                  ? "transform 1.2s cubic-bezier(0.65, 0, 0.35, 1)"
-                  : undefined,
               willChange: "transform",
             }}
           >
@@ -1806,13 +1762,7 @@ export default function ScienceTreeHero() {
               rowGap={layout.positions.physics.y - layout.positions.root.y}
             />
             {SCIENCE_NODES.map((n, i) => (
-              <NodeView
-                key={n.key}
-                node={placed[n.key]}
-                index={i}
-                t={time}
-                onFocusCycle={pickView}
-              />
+              <NodeView key={n.key} node={placed[n.key]} index={i} t={time} />
             ))}
             <ToBeContinued t={time} placed={placed} layout={layout} />
           </div>
@@ -1828,15 +1778,11 @@ export default function ScienceTreeHero() {
               height: layout.height * 0.13,
               background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
               opacity: cam,
-              transition:
-                camGlide && !reducedMotion
-                  ? "opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1)"
-                  : undefined,
               pointerEvents: "none",
             }}
           />
         </div>
       )}
-    </nav>
+    </div>
   );
 }

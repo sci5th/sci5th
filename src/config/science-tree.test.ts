@@ -1,9 +1,7 @@
-// Guards the Home page Science Tree against drift: every node must
-// deep-link to a node that really exists in the Human Knowledge map,
-// and the two-cycle timeline / layouts must stay internally consistent.
+// Guards the Home page Science Tree against drift: the two-cycle
+// timeline and layouts must stay internally consistent.
 
 import { describe, it, expect } from "vitest";
-import { DATA, type KnowledgeNode } from "@/config/human-knowledge-tree";
 import {
   CYCLE2_START,
   SCIENCE_BRANCHES,
@@ -13,15 +11,9 @@ import {
   SCIENCE_LAYOUTS,
   SCIENCE_NODES,
   SCIENCE_TREE_DURATION,
-  humanKnowledgeHref,
   meetingPoint,
   toCycle2Time,
 } from "./science-tree";
-
-function allPaths(node: KnowledgeNode, parent = ""): string[] {
-  const path = parent ? `${parent}/${node.name}` : node.name;
-  return [path, ...(node.c ?? []).flatMap((c) => allPaths(c, path))];
-}
 
 const byKey = new Map(SCIENCE_NODES.map((n) => [n.key, n]));
 const ROOTS = new Set(["nature"]);
@@ -30,13 +22,6 @@ const SPAWNED = new Set(
 );
 
 describe("science tree config", () => {
-  it("links every node to an existing Human Knowledge map path", () => {
-    const paths = new Set(allPaths(DATA));
-    for (const n of SCIENCE_NODES) {
-      expect(paths.has(n.focusPath), n.focusPath).toBe(true);
-    }
-  });
-
   it("uses unique node keys", () => {
     expect(byKey.size).toBe(SCIENCE_NODES.length);
   });
@@ -187,11 +172,5 @@ describe("science tree config", () => {
         expect(p.y).toBeLessThan(layout.height);
       }
     }
-  });
-
-  it("encodes the focus path in the link", () => {
-    expect(humanKnowledgeHref("A & B/C")).toBe(
-      "/human-knowledge?focus=A%20%26%20B%2FC"
-    );
   });
 });
