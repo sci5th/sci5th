@@ -59,8 +59,13 @@ import {
 // ────────────────────────────────────────────────────────────────────────────
 
 const DURATION = SCIENCE_TREE_DURATION;
-/** Width / height below which the portrait stage is used. */
-const PORTRAIT_BELOW = 0.85;
+/**
+ * Width / height thresholds for the portrait (phone) stage, with a gap
+ * between them so small resizes (a phone's address bar showing / hiding)
+ * can't flip the layout back and forth.
+ */
+const PORTRAIT_ENTER = 0.95;
+const PORTRAIT_LEAVE = 1.05;
 
 // ── Easing ──────────────────────────────────────────────────────────────────
 const easeInOutCubic = (t: number) =>
@@ -219,6 +224,7 @@ function Grain({ t }: { t: number }) {
         opacity: 0.08,
         mixBlendMode: "overlay",
         pointerEvents: "none",
+        zIndex: 2, // above the stage, which comes later in the DOM
       }}
     >
       <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1536,6 +1542,7 @@ export default function ScienceTreeHero() {
   const camRef = useRef(0);
   const timeRef = useRef(0);
   const spanRef = useRef(1);
+  const layoutRef = useRef<ScienceLayoutName>("landscape");
 
   const layout = SCIENCE_LAYOUTS[layoutName];
   const placed = useMemo(() => placeNodes(layout), [layout]);
@@ -1565,8 +1572,16 @@ export default function ScienceTreeHero() {
     const measure = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
+      const ratio = h > 0 ? w / h : 1;
       const name: ScienceLayoutName =
-        h > 0 && w / h < PORTRAIT_BELOW ? "portrait" : "landscape";
+        layoutRef.current === "portrait"
+          ? ratio > PORTRAIT_LEAVE
+            ? "landscape"
+            : "portrait"
+          : ratio < PORTRAIT_ENTER
+            ? "portrait"
+            : "landscape";
+      layoutRef.current = name;
       const L = SCIENCE_LAYOUTS[name];
       setLayoutName(name);
       setScale(Math.max(0.05, Math.min(w / L.width, h / L.height)));
@@ -1655,31 +1670,64 @@ export default function ScienceTreeHero() {
             : e.deltaY;
       if (move(dy)) e.preventDefault();
     };
+    // Touch: only a deliberate, mostly vertical drag (past a small dead
+    // zone) moves the view, so taps and stray touches never rewind it.
     let lastY: number | null = null;
+    let start: { x: number; y: number } | null = null;
     const onTouchStart = (e: TouchEvent) => {
-      lastY = e.touches.length === 1 ? e.touches[0].clientY : null;
+      lastY = null;
+      start =
+        e.touches.length === 1
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : null;
     };
     const onTouchMove = (e: TouchEvent) => {
-      if (lastY == null || e.touches.length !== 1) return;
+      if (e.touches.length !== 1) return;
+      if (lastY == null) {
+        if (!start) return;
+        const dx = e.touches[0].clientX - start.x;
+        const dyTotal = e.touches[0].clientY - start.y;
+        if (Math.abs(dyTotal) < 24 || Math.abs(dyTotal) < Math.abs(dx) * 1.5)
+          return;
+        lastY = e.touches[0].clientY;
+        return;
+      }
       const y = e.touches[0].clientY;
       const dy = lastY - y;
       lastY = y;
       if (move(dy)) e.preventDefault();
     };
-    const onTouchEnd = () => {
+    // A drag must never end as a tap on whichever link slid under the
+    // finger: cancel the touch's click, and swallow any click that still
+    // arrives right after a drag.
+    let dragEndedAt = 0;
+    const onTouchEnd = (e: TouchEvent) => {
+      if (lastY != null) {
+        dragEndedAt = Date.now();
+        if (e.cancelable) e.preventDefault();
+      }
       lastY = null;
+      start = null;
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (Date.now() - dragEndedAt < 500) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("touchstart", onTouchStart, { passive: true });
     el.addEventListener("touchmove", onTouchMove, { passive: false });
-    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchend", onTouchEnd, { passive: false });
     el.addEventListener("touchcancel", onTouchEnd);
+    el.addEventListener("click", onClickCapture, true);
     return () => {
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("touchstart", onTouchStart);
       el.removeEventListener("touchmove", onTouchMove);
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
+      el.removeEventListener("click", onClickCapture, true);
     };
   }, [mounted]);
 
@@ -1697,6 +1745,9 @@ export default function ScienceTreeHero() {
         background: PAGE_BG,
       }}
     >
+      {/* Film grain over the whole hero box (not just the scaled stage),
+          so there is no visible seam where the stage ends. */}
+      {mounted && !reducedMotion && <Grain t={time} />}
       {mounted && (
         <div
           style={{
@@ -1784,7 +1835,6 @@ export default function ScienceTreeHero() {
               pointerEvents: "none",
             }}
           />
-          {!reducedMotion && <Grain t={time} />}
         </div>
       )}
     </nav>

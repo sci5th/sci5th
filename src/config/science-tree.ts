@@ -495,7 +495,10 @@ const L_ROWS = [150, 310, 470, 630, 790] as const;
 const P_LEFT = 250;
 const P_MID = 500;
 const P_RIGHT = 750;
-const P_ROWS = [150, 440, 730, 1020, 1310] as const; // merge point at 1600
+// Row gap 225 and a 1360-tall stage (aspect ≈ 0.74) match the box a phone
+// actually leaves between the logo strip and the footer, so the tree is
+// drawn as large as possible there. Merge point at 1245.
+const P_ROWS = [120, 345, 570, 795, 1020] as const;
 
 type LayoutInput = Omit<ScienceLayout, "cycleOffset">;
 
@@ -540,7 +543,7 @@ const LAYOUT_INPUTS: Record<ScienceLayoutName, LayoutInput> = {
   },
   portrait: {
     width: 1000,
-    height: 1720,
+    height: 1360,
     nodeScale: 1.2,
     labelFontScale: 1.55,
     labelPlacement: "below",
