@@ -47,7 +47,7 @@ import {
 // down again. The tree is a picture only: nodes are not links.
 //
 // Data (subjects, timing, links, layouts) lives in `@/config/science-tree`.
-// Two stages: 1920×1080 "landscape" with side labels, and 1000×1720
+// Two stages: 1920×1064 "landscape" with side labels, and 1000×1354
 // "portrait" with labels under the nodes, picked from the container's
 // shape and contain-scaled to fit. Each cycle fills one stage-sized panel
 // of a larger "world" that the camera pans across.

@@ -476,7 +476,7 @@ const L_ROWS = [150, 310, 470, 630, 790] as const;
 const P_LEFT = 250;
 const P_MID = 500;
 const P_RIGHT = 750;
-// Row gap 225 and a 1360-tall stage (aspect ≈ 0.74) match the box a phone
+// Row gap 225 and a 1354-tall stage (aspect ≈ 0.74) match the box a phone
 // actually leaves between the logo strip and the footer, so the tree is
 // drawn as large as possible there. Merge point at 1245.
 const P_ROWS = [120, 345, 570, 795, 1020] as const;
@@ -505,7 +505,9 @@ const withCycleOffset = (layout: LayoutInput): ScienceLayout => {
 const LAYOUT_INPUTS: Record<ScienceLayoutName, LayoutInput> = {
   landscape: {
     width: 1920,
-    height: 1080,
+    // 1064 (not 1080) trims the empty strip under "to be continued ..."
+    // so the gap above the site footer is 20% smaller.
+    height: 1064,
     nodeScale: 1,
     labelFontScale: 1,
     labelPlacement: "side",
@@ -524,7 +526,7 @@ const LAYOUT_INPUTS: Record<ScienceLayoutName, LayoutInput> = {
   },
   portrait: {
     width: 1000,
-    height: 1360,
+    height: 1354, // trimmed from 1360: 20% less gap above the footer
     nodeScale: 1.2,
     labelFontScale: 1.55,
     labelPlacement: "below",
