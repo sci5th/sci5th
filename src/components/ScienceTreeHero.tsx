@@ -60,8 +60,10 @@ const DURATION = SCIENCE_TREE_DURATION;
  * between them so small resizes (a phone's address bar showing / hiding)
  * can't flip the layout back and forth.
  */
-const PORTRAIT_ENTER = 0.95;
-const PORTRAIT_LEAVE = 1.05;
+// Up to roughly square boxes (a phone's hero between the two tagline rows
+// is about 1:1) use the phone layout; clearly wide boxes use desktop.
+const PORTRAIT_ENTER = 1.2;
+const PORTRAIT_LEAVE = 1.3;
 
 // ── Easing ──────────────────────────────────────────────────────────────────
 const easeInOutCubic = (t: number) =>
