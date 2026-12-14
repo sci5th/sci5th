@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   CYCLE2_START,
   SCIENCE_BRANCHES,
@@ -17,6 +24,14 @@ import {
   type ScienceLink,
   type ScienceNode,
 } from "@/config/science-tree";
+
+/**
+ * Light rendering for phones and tablets (coarse pointer). Blur filters and
+ * the moving film grain are what make mobile Safari run slowly and then
+ * reload the page ("A problem repeatedly occurred"). In light mode those
+ * effects are swapped for plain gradients; desktop keeps the full look.
+ */
+const LiteContext = createContext(false);
 
 // ────────────────────────────────────────────────────────────────────────────
 // ScienceTreeHero — autoplay once, then hold the final frame.
@@ -210,7 +225,7 @@ function bezierAt([p0, p1, p2, p3]: Curve, u: number): Pt {
   };
 }
 
-// ── Atmosphere: cloud, particles, grain ───────────────────────────────────
+// ── Atmosphere: cloud, grain ───────────────────────────────────
 function Grain({ t }: { t: number }) {
   const seed = Math.floor(t * 3) % 8;
   return (
@@ -241,83 +256,6 @@ function Grain({ t }: { t: number }) {
   );
 }
 
-interface Particle {
-  baseX: number;
-  baseY: number;
-  speed: number;
-  phase: number;
-  size: number;
-  opacity: number;
-  hue: number;
-}
-
-const PARTICLE_COLORS = SCIENCE_NODES.map((n) => n.color);
-
-function Particles({
-  t,
-  width,
-  height,
-  count = 70,
-}: {
-  t: number;
-  width: number;
-  height: number;
-  count?: number;
-}) {
-  const particles = useMemo<Particle[]>(() => {
-    const arr: Particle[] = [];
-    for (let i = 0; i < count; i++) {
-      const r1 = Math.sin(i * 12.9898) * 43758.5453;
-      const r2 = Math.sin(i * 78.233) * 12345.6789;
-      const r3 = Math.sin(i * 45.164) * 98765.4321;
-      const r4 = Math.sin(i * 33.77) * 55555.5;
-      arr.push({
-        baseX: width * 0.15 + (r1 - Math.floor(r1)) * width * 0.7,
-        baseY: height * 0.1 + (r2 - Math.floor(r2)) * height * 0.8,
-        speed: 0.05 + (r3 - Math.floor(r3)) * 0.15,
-        phase: (r4 - Math.floor(r4)) * Math.PI * 2,
-        size: 1 + (r1 - Math.floor(r1)) * 1.8,
-        opacity: 0.2 + (r2 - Math.floor(r2)) * 0.5,
-        hue: Math.floor((r3 - Math.floor(r3)) * PARTICLE_COLORS.length),
-      });
-    }
-    return arr;
-  }, [count, width, height]);
-
-  const fadeIn = easeOutCubic(clamp((t - 0.2) / 2.5, 0, 1));
-
-  return (
-    <div
-      aria-hidden
-      style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-    >
-      {particles.map((p, i) => {
-        const drift = Math.sin(t * p.speed + p.phase) * 14;
-        const driftY = Math.cos(t * p.speed * 0.7 + p.phase) * 10;
-        const pulse = 0.5 + 0.5 * Math.sin(t * 0.8 + p.phase);
-        const color = PARTICLE_COLORS[p.hue];
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: p.baseX + drift,
-              top: p.baseY + driftY,
-              width: p.size,
-              height: p.size,
-              borderRadius: "50%",
-              background: color,
-              opacity: p.opacity * fadeIn * (0.6 + 0.4 * pulse),
-              boxShadow: `0 0 ${p.size * 4}px ${color}`,
-              willChange: "transform, opacity",
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 function Cloud({
   t,
   width,
@@ -327,6 +265,7 @@ function Cloud({
   width: number;
   height: number;
 }) {
+  const lite = useContext(LiteContext);
   const reveal = easeInOutCubic(clamp(t / 3.5, 0, 1));
   const breathe = 1 + Math.sin(t * 0.35) * 0.015;
   const rot = Math.sin(t * 0.08) * 1.2;
@@ -344,7 +283,7 @@ function Cloud({
         height: height * 0.82,
         transform: `translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`,
         opacity: reveal,
-        willChange: "transform, opacity",
+        willChange: lite ? undefined : "transform, opacity",
         pointerEvents: "none",
       }}
     >
@@ -354,7 +293,7 @@ function Cloud({
           inset: 0,
           background:
             "radial-gradient(ellipse 40% 50% at 50% 50%, rgba(184, 212, 255, 0.18) 0%, rgba(201, 184, 255, 0.11) 35%, transparent 68%)",
-          filter: "blur(60px)",
+          filter: lite ? undefined : "blur(60px)",
         }}
       />
       <div
@@ -363,7 +302,7 @@ function Cloud({
           inset: 0,
           background:
             "radial-gradient(ellipse 26% 22% at 50% 22%, rgba(255, 227, 168, 0.13) 0%, transparent 60%)",
-          filter: "blur(50px)",
+          filter: lite ? undefined : "blur(50px)",
         }}
       />
       <div
@@ -372,7 +311,7 @@ function Cloud({
           inset: 0,
           background:
             "radial-gradient(ellipse 22% 34% at 40% 62%, rgba(184, 230, 210, 0.11) 0%, transparent 58%)",
-          filter: "blur(55px)",
+          filter: lite ? undefined : "blur(55px)",
         }}
       />
       <div
@@ -381,7 +320,7 @@ function Cloud({
           inset: 0,
           background:
             "radial-gradient(ellipse 22% 34% at 60% 62%, rgba(201, 184, 255, 0.10) 0%, transparent 58%)",
-          filter: "blur(55px)",
+          filter: lite ? undefined : "blur(55px)",
         }}
       />
     </div>
@@ -411,6 +350,11 @@ function Lines({
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
       <defs>
+        <radialGradient id="tree-soft-white">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="35%" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
         {/* Filter regions are in stage units: a perfectly flat line has a
             zero-height bounding box, which would clip a bbox-relative
             filter to nothing (the Human–AI bridge is flat). */}
@@ -466,6 +410,7 @@ function Lines({
 }
 
 function Branches({ t, placed }: { t: number; placed: Placed }) {
+  const lite = useContext(LiteContext);
   return (
     <>
       {SCIENCE_BRANCHES.map((b, i) => {
@@ -505,7 +450,7 @@ function Branches({ t, placed }: { t: number; placed: Placed }) {
               strokeLinecap="round"
               fill="none"
               opacity={0.22}
-              filter="url(#tree-branch-glow)"
+              filter={lite ? undefined : "url(#tree-branch-glow)"}
             />
             {/* Crisp branch */}
             <path
@@ -518,7 +463,7 @@ function Branches({ t, placed }: { t: number; placed: Placed }) {
               strokeLinecap="round"
               fill="none"
               opacity={0.7}
-              filter="url(#tree-branch-soft)"
+              filter={lite ? undefined : "url(#tree-branch-soft)"}
             />
             {/* Growing tip */}
             {raw < 1 && (
@@ -528,8 +473,8 @@ function Branches({ t, placed }: { t: number; placed: Placed }) {
                   cy={tip.y}
                   r={9}
                   fill={cB}
-                  opacity={0.25}
-                  filter="url(#tree-branch-glow)"
+                  opacity={lite ? 0.12 : 0.25}
+                  filter={lite ? undefined : "url(#tree-branch-glow)"}
                 />
                 <circle
                   cx={tip.x}
@@ -625,6 +570,7 @@ function ForkBridge({
   /** Distance below a/b where the branches merge (one row-gap). */
   drop: number;
 }) {
+  const lite = useContext(LiteContext);
   const raw = clamp((t - bridge.start) / bridge.dur, 0, 1);
   if (raw <= 0) return null;
   const p = easeInOutSine(raw);
@@ -679,7 +625,7 @@ function ForkBridge({
               strokeLinecap="round"
               fill="none"
               opacity={0.25}
-              filter="url(#tree-branch-glow)"
+              filter={lite ? undefined : "url(#tree-branch-glow)"}
             />
             <path
               d={d}
@@ -691,7 +637,7 @@ function ForkBridge({
               strokeLinecap="round"
               fill="none"
               opacity={0.8}
-              filter="url(#tree-branch-soft)"
+              filter={lite ? undefined : "url(#tree-branch-soft)"}
             />
             {raw < 1 && (
               <circle
@@ -711,9 +657,9 @@ function ForkBridge({
             cx={m.x}
             cy={m.y}
             r={24}
-            fill="#ffffff"
+            fill={lite ? "url(#tree-soft-white)" : "#ffffff"}
             opacity={spark * 0.4}
-            filter="url(#tree-spark-glow)"
+            filter={lite ? undefined : "url(#tree-spark-glow)"}
           />
           <circle cx={m.x} cy={m.y} r={4} fill="#ffffff" opacity={spark} />
         </>
@@ -747,6 +693,7 @@ function Bridge({
   t: number;
   placed: Placed;
 }) {
+  const lite = useContext(LiteContext);
   const { start, dur } = bridge;
   const raw = clamp((t - start) / dur, 0, 1);
   if (raw <= 0) return null;
@@ -783,7 +730,7 @@ function Bridge({
     yb: number,
     w: number,
     op: number,
-    filter: string
+    filter: string | undefined
   ) => (
     <line
       x1={xa}
@@ -813,10 +760,42 @@ function Bridge({
           <stop offset="100%" stopColor={b.color} />
         </linearGradient>
       </defs>
-      {seg(x0, y0, lx, ly, 8, 0.25, "url(#tree-branch-glow)")}
-      {seg(rx, ry, x1, y1, 8, 0.25, "url(#tree-branch-glow)")}
-      {seg(x0, y0, lx, ly, 2.2, 0.8, "url(#tree-branch-soft)")}
-      {seg(rx, ry, x1, y1, 2.2, 0.8, "url(#tree-branch-soft)")}
+      {seg(
+        x0,
+        y0,
+        lx,
+        ly,
+        8,
+        0.25,
+        lite ? undefined : "url(#tree-branch-glow)"
+      )}
+      {seg(
+        rx,
+        ry,
+        x1,
+        y1,
+        8,
+        0.25,
+        lite ? undefined : "url(#tree-branch-glow)"
+      )}
+      {seg(
+        x0,
+        y0,
+        lx,
+        ly,
+        2.2,
+        0.8,
+        lite ? undefined : "url(#tree-branch-soft)"
+      )}
+      {seg(
+        rx,
+        ry,
+        x1,
+        y1,
+        2.2,
+        0.8,
+        lite ? undefined : "url(#tree-branch-soft)"
+      )}
       {raw < 1 && (
         <>
           <circle cx={lx} cy={ly} r={2.8} fill="#ffffff" opacity={0.9} />
@@ -829,9 +808,9 @@ function Bridge({
             cx={mx}
             cy={my}
             r={22}
-            fill="#ffffff"
+            fill={lite ? "url(#tree-soft-white)" : "#ffffff"}
             opacity={spark * 0.35}
-            filter="url(#tree-spark-glow)"
+            filter={lite ? undefined : "url(#tree-spark-glow)"}
           />
           {!gap && (
             <circle cx={mx} cy={my} r={3.5} fill="#ffffff" opacity={spark} />
@@ -848,12 +827,14 @@ interface GlyphProps {
   size: number;
   scale: number;
   opacity: number;
+  lite?: boolean;
 }
 
 const glyphStyle = ({
   color,
   scale,
   opacity,
+  lite,
 }: GlyphProps): React.CSSProperties => ({
   position: "absolute",
   left: "50%",
@@ -861,7 +842,7 @@ const glyphStyle = ({
   transform: `translate(-50%, -50%) scale(${scale})`,
   opacity,
   overflow: "visible",
-  filter: `drop-shadow(0 0 10px ${color}55)`,
+  filter: lite ? undefined : `drop-shadow(0 0 10px ${color}55)`,
   pointerEvents: "none",
 });
 
@@ -1186,6 +1167,7 @@ function SuperAiGlyph(props: GlyphProps & { t: number }) {
 
 // ── Nodes ───────────────────────────────────────────────────────────────────
 function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
+  const lite = useContext(LiteContext);
   const op = easeOutCubic(clamp((t - node.appear - 0.3) / 1.0, 0, 1));
   if (op <= 0 || !node.label) return null;
   const isRoot = node.slot === "root";
@@ -1238,7 +1220,7 @@ function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
           whiteSpace: "nowrap",
           textAlign: "center",
           opacity: op,
-          willChange: "opacity, transform",
+          willChange: lite ? undefined : "opacity, transform",
         }}
       >
         {text}
@@ -1263,7 +1245,7 @@ function NodeLabel({ node, t }: { node: PlacedNode; t: number }) {
         gap: 14,
         whiteSpace: "nowrap",
         opacity: op,
-        willChange: "opacity, transform",
+        willChange: lite ? undefined : "opacity, transform",
       }}
     >
       <span
@@ -1343,6 +1325,7 @@ function NodeView({
   index: number;
   t: number;
 }) {
+  const lite = useContext(LiteContext);
   const reveal = easeInOutCubic(clamp((t - node.appear) / 1.2, 0, 1));
   if (reveal <= 0 || node.hidden) return null;
 
@@ -1383,7 +1366,7 @@ function NodeView({
             height: size * 3,
             transform: `translate(-50%, -50%) scale(${s})`,
             background: `radial-gradient(circle at 50% 50%, ${c}18 0%, ${c}0a 30%, transparent 65%)`,
-            filter: "blur(24px)",
+            filter: lite ? undefined : "blur(24px)",
             opacity: reveal * (0.4 + settle * 3),
             pointerEvents: "none",
           }}
@@ -1398,23 +1381,42 @@ function NodeView({
             height: size * 1.5,
             transform: `translate(-50%, -50%) scale(${s})`,
             background: `radial-gradient(circle at 50% 50%, ${c}55 0%, ${c}22 25%, transparent 60%)`,
-            filter: "blur(10px)",
+            filter: lite ? undefined : "blur(10px)",
             opacity: reveal * 0.55,
             pointerEvents: "none",
           }}
         />
         {node.glyph === "ai" ? (
-          <AiGlyph color={c} size={size} scale={s} opacity={reveal} />
+          <AiGlyph
+            color={c}
+            size={size}
+            scale={s}
+            opacity={reveal}
+            lite={lite}
+          />
         ) : node.glyph === "human" ? (
-          <HumanGlyph color={c} size={size} scale={s} opacity={reveal} />
+          <HumanGlyph
+            color={c}
+            size={size}
+            scale={s}
+            opacity={reveal}
+            lite={lite}
+          />
         ) : node.glyph === "android" ? (
-          <AndroidGlyph color={c} size={size} scale={s} opacity={reveal} />
+          <AndroidGlyph
+            color={c}
+            size={size}
+            scale={s}
+            opacity={reveal}
+            lite={lite}
+          />
         ) : node.glyph === "superai" ? (
           <SuperAiGlyph
             color={c}
             size={size}
             scale={s}
             opacity={reveal}
+            lite={lite}
             t={t}
           />
         ) : (
@@ -1444,7 +1446,7 @@ function NodeView({
                 borderRadius: "50%",
                 background:
                   "radial-gradient(circle, rgba(255,255,255,0.28) 0%, transparent 70%)",
-                filter: "blur(4px)",
+                filter: lite ? undefined : "blur(4px)",
                 opacity: reveal * 0.6,
                 pointerEvents: "none",
               }}
@@ -1521,6 +1523,7 @@ export default function ScienceTreeHero() {
   const [scale, setScale] = useState(1);
   const [layoutName, setLayoutName] = useState<ScienceLayoutName>("landscape");
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [lite, setLite] = useState(false);
   /**
    * null = the camera follows the timeline. A number (0 = Cycle 1,
    * 1 = Cycle 2, anything between) = the visitor has scrolled / swiped.
@@ -1539,6 +1542,11 @@ export default function ScienceTreeHero() {
 
   useEffect(() => {
     setMounted(true);
+    // Phones and tablets: touch-first screens get the light rendering.
+    setLite(
+      window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(hover: none)").matches
+    );
   }, []);
 
   // Detect prefers-reduced-motion (sync once, subscribe to changes)
@@ -1651,36 +1659,46 @@ export default function ScienceTreeHero() {
             : e.deltaY;
       if (move(dy)) e.preventDefault();
     };
-    // Touch: only a deliberate, mostly vertical drag (past a small dead
-    // zone) moves the view, so taps and stray touches never rewind it.
+    // Touch. The hero opts out of the browser's own vertical panning
+    // (touch-action below), so Android's pull-to-refresh can never start
+    // here and reload the page. Instead:
+    //  - a deliberate, mostly vertical drag (past a small dead zone) moves
+    //    the view between the cycles, so taps never rewind it;
+    //  - any vertical movement the view does not use scrolls the page,
+    //    as a normal swipe would.
     let lastY: number | null = null;
     let start: { x: number; y: number } | null = null;
+    let engaged = false;
     const onTouchStart = (e: TouchEvent) => {
-      lastY = null;
-      start =
-        e.touches.length === 1
-          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
-          : null;
+      engaged = false;
+      if (e.touches.length === 1) {
+        start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        lastY = start.y;
+      } else {
+        start = null;
+        lastY = null;
+      }
     };
     const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length !== 1) return;
-      if (lastY == null) {
-        if (!start) return;
-        const dx = e.touches[0].clientX - start.x;
-        const dyTotal = e.touches[0].clientY - start.y;
-        if (Math.abs(dyTotal) < 24 || Math.abs(dyTotal) < Math.abs(dx) * 1.5)
-          return;
-        lastY = e.touches[0].clientY;
-        return;
-      }
+      if (e.touches.length !== 1 || !start || lastY == null) return;
+      const x = e.touches[0].clientX;
       const y = e.touches[0].clientY;
       const dy = lastY - y;
       lastY = y;
-      if (move(dy)) e.preventDefault();
+      if (!engaged) {
+        const dx = x - start.x;
+        const dyTotal = y - start.y;
+        engaged =
+          Math.abs(dyTotal) >= 24 && Math.abs(dyTotal) >= Math.abs(dx) * 1.5;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (engaged && move(dy)) return;
+      if (dy !== 0) window.scrollBy(0, dy);
     };
     const onTouchEnd = () => {
       lastY = null;
       start = null;
+      engaged = false;
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -1709,85 +1727,87 @@ export default function ScienceTreeHero() {
         justifyContent: "center",
         overflow: "hidden",
         background: PAGE_BG,
+        // Vertical swipes are handled in code (see the touch listeners).
+        touchAction: "pan-x pinch-zoom",
+        overscrollBehavior: "contain",
       }}
     >
       {/* Film grain over the whole hero box (not just the scaled stage),
           so there is no visible seam where the stage ends. */}
-      {mounted && !reducedMotion && <Grain t={time} />}
+      {mounted && !reducedMotion && !lite && <Grain t={time} />}
       {mounted && (
-        <div
-          style={{
-            position: "relative",
-            width: layout.width,
-            height: layout.height,
-            transform: `scale(${scale})`,
-            transformOrigin: "center",
-            flexShrink: 0,
-            overflow: "hidden",
-          }}
-        >
-          {/* The world: two stage-sized panels, panned by the camera. */}
+        <LiteContext.Provider value={lite}>
           <div
             style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: worldW,
-              height: worldH,
-              transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
-              willChange: "transform",
+              position: "relative",
+              width: layout.width,
+              height: layout.height,
+              transform: `scale(${scale})`,
+              transformOrigin: "center",
+              flexShrink: 0,
+              overflow: "hidden",
             }}
           >
-            {([1, 2] as const).map((c) => (
-              <div
-                key={c}
-                style={{
-                  position: "absolute",
-                  left: c === 2 ? layout.cycleOffset.x : 0,
-                  top: c === 2 ? layout.cycleOffset.y : 0,
-                  width: layout.width,
-                  height: layout.height,
-                  pointerEvents: "none",
-                }}
-              >
-                <Cloud
-                  t={c === 1 ? time : time - (CYCLE2_START - 1)}
-                  width={layout.width}
-                  height={layout.height}
-                />
-              </div>
-            ))}
-            {!reducedMotion && (
-              <Particles t={time} width={worldW} height={worldH} count={120} />
-            )}
-            <Lines
-              t={time}
-              placed={placed}
-              width={worldW}
-              height={worldH}
-              rowGap={layout.positions.physics.y - layout.positions.root.y}
-            />
-            {SCIENCE_NODES.map((n, i) => (
-              <NodeView key={n.key} node={placed[n.key]} index={i} t={time} />
-            ))}
-            <ToBeContinued t={time} placed={placed} layout={layout} />
-          </div>
-          {/* Soft fade at the top edge when the view has moved down, so the
+            {/* The world: two stage-sized panels, panned by the camera. */}
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 0,
+                width: worldW,
+                height: worldH,
+                transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
+                willChange: lite ? undefined : "transform",
+              }}
+            >
+              {([1, 2] as const).map((c) => (
+                <div
+                  key={c}
+                  style={{
+                    position: "absolute",
+                    left: c === 2 ? layout.cycleOffset.x : 0,
+                    top: c === 2 ? layout.cycleOffset.y : 0,
+                    width: layout.width,
+                    height: layout.height,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <Cloud
+                    t={c === 1 ? time : time - (CYCLE2_START - 1)}
+                    width={layout.width}
+                    height={layout.height}
+                  />
+                </div>
+              ))}
+              <Lines
+                t={time}
+                placed={placed}
+                width={worldW}
+                height={worldH}
+                rowGap={layout.positions.physics.y - layout.positions.root.y}
+              />
+              {SCIENCE_NODES.map((n, i) => (
+                <NodeView key={n.key} node={placed[n.key]} index={i} t={time} />
+              ))}
+              <ToBeContinued t={time} placed={placed} layout={layout} />
+            </div>
+            {/* Soft fade at the top edge when the view has moved down, so the
               bottom of Cycle 1 dissolves instead of being cut off. */}
-          <div
-            aria-hidden
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 0,
-              height: layout.height * 0.13,
-              background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
-              opacity: cam,
-              pointerEvents: "none",
-            }}
-          />
-        </div>
+            <div
+              aria-hidden
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: 0,
+                height: layout.height * 0.13,
+                background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
+                opacity: cam,
+                pointerEvents: "none",
+              }}
+            />
+          </div>
+        </LiteContext.Provider>
       )}
     </div>
   );
