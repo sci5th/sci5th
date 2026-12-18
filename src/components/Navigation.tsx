@@ -9,10 +9,11 @@ export default function Navigation() {
   const pathname = usePathname();
 
   const links = [
-    { href: "/", label: "Home" },
-    { href: "/human-knowledge", label: "Human Knowledge" },
-    { href: "/knowledge-gallery", label: "Knowledge Gallery" },
-    { href: "/about", label: "About" },
+    { href: "/", label: "home" },
+    { href: "/human-knowledge", label: "human knowledge" },
+    { href: "/knowledge-gallery", label: "knowledge gallery" },
+    { href: "/asitime", label: "asitime" },
+    { href: "/about", label: "about" },
   ];
 
   return (

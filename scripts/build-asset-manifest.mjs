@@ -37,6 +37,8 @@ const GLOBS = [
   { dir: PUBLIC_DIR, recursive: false, ext: [".webp"] },
   // Logo SVGs + favicons referenced from brand config.
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
+  // Short videos (asitime chronology reels).
+  { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
   // Unity WebGL builds — all four manifests per game.
   {
     dir: resolve(PUBLIC_DIR, "UnityGames"),
@@ -85,7 +87,7 @@ function toPublicUrl(absPath) {
 
 const files = await collect();
 const entries = await Promise.all(
-  files.map(async (f) => [toPublicUrl(f), await hashFile(f)]),
+  files.map(async (f) => [toPublicUrl(f), await hashFile(f)])
 );
 
 const sorted = entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
@@ -99,7 +101,9 @@ const lines = [
   "// Paths not in the manifest fall through to the raw URL.",
   "",
   "export const ASSET_HASHES: Readonly<Record<string, string>> = {",
-  ...sorted.map(([url, hash]) => `  ${JSON.stringify(url)}: ${JSON.stringify(hash)},`),
+  ...sorted.map(
+    ([url, hash]) => `  ${JSON.stringify(url)}: ${JSON.stringify(hash)},`
+  ),
   "} as const;",
   "",
   "/**",
@@ -115,4 +119,6 @@ const lines = [
 ];
 
 await writeFile(OUT, lines.join("\n"), "utf8");
-console.log(`asset-manifest: ${sorted.length} files hashed → ${relative(ROOT, OUT)}`);
+console.log(
+  `asset-manifest: ${sorted.length} files hashed → ${relative(ROOT, OUT)}`
+);

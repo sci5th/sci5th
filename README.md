@@ -9,7 +9,7 @@ This website is the home of sci5th and its projects.
 - **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
 - **Language:** TypeScript (strict)
 - **Styling:** Tailwind CSS with a custom dark token set (`ink.*`, `text.*`, `brand.*`, `accent.*`)
-- **Fonts:** DM Sans + JetBrains Mono via `next/font/google`
+- **Fonts:** DM Sans, JetBrains Mono + Roboto, self-hosted in `src/app/fonts/` via `next/font/local` (OFL-1.1)
 - **Icons:** `@heroicons/react` (outline, 24px)
 - **Linting:** ESLint, Prettier
 - **Runtime:** Node.js 18+
@@ -88,6 +88,7 @@ component conventions. The site is dark-only with modest pastel accents.
 | `/human-knowledge`          | Human Knowledge — interactive folder tree of fields               |
 | `/knowledge-gallery`        | Knowledge Gallery — curated step-by-step explorations             |
 | `/knowledge-gallery/[slug]` | Knowledge Gallery entry — hero (image or Unity demo) + step cards |
+| `/asitime`                  | asitime — 12-hour clock (AI 4:00, AGI 8:00, ASI 12:00) + chronology |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure

@@ -42,6 +42,7 @@
 
   /* Feedback */
   --feedback-error: #d98b8b;
+  --accent-red: #e5484d; /* asitime: ASI dot pulses brand-pink -> red */
 
   /* Radius scale */
   --radius-sm: 6px;

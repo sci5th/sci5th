@@ -7,6 +7,9 @@
 
 export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AppliedSciences.webp": "adb369bef7",
+  "/AsiChronology-2026-12-18-1.webp": "56645df4f6",
+  "/AsiChronology-2026-12-18-reel-poster.webp": "0fc20c4f30",
+  "/AsiChronology-2026-12-18-reel.mp4": "8c2d956852",
   "/AtomicTheory.webp": "0de6dfc373",
   "/BehaviourTrees.webp": "6d0a59aadd",
   "/BigBangTheory.webp": "d688c99ed5",

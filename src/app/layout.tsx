@@ -1,24 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import { assetUrl } from "@/config/asset-manifest";
 import { BRAND } from "@/config/brand";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+// Self-hosted (Fontsource, OFL-1.1) instead of next/font/google: Next 15's
+// Google loader crashes the build when Google returns an extensionless
+// font URL (vercel/next.js#99114), and a static build shouldn't need the
+// network anyway. Same families, latin subset, weights and CSS variables.
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  style: "normal",
   display: "swap",
   variable: "--font-sans",
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetBrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  style: "normal",
   display: "swap",
   variable: "--font-mono",
 });
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["100", "300", "400"],
+const roboto = localFont({
+  src: [
+    { path: "./fonts/roboto-latin-100-normal.woff2", weight: "100" },
+    { path: "./fonts/roboto-latin-300-normal.woff2", weight: "300" },
+    { path: "./fonts/roboto-latin-400-normal.woff2", weight: "400" },
+  ],
+  style: "normal",
   display: "swap",
   variable: "--font-accent",
 });

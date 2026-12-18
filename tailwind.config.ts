@@ -41,6 +41,7 @@ const config: Config = {
           "lilac-dim": "#9470cc",
           sage: "#a3d4bd",
           "sage-dim": "#68b893",
+          red: "#e5484d",
         },
         feedback: {
           error: "#d98b8b",
@@ -54,6 +55,27 @@ const config: Config = {
         sm: "6px",
         md: "10px",
         lg: "12px",
+      },
+      keyframes: {
+        "asitime-sweep": {
+          from: { transform: "rotate(var(--asitime-from))" },
+          to: { transform: "rotate(var(--asitime-to))" },
+        },
+        "asitime-pulse": {
+          "0%, 100%": { fill: "var(--brand-pink)" },
+          "50%": { fill: "var(--accent-red)" },
+        },
+        "asitime-trail": {
+          from: { strokeDashoffset: "var(--asitime-trail-from)" },
+          to: { strokeDashoffset: "var(--asitime-trail-to)" },
+        },
+      },
+      animation: {
+        "asitime-sweep":
+          "asitime-sweep 5s cubic-bezier(0.25, 0.6, 0.25, 1) both",
+        "asitime-pulse": "asitime-pulse 2s ease-in-out infinite",
+        "asitime-trail":
+          "asitime-trail 5s cubic-bezier(0.25, 0.6, 0.25, 1) both",
       },
       boxShadow: {
         elevated:
