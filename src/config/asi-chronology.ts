@@ -27,6 +27,41 @@ export type AsiChronologyEntry = {
 // Newest first. Slides and videos are first-party artwork in /public.
 export const ASI_CHRONOLOGY: readonly AsiChronologyEntry[] = [
   {
+    date: "2026-12-19",
+    title: "AI proves new results in mathematics",
+    summary: [
+      "In mathematics, a new idea only counts when every step of its proof is checked. This week AI did that kind of work.",
+      "A team of AI agents at Google produced new proofs for problems that mathematicians had left open, in areas from number puzzles to game strategy. Human experts or a computer proof-checker confirmed the results.",
+      "AI that can prove new things is another step toward ASI.",
+    ],
+    slides: [
+      {
+        src: "/AsiChronology-2026-12-19-1.webp",
+        alt: "asitime, 19 December 2026. An AI chip sending sparks into a board of math formulas with a check mark. New math proofs found by AI, checked by experts and by computer.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiChronology-2026-12-19-reel.mp4",
+      poster: "/AsiChronology-2026-12-19-reel-poster.webp",
+      label:
+        "20-second animation with music: an AI chip sends sparks into a board where math formulas appear line by line, and two people with magnifying glasses check each line. Captions: AI found new proofs in mathematics. Experts and computers checked the proofs. AI finds the proofs. People check every step.",
+      width: 1080,
+      height: 1920,
+    },
+    sources: [
+      {
+        label: "Google Research, 18 Dec 2026",
+        url: "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+      },
+      {
+        label: "ai.info, 19 Dec 2026",
+        url: "https://ai.info/news/google-gemini-cogentic-mathematical-proof-discovery",
+      },
+    ],
+  },
+  {
     date: "2026-12-18",
     title: "AI starts finding new things by itself",
     summary: [
