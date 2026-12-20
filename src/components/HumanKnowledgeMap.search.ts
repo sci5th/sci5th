@@ -30,7 +30,7 @@ export function flatten(
   openMap: Record<string, boolean>,
   depth: number,
   parentPath: string,
-  category: string | null,
+  category: string | null
 ): FlatRow[] {
   const path = parentPath ? `${parentPath}/${node.name}` : node.name;
   const hasChildren = !!node.c?.length;
@@ -59,15 +59,24 @@ export function flatten(
 }
 
 // Filtered variant: only includes branches whose subtree matches the
-// query. Matching branches are always shown expanded so the user can
-// see exactly which descendants matched. Returns `[]` for an empty
-// query — the caller decides whether to fall back to `flatten`.
+// query. Returns `[]` for an empty query — the caller decides whether to
+// fall back to `flatten`.
+//
+// Open/closed state while searching:
+//   • a branch shown because a descendant matched starts open, so the
+//     user sees exactly which descendants matched;
+//   • a node that matches by itself but has no matching descendants
+//     starts open too, showing its children (via `flatten`), so a search
+//     for a topic also reveals what is inside it;
+//   • `openMap` (the search-mode overrides from clicks/keys) wins over
+//     both defaults, so any of these rows can be collapsed or expanded.
 export function flattenFiltered(
   node: KnowledgeNode,
   query: string,
   depth: number,
   parentPath: string,
   category: string | null,
+  openMap: Record<string, boolean> = {}
 ): FlatRow[] {
   const q = query.toLowerCase().trim();
   if (!q) return [];
@@ -81,13 +90,21 @@ export function flattenFiltered(
     for (const child of node.c!) {
       const childCategory = category ?? DOMAIN_CATEGORY[child.name] ?? null;
       childResults.push(
-        ...flattenFiltered(child, query, depth + 1, path, childCategory),
+        ...flattenFiltered(
+          child,
+          query,
+          depth + 1,
+          path,
+          childCategory,
+          openMap
+        )
       );
     }
   }
 
   if (!selfMatches && childResults.length === 0) return [];
 
+  const isOpen = hasChildren && (openMap[path] ?? true);
   const row: FlatRow = {
     node,
     depth,
@@ -95,9 +112,17 @@ export function flattenFiltered(
     path,
     category,
     hasChildren,
-    // Filtered view always shows matching branches expanded.
-    isOpen: hasChildren && childResults.length > 0,
+    isOpen,
   };
 
-  return [row, ...childResults];
+  if (!isOpen) return [row];
+  if (childResults.length > 0) return [row, ...childResults];
+
+  // Self-match with no matching descendants: show its subtree normally.
+  const rows: FlatRow[] = [row];
+  for (const child of node.c!) {
+    const childCategory = category ?? DOMAIN_CATEGORY[child.name] ?? null;
+    rows.push(...flatten(child, openMap, depth + 1, path, childCategory));
+  }
+  return rows;
 }

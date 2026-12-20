@@ -132,6 +132,34 @@ describe("flattenFiltered", () => {
     expect(paths).not.toContain("Human Knowledge/Humanities");
   });
 
+  it("opens a self-matching branch with no matching descendants to show its children", () => {
+    const rows = flattenFiltered(TREE, "mathematics", 0, "", null);
+    const math = rows.find((r) => r.path.endsWith("/Mathematics"))!;
+    expect(math.isOpen).toBe(true);
+    expect(rows.map((r) => r.path)).toEqual([
+      "Human Knowledge",
+      "Human Knowledge/Formal Sciences",
+      "Human Knowledge/Formal Sciences/Mathematics",
+      "Human Knowledge/Formal Sciences/Mathematics/Algebra",
+      "Human Knowledge/Formal Sciences/Mathematics/Geometry",
+    ]);
+  });
+
+  it("lets search-mode overrides collapse and expand rows", () => {
+    const collapsed = flattenFiltered(TREE, "mathematics", 0, "", null, {
+      "Human Knowledge/Formal Sciences/Mathematics": false,
+    });
+    expect(collapsed.map((r) => r.path)).not.toContain(
+      "Human Knowledge/Formal Sciences/Mathematics/Algebra"
+    );
+    const hidden = flattenFiltered(TREE, "logic", 0, "", null, {
+      "Human Knowledge/Formal Sciences": false,
+    });
+    expect(hidden.map((r) => r.path)).not.toContain(
+      "Human Knowledge/Formal Sciences/Logic"
+    );
+  });
+
   it("returns nothing when the query matches nothing", () => {
     expect(flattenFiltered(TREE, "kgkgkgkgkgkg", 0, "", null)).toEqual([]);
   });

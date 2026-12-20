@@ -108,6 +108,10 @@ function TreeRow({
 export default function HumanKnowledgeMap() {
   const [query, setQuery] = useState("");
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
+  // Open/closed overrides while a search is active; reset when the query changes.
+  const [filterOpenMap, setFilterOpenMap] = useState<Record<string, boolean>>(
+    {}
+  );
   const [focusIndex, setFocusIndex] = useState(0);
   const [highlightPath, setHighlightPath] = useState<string | null>(null);
   const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -161,8 +165,19 @@ export default function HumanKnowledgeMap() {
 
   const isFiltering = query.trim().length > 0;
   const rows: FlatRow[] = isFiltering
-    ? flattenFiltered(DATA, query, 0, "", null)
+    ? flattenFiltered(DATA, query, 0, "", null, filterOpenMap)
     : flatten(DATA, openMap, 0, "", null);
+
+  // In search mode, clicks and keys flip the row's current state in
+  // `filterOpenMap`; outside it they use the normal `toggle`.
+  const toggleFiltered = useCallback(
+    (path: string) => {
+      const current = rows.find((r) => r.path === path)?.isOpen ?? false;
+      setFilterOpenMap((prev) => ({ ...prev, [path]: !current }));
+    },
+    [rows]
+  );
+  const activeToggle = isFiltering ? toggleFiltered : toggle;
 
   // Deep-link support — when arriving with `?focus=<systemPath>`:
   //   1. Expand every ancestor so the target row is present in `rows`.
@@ -275,16 +290,16 @@ export default function HumanKnowledgeMap() {
           break;
         case "ArrowRight":
           e.preventDefault();
-          if (row.hasChildren && !row.isOpen && !isFiltering) {
-            toggle(row.path);
+          if (row.hasChildren && !row.isOpen) {
+            activeToggle(row.path);
           } else if (row.hasChildren && row.isOpen) {
             moveFocus(1);
           }
           break;
         case "ArrowLeft":
           e.preventDefault();
-          if (row.hasChildren && row.isOpen && !isFiltering) {
-            toggle(row.path);
+          if (row.hasChildren && row.isOpen) {
+            activeToggle(row.path);
           } else if (row.depth > 0) {
             // Focus parent
             const parentIndex = rows.findIndex(
@@ -298,9 +313,9 @@ export default function HumanKnowledgeMap() {
           break;
         case "Enter":
         case " ":
-          if (row.hasChildren && !isFiltering) {
+          if (row.hasChildren) {
             e.preventDefault();
-            toggle(row.path);
+            activeToggle(row.path);
           }
           break;
         case "Home":
@@ -315,7 +330,7 @@ export default function HumanKnowledgeMap() {
           break;
       }
     },
-    [rows, focusIndex, moveFocus, toggle, isFiltering]
+    [rows, focusIndex, moveFocus, activeToggle]
   );
 
   return (
@@ -332,7 +347,10 @@ export default function HumanKnowledgeMap() {
             placeholder="Search..."
             aria-label="Search the knowledge tree"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setFilterOpenMap({});
+            }}
           />
           {query && (
             <button
@@ -428,7 +446,7 @@ export default function HumanKnowledgeMap() {
                 index={i}
                 focusIndex={focusIndex}
                 size={rows.length}
-                onToggle={toggle}
+                onToggle={activeToggle}
                 onFocus={setFocusIndex}
                 registerRef={registerRef}
                 highlighted={highlightPath === row.path}
