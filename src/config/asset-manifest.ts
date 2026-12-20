@@ -51,6 +51,7 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/LawsOfInheritance.webp": "70576a55eb",
   "/LawsOfThermodynamics.webp": "a001f01bfc",
   "/Lean.webp": "20d8cd3ead",
+  "/LearningTheory.webp": "c74678a4fb",
   "/MaxwellsEquations.webp": "41f007d0eb",
   "/ModelTheory.webp": "96dc556d21",
   "/ModularDesign.webp": "6da70d4ec2",

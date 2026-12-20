@@ -1589,6 +1589,40 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
       body: "The core chain has held up reasonably well: strain predicts negative emotion, and anger in particular predicts aggression and other offending. The conditioning factors have fared worse \u2014 the statistical interaction effects the theory predicts are notoriously hard to detect, and results have been inconsistent, though better measurement of subjective (rather than objective) strain has helped. The theory has been extended to gender (Broidy and Agnew, 1997, on why women experience comparable strain but offend far less), and to the macro level in a version explaining community differences in crime rates. Its standing critique remains breadth: a theory that can accommodate almost any adverse experience is hard to falsify. Read the mini-game accordingly \u2014 it dramatizes the mechanism cleanly, and the buffers there matter far more than the real-world evidence says they do.",
     },
   ],
+  "learning-theory": [
+    {
+      title: "1 · What a learning theory tries to explain",
+      body: "A learning theory is an account of how people come to know or do something they could not before — what changes inside the learner, and what conditions make that change happen. Teachers, trainers, software designers, and parents all act on some theory of learning, whether they name it or not. Over the past century several schools have grown up, each putting a different part of the process at the centre: behaviour, the mind's processing, the learner's own building, other people, or networks.",
+    },
+    {
+      title: "2 · Behaviourism: learning as changed behaviour",
+      body: "The first scientific school studied only what could be observed. Ivan Pavlov showed around 1900 that dogs learn to link a signal with food (classical conditioning). Edward Thorndike's law of effect held that actions followed by satisfying results tend to be repeated. John Watson's 1913 manifesto made behaviour the whole subject of psychology, and B. F. Skinner developed operant conditioning: behaviour is shaped by reinforcement. Behaviourism gave education small steps, immediate feedback, and practice — and Skinner's teaching machines of the 1950s.",
+    },
+    {
+      title: "3 · Cognitivism: the mind as an information processor",
+      body: "From the 1950s the cognitive revolution opened the black box behaviourism had ignored. Learning came to be seen as information processing: attention selects what enters, working memory holds a few items at once — George Miller's 1956 paper put the span at about seven — and long-term memory stores organised knowledge in schemas. Richard Atkinson and Richard Shiffrin's 1968 multi-store model and John Sweller's cognitive load theory (1988) turned this into practical advice: do not overload working memory, and build well-organised knowledge.",
+    },
+    {
+      title: "4 · Constructivism: learners build their own understanding",
+      body: "Jean Piaget and Lev Vygotsky shifted attention to the learner as an active builder. New ideas are fitted onto, and sometimes force changes in, what the learner already understands; and much of that building happens with other people's help, inside what Vygotsky called the zone of proximal development. Constructivism shaped inquiry, project-based, and discussion-rich teaching. It has its own entry in the Gallery.",
+    },
+    {
+      title: "5 · Social learning: watching others",
+      body: "Albert Bandura showed that people learn a great deal without doing anything themselves — by observing others and what happens to them. In his Bobo doll studies of the early 1960s, children who watched an adult hit an inflatable doll were more likely to do the same. His social learning theory (1977) added that observation works through attention, memory, ability, and motivation, and he introduced self-efficacy: belief in one's own capability strongly affects whether people try, persist, and succeed.",
+    },
+    {
+      title: "6 · Humanist and adult learning",
+      body: "Another line focused on the whole person. Carl Rogers and Abraham Maslow argued that learning flourishes when people feel safe, respected, and in charge of their own growth. Malcolm Knowles, from 1970, described andragogy — adult learning — as self-directed, built on experience, and driven by problems people actually face. David Kolb's experiential learning cycle (1984) described learning as moving through concrete experience, reflection, forming ideas, and trying them out.",
+    },
+    {
+      title: "7 · Connectivism: learning in networks",
+      body: "In 2004 George Siemens, later joined by Stephen Downes, argued that the internet had changed what learning is: knowledge now sits across networks of people, sources, and tools, and learning means building and navigating those connections. Whether connectivism is a full theory is still debated, but it captured a real shift — and inspired the first MOOC in 2008. It has its own entry in the Gallery.",
+    },
+    {
+      title: "8 · What the evidence says across the schools",
+      body: "Modern research tends to treat these schools as complementary lenses rather than rivals. Some findings hold up whichever lens is used: retrieving information from memory (practice testing) strengthens learning more than re-reading; spacing practice over time beats cramming; worked examples help beginners; and specific, timely feedback matters. Some popular ideas do not hold up — a 2008 review by Harold Pashler and colleagues found no adequate evidence that teaching to a person's preferred 'learning style' improves results.",
+    },
+  ],
   constructivism: [
     {
       title: "1 · The question: is knowledge delivered or built?",
