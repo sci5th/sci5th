@@ -1,8 +1,8 @@
 export type AsiTimeMilestone = { time: string; label: string; name: string };
 
 export const ASI_TIME = {
-  updatedDate: "2026-12-17",
-  currentTime: "8:05",
+  updatedDate: "2026-12-20",
+  currentTime: "8:10",
   milestones: [
     { time: "4:00", label: "AI", name: "Artificial Intelligence" },
     { time: "8:00", label: "AGI", name: "Artificial General Intelligence" },
