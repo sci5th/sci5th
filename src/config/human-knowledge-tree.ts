@@ -249,6 +249,10 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                     { name: "Supervised Learning" },
                     { name: "Unsupervised Learning" },
                     { name: "Reinforcement Learning" },
+                    {
+                      name: "Learning Theory",
+                      c: [{ name: "Statistical Learning Theory" }],
+                    },
                   ],
                 },
                 {
@@ -904,7 +908,15 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
         },
         { name: "Geography" },
         { name: "Law" },
-        { name: "Education" },
+        {
+          name: "Education",
+          c: [
+            {
+              name: "Learning Theory",
+              c: [{ name: "Constructivism" }, { name: "Connectivism" }],
+            },
+          ],
+        },
         { name: "Communication Studies" },
       ],
     },

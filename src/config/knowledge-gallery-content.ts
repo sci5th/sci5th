@@ -1589,6 +1589,74 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
       body: "The core chain has held up reasonably well: strain predicts negative emotion, and anger in particular predicts aggression and other offending. The conditioning factors have fared worse \u2014 the statistical interaction effects the theory predicts are notoriously hard to detect, and results have been inconsistent, though better measurement of subjective (rather than objective) strain has helped. The theory has been extended to gender (Broidy and Agnew, 1997, on why women experience comparable strain but offend far less), and to the macro level in a version explaining community differences in crime rates. Its standing critique remains breadth: a theory that can accommodate almost any adverse experience is hard to falsify. Read the mini-game accordingly \u2014 it dramatizes the mechanism cleanly, and the buffers there matter far more than the real-world evidence says they do.",
     },
   ],
+  constructivism: [
+    {
+      title: "1 · The question: is knowledge delivered or built?",
+      body: "A long-standing picture of teaching treats the learner as an empty container and the teacher as the one who fills it: explain clearly, repeat, test. Constructivism rejects that picture. Its central claim is that knowledge cannot simply be handed over. Every learner builds their own understanding, and they build it out of what they already know. Two students can hear the same lecture and leave with different ideas, because each fitted the new material onto a different foundation.",
+    },
+    {
+      title: "2 · Piaget: schemas, assimilation, accommodation",
+      body: "The Swiss psychologist Jean Piaget, studying how children reason from the 1920s onward, described the mind as a set of schemas — organised patterns for understanding the world. New experiences are either assimilated, absorbed into an existing schema, or they force accommodation, where the schema itself has to change. The drive to resolve the mismatch between what we expect and what we meet, which Piaget called equilibration, is what moves thinking forward. He also proposed that children pass through broad stages: sensorimotor, preoperational, concrete operational, and formal operational.",
+    },
+    {
+      title: "3 · Vygotsky: learning is social first",
+      body: "Lev Vygotsky, working in the Soviet Union in the 1920s and early 1930s, put the emphasis on other people. Language, culture, and conversation are the tools through which understanding is built, and many abilities appear first between people before they become one's own. His best-known idea is the zone of proximal development: the gap between what a learner can do alone and what they can do with help from someone more capable. Teaching works best inside that zone — not on what is already mastered, and not on what is still out of reach.",
+    },
+    {
+      title: "4 · Scaffolding, discovery, and learning by doing",
+      body: "In 1976 David Wood, Jerome Bruner, and Gail Ross named the support given inside that zone scaffolding: temporary help that is removed as the learner gains control. Bruner had earlier argued for discovery learning and a spiral curriculum, in which big ideas are revisited at increasing depth. A generation before, John Dewey had insisted that education should start from experience and activity rather than recitation. Together these became the practical toolkit of constructivist teaching.",
+    },
+    {
+      title: "5 · Two flavours: cognitive and radical",
+      body: "Constructivism is a family of views rather than one theory. Cognitive or psychological constructivism, in the line of Piaget, is a claim about how individual minds learn. Social constructivism, following Vygotsky, stresses that meaning is built together. Radical constructivism, associated with Ernst von Glasersfeld, goes further and makes a claim about knowledge itself: what we know is judged by whether it works for us — whether it is viable — rather than by how well it matches an outside reality we can never check directly.",
+    },
+    {
+      title: "6 · What it looks like in a classroom",
+      body: "Teachers working in this tradition begin by finding out what students already think, including their misconceptions, because new learning will be built on top of them. They set problems before giving answers, ask students to explain, predict, and argue, use projects and inquiry, and check understanding continually rather than only at the end. The teacher's role shifts from the person who transmits information toward the person who designs experiences and guides thinking.",
+    },
+    {
+      title: "7 · The strongest objection: how much guidance?",
+      body: "Critics agree that learners build knowledge but dispute what follows for teaching. In 2004 Richard Mayer reviewed decades of studies and found that pure discovery, with little guidance, tends to produce weaker learning than guided approaches. In 2006 Paul Kirschner, John Sweller, and Richard Clark argued that minimal guidance overloads beginners' limited working memory, and that novices learn better from worked examples and explicit instruction. The point that has stuck is that constructivism describes how learning happens; it does not by itself prove that unguided activity is the best way to cause it.",
+    },
+    {
+      title: "8 · Where it stands today",
+      body: "Its core insight is now close to common ground in education and cognitive science: prior knowledge shapes what is learned, understanding has to be actively built, and talk and feedback matter. The live debate is about method — how much structure, explanation, and practice learners need at each stage. Constructivism also inspired Seymour Papert's constructionism, the idea that people learn especially well while building things they can share, which shaped generations of programming and maker education.",
+    },
+  ],
+  connectivism: [
+    {
+      title: "1 · A learning theory for the networked age",
+      body: "In 2004 the Canadian educator George Siemens published an essay arguing that the main learning theories — behaviourism, cognitivism, and constructivism — were developed before the internet and describe learning as something that happens inside one person's head. He called his alternative connectivism. The philosopher and educational technologist Stephen Downes developed the same ideas in parallel under the name connective knowledge, and the two became the theory's main voices.",
+    },
+    {
+      title: "2 · The core claim: learning is making connections",
+      body: "Connectivism describes knowledge as spread across a network, and learning as the process of building and navigating that network. The connections exist at several levels: between neurons, between ideas, and between people, books, websites, databases, and tools. A person's knowledge includes what they can reach through those connections, not only what they have memorised. Knowing where to find something, and whom to ask, becomes part of knowing it.",
+    },
+    {
+      title: "3 · The principles Siemens set out",
+      body: "Siemens listed a set of principles. Learning and knowledge rest in a diversity of opinions. Learning is connecting specialised nodes or information sources, and it can sit in non-human devices. The capacity to learn more matters more than what is known right now. Connections have to be nurtured and maintained. Seeing links between fields, ideas, and concepts is a core skill. Keeping knowledge current is the aim. And choosing what to learn is itself an act of learning, because the right answer today may be wrong tomorrow.",
+    },
+    {
+      title: "4 · Why it appeared when it did",
+      body: "The theory answered a specific moment: information growing faster than anyone could absorb, knowledge going out of date quickly, and much learning moving outside classrooms into blogs, forums, search engines, and online communities. In that setting the most valuable skill looked less like storing facts and more like filtering, connecting, and updating them — deciding what is worth knowing and staying linked to the sources that keep it fresh.",
+    },
+    {
+      title: "5 · The first MOOC",
+      body: "In 2008 Siemens and Downes ran an online course at the University of Manitoba called Connectivism and Connective Knowledge. Alongside a small group taking it for credit, more than two thousand people joined for free from around the world, learning through their own blogs, discussion groups, and shared posts rather than a single platform. Dave Cormier and Bryan Alexander coined the term massive open online course, MOOC, to describe it. Later commercial MOOCs kept the scale but mostly went back to video lectures and quizzes; the original networked style became known as cMOOCs.",
+    },
+    {
+      title: "6 · What it looks like in practice",
+      body: "A connectivist course gives learners a topic, a starting set of sources, and a rhythm of activity, then expects them to build a personal learning network: following people, collecting and filtering material, writing about it, and connecting to others who are doing the same. Downes summed up the cycle as aggregate, remix, repurpose, and feed forward — gather material, combine it, make something of your own, and share it back into the network.",
+    },
+    {
+      title: "7 · The criticism",
+      body: "From the start, critics questioned whether connectivism is a new learning theory at all. In 2006 Pløn Verhagen argued that it describes how to organise learning and curricula rather than explaining how learning happens. In 2008 Rita Kop and Adrian Hill concluded that it adds a useful perspective but had not yet earned the status of a separate theory. Others noted its overlap with older ideas such as distributed cognition and social learning, and the thin base of controlled evidence for its specific claims.",
+    },
+    {
+      title: "8 · Why it matters now",
+      body: "Whatever its formal status, connectivism named a real change: for many people, learning now means navigating networks of people, sources, and machines. The rise of AI assistants sharpens its questions — when a tool can retrieve and connect information instantly, what should a person still hold in their own head, and what does it mean to know something? Its lasting contribution is to treat the ability to build, judge, and maintain connections as a central part of being educated.",
+    },
+  ],
   "modularity-of-mind": [
     {
       title: "1 · The question Fodor was asking",

@@ -1004,6 +1004,32 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     interactive: "strain",
   },
   {
+    slug: "constructivism",
+    title: "Constructivism",
+    summary:
+      "The view that learners don't receive knowledge ready-made — they build it, fitting each new idea onto what they already understand, through experience, activity, and talk.",
+    systemPath:
+      "Nature/Human Knowledge/Social Sciences/Education/Learning Theory/Constructivism",
+    breadcrumb: "Social Sciences · Education",
+    category: "social",
+    kind: "theory",
+    thumbnail: "/Constructivism.webp",
+    imageSource: "first-party",
+  },
+  {
+    slug: "connectivism",
+    title: "Connectivism",
+    summary:
+      "George Siemens and Stephen Downes's learning theory for the networked age: learning is forming and navigating connections — between people, sources, and tools — and knowing where to find knowledge matters as much as holding it.",
+    systemPath:
+      "Nature/Human Knowledge/Social Sciences/Education/Learning Theory/Connectivism",
+    breadcrumb: "Social Sciences · Education",
+    category: "social",
+    kind: "theory",
+    thumbnail: "/Connectivism.webp",
+    imageSource: "first-party",
+  },
+  {
     slug: "modularity-of-mind",
     title: "Modularity of Mind",
     summary:
