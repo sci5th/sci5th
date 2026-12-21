@@ -103,6 +103,11 @@ function TreeRow({
   );
 }
 
+/** Left indent in px for a tree row at `depth` (see the row style below). */
+function treeIndent(depth: number): number {
+  return depth <= 6 ? depth * 18 : 108 + (depth - 6) * 10;
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function HumanKnowledgeMap() {
@@ -429,15 +434,14 @@ export default function HumanKnowledgeMap() {
             <div
               key={row.path}
               style={{
-                // Indent per depth level. Capped so labels at maximum depth
-                // still get a usable width on narrow (320px) viewports —
-                // without the cap, depth 7+ would leave ~150px for the label
-                // and force aggressive word-breaks on long names like
-                // "Generative Models (GANs, Diffusion)".
+                // Indent per depth level: 18px for the first six levels, then
+                // a smaller 10px step, so every level stays visibly deeper than
+                // its parent (a flat cap made depth 7, e.g. Supervised Learning
+                // / Classification, line up with its parent) while labels at
+                // the deepest levels still get a usable width on narrow
+                // (320px) viewports.
                 paddingLeft:
-                  row.depth > 0
-                    ? `${Math.min(row.depth * 18, 108)}px`
-                    : undefined,
+                  row.depth > 0 ? `${treeIndent(row.depth)}px` : undefined,
                 position: "relative",
               }}
             >
