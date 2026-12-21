@@ -124,18 +124,22 @@ export default function AsiTimePage() {
                   </div>
 
                   <p className="text-xs text-text-500">
-                    Sources:{" "}
+                    {entry.sources.length === 1 ? "Source:" : "Sources:"}{" "}
                     {entry.sources.map((source, i) => (
-                      <span key={source.url}>
+                      <span key={source.label}>
                         {i > 0 && " · "}
-                        <a
-                          href={source.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-text-300 underline underline-offset-2 hover:text-text-100"
-                        >
-                          {source.label}
-                        </a>
+                        {source.url ? (
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-text-300 underline underline-offset-2 hover:text-text-100"
+                          >
+                            {source.label}
+                          </a>
+                        ) : (
+                          <span className="text-text-300">{source.label}</span>
+                        )}
                       </span>
                     ))}
                   </p>

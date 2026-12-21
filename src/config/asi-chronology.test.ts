@@ -28,8 +28,23 @@ describe("asitime chronology", () => {
         expect(entry.video.label.length).toBeGreaterThan(0);
       }
       for (const source of entry.sources) {
-        expect(source.url.startsWith("https://")).toBe(true);
+        if (source.url) expect(source.url.startsWith("https://")).toBe(true);
       }
+    }
+  });
+
+  it("names no companies or outlets (owner's rule)", () => {
+    const names =
+      /\b(OpenAI|Google|DeepMind|Gemini|Anthropic|Claude|Etched|Microsoft|Meta|Nvidia|Apple|Amazon|xAI|CNBC|Verge|Reuters|Business Insider|Business Upturn|Daily AI Brief)\b/i;
+    for (const entry of ASI_CHRONOLOGY) {
+      const text = [
+        entry.title,
+        ...entry.summary,
+        ...entry.slides.map((s) => s.alt),
+        entry.video?.label ?? "",
+        ...entry.sources.map((s) => s.label),
+      ].join(" ");
+      expect(text, entry.date).not.toMatch(names);
     }
   });
 });
