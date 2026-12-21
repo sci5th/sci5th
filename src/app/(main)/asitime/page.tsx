@@ -24,7 +24,7 @@ export default function AsiTimePage() {
     <div className="flex flex-1 justify-center px-4 py-8 md:px-8 md:py-12">
       <article className="flex w-full max-w-3xl flex-col items-center">
         <header className="mb-4 text-center">
-          <h1 className="text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+          <h1 className="text-3xl font-medium tracking-tight text-text-100 md:text-4xl">
             asitime
           </h1>
           <p className="mt-3 text-xs leading-snug text-text-300 md:text-sm">
@@ -78,7 +78,7 @@ export default function AsiTimePage() {
         >
           <h2
             id="asitime-chronology"
-            className="text-center text-2xl font-medium tracking-tight text-ink-950 md:text-3xl"
+            className="text-center text-2xl font-medium tracking-tight text-text-100 md:text-3xl"
           >
             asitime chronology
           </h2>
