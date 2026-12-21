@@ -246,13 +246,22 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                 {
                   name: "Machine Learning",
                   c: [
-                    { name: "Supervised Learning" },
+                    {
+                      name: "Supervised Learning",
+                      c: [{ name: "Classification" }, { name: "Regression" }],
+                    },
                     { name: "Unsupervised Learning" },
                     { name: "Reinforcement Learning" },
-                    {
-                      name: "Learning Theory",
-                      c: [{ name: "Statistical Learning Theory" }],
-                    },
+                    { name: "Clustering" },
+                    { name: "Dimensionality Reduction" },
+                    { name: "Structured Prediction" },
+                    { name: "Anomaly Detection" },
+                    { name: "Neural Networks" },
+                    { name: "Learning with Humans" },
+                    { name: "Model Diagnostics" },
+                    { name: "Mathematical Foundations" },
+                    { name: "Computational Learning Theory" },
+                    { name: "Statistical Learning Theory" },
                   ],
                 },
                 {
