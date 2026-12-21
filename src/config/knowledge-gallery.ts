@@ -1007,7 +1007,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     slug: "learning-theory",
     title: "Learning Theory",
     summary:
-      "The family of explanations for how people learn — behaviourism's rewards, cognitivism's information processing, constructivism's building, social learning, connectivism's networks — and the evidence that cuts across them.",
+      "The family of explanations for how people learn — behaviorism's rewards, cognitivism's information processing, constructivism's building, social learning, connectivism's networks — and the evidence that cuts across them.",
     systemPath:
       "Nature/Human Knowledge/Social Sciences/Education/Learning Theory",
     breadcrumb: "Social Sciences · Education",

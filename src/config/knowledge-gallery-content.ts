@@ -364,7 +364,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
   lean: [
     {
       title: "1 · A language where proofs are programs",
-      body: "Lean is two things at once: a functional programming language and an interactive theorem prover. You write a mathematical statement, then write a proof of it, and Lean checks the proof line by line. If anything is wrong — a missing case, a step that does not follow — it refuses. The point is not to replace mathematicians' judgement but to remove the need to trust that a long argument has no hidden gap.",
+      body: "Lean is two things at once: a functional programming language and an interactive theorem prover. You write a mathematical statement, then write a proof of it, and Lean checks the proof line by line. If anything is wrong — a missing case, a step that does not follow — it refuses. The point is not to replace mathematicians' judgment but to remove the need to trust that a long argument has no hidden gap.",
     },
     {
       title: "2 · Propositions as types",
@@ -392,7 +392,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "8 · Lean and AI",
-      body: "Because Lean gives a definite yes or no on every proof, it has become a natural partner for AI systems that generate mathematics: a model can propose proofs freely, and Lean filters out the ones that are wrong. Systems trained this way have solved olympiad problems and contributed to research-level results, with Lean as the arbiter. The broader shift is cultural as much as technical — from trusting a proof because experts read it to trusting it because a small kernel checked it. Formalization is still slow and labour-intensive, and a formal statement can still fail to say what its author intended, so human judgement about what is being proved remains essential.",
+      body: "Because Lean gives a definite yes or no on every proof, it has become a natural partner for AI systems that generate mathematics: a model can propose proofs freely, and Lean filters out the ones that are wrong. Systems trained this way have solved olympiad problems and contributed to research-level results, with Lean as the arbiter. The broader shift is cultural as much as technical — from trusting a proof because experts read it to trusting it because a small kernel checked it. Formalization is still slow and labor-intensive, and a formal statement can still fail to say what its author intended, so human judgment about what is being proved remains essential.",
     },
   ],
   "model-theory": [
@@ -462,7 +462,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "8 \u00b7 Where it went",
-      body: "Probability stopped being a subject and became infrastructure. Statistics is applied probability; statistical mechanics rebuilt thermodynamics on it; quantum mechanics makes probability irreducible rather than a confession of ignorance; Shannon\u2019s information theory measures information as surprise, defined probabilistically. It underwrites randomized algorithms, cryptography, insurance and option pricing, epidemiological modelling, and essentially all of machine learning, where a trained model is a probability distribution over outputs. Kolmogorov\u2019s three axioms turn out to describe most of what we can say about a world we only partly observe.",
+      body: "Probability stopped being a subject and became infrastructure. Statistics is applied probability; statistical mechanics rebuilt thermodynamics on it; quantum mechanics makes probability irreducible rather than a confession of ignorance; Shannon\u2019s information theory measures information as surprise, defined probabilistically. It underwrites randomized algorithms, cryptography, insurance and option pricing, epidemiological modeling, and essentially all of machine learning, where a trained model is a probability distribution over outputs. Kolmogorov\u2019s three axioms turn out to describe most of what we can say about a world we only partly observe.",
     },
   ],
   "game-theory": [
@@ -914,7 +914,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "4 · Angular momentum and charge",
-      body: "Angular momentum — the rotational analogue of momentum — is also conserved: a figure skater spins faster by pulling in their arms, and planets sweep equal areas in equal times for the same reason. Electric charge is conserved too: it can move and separate but the net charge of an isolated system is fixed. Each conserved quantity constrains what nature is allowed to do.",
+      body: "Angular momentum — the rotational analog of momentum — is also conserved: a figure skater spins faster by pulling in their arms, and planets sweep equal areas in equal times for the same reason. Electric charge is conserved too: it can move and separate but the net charge of an isolated system is fixed. Each conserved quantity constrains what nature is allowed to do.",
     },
     {
       title: "5 · Noether's theorem — the deep reason",
@@ -1384,7 +1384,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
   "theory-of-evolution": [
     {
       title: "1 · The problem Darwin was trying to solve",
-      body: "By the early 19th century, naturalists had catalogued enough species, fossils, and geographic patterns to make a creation-by-species explanation hard to sustain. Species clearly varied by region, extinct forms differed from living ones, and embryos of very different animals looked oddly similar. Lamarck proposed inheritance of acquired traits (a giraffe stretches its neck, its offspring inherit the longer neck) — an answer that was wrong in mechanism but correct in spirit: species change over time.",
+      body: "By the early 19th century, naturalists had cataloged enough species, fossils, and geographic patterns to make a creation-by-species explanation hard to sustain. Species clearly varied by region, extinct forms differed from living ones, and embryos of very different animals looked oddly similar. Lamarck proposed inheritance of acquired traits (a giraffe stretches its neck, its offspring inherit the longer neck) — an answer that was wrong in mechanism but correct in spirit: species change over time.",
     },
     {
       title: "2 · The Darwin–Wallace insight (1858–59)",
@@ -1573,7 +1573,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     {
       title:
         "5 \u00b7 Crime is a coping strategy, and usually not the first one",
-      body: "Faced with pressure, people cope. Cognitively, by reinterpreting the strain \u2014 deciding it matters less, that the outcome was deserved, that they can live with it. Emotionally, by managing the feeling directly through exercise, distraction, or substances. Behaviourally, by acting: seeking the blocked goal another way, escaping the situation, or striking back. Criminal coping is one option on that last list, and most people reach for it only when the legitimate options are unavailable, exhausted, or have already failed. The mini-game gives you all of them and then quietly removes the good ones as the buffers erode.",
+      body: "Faced with pressure, people cope. Cognitively, by reinterpreting the strain \u2014 deciding it matters less, that the outcome was deserved, that they can live with it. Emotionally, by managing the feeling directly through exercise, distraction, or substances. Behaviorally, by acting: seeking the blocked goal another way, escaping the situation, or striking back. Criminal coping is one option on that last list, and most people reach for it only when the legitimate options are unavailable, exhausted, or have already failed. The mini-game gives you all of them and then quietly removes the good ones as the buffers erode.",
     },
     {
       title:
@@ -1582,7 +1582,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "7 \u00b7 The 2001 refinement: which strains actually matter",
-      body: "The 1992 version had an obvious weakness \u2014 if nearly everything is strain, the theory predicts nearly everything. Agnew answered it in 2001 with \u2019Building on the Foundation of General Strain Theory,\u2019 specifying that strains lead to crime when they are high in magnitude, seen as unjust, associated with low social control, and create some pressure or incentive for criminal coping. That set includes parental rejection, harsh or erratic discipline, abuse and neglect, negative school experiences, abusive peer relations, chronic unemployment or work in the secondary labour market, criminal victimization, homelessness, and discrimination \u2014 and pointedly excludes strains like unpopularity or excessive parental supervision, which are unpleasant but raise social control rather than lower it. His 2006 book Pressured Into Crime is the accessible version of the whole framework.",
+      body: "The 1992 version had an obvious weakness \u2014 if nearly everything is strain, the theory predicts nearly everything. Agnew answered it in 2001 with \u2019Building on the Foundation of General Strain Theory,\u2019 specifying that strains lead to crime when they are high in magnitude, seen as unjust, associated with low social control, and create some pressure or incentive for criminal coping. That set includes parental rejection, harsh or erratic discipline, abuse and neglect, negative school experiences, abusive peer relations, chronic unemployment or work in the secondary labor market, criminal victimization, homelessness, and discrimination \u2014 and pointedly excludes strains like unpopularity or excessive parental supervision, which are unpleasant but raise social control rather than lower it. His 2006 book Pressured Into Crime is the accessible version of the whole framework.",
     },
     {
       title: "8 \u00b7 Evidence, extensions, and honest limits",
@@ -1592,15 +1592,15 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
   "learning-theory": [
     {
       title: "1 · What a learning theory tries to explain",
-      body: "A learning theory is an account of how people come to know or do something they could not before — what changes inside the learner, and what conditions make that change happen. Teachers, trainers, software designers, and parents all act on some theory of learning, whether they name it or not. Over the past century several schools have grown up, each putting a different part of the process at the centre: behaviour, the mind's processing, the learner's own building, other people, or networks.",
+      body: "A learning theory is an account of how people come to know or do something they could not before — what changes inside the learner, and what conditions make that change happen. Teachers, trainers, software designers, and parents all act on some theory of learning, whether they name it or not. Over the past century several schools have grown up, each putting a different part of the process at the center: behavior, the mind's processing, the learner's own building, other people, or networks.",
     },
     {
-      title: "2 · Behaviourism: learning as changed behaviour",
-      body: "The first scientific school studied only what could be observed. Ivan Pavlov showed around 1900 that dogs learn to link a signal with food (classical conditioning). Edward Thorndike's law of effect held that actions followed by satisfying results tend to be repeated. John Watson's 1913 manifesto made behaviour the whole subject of psychology, and B. F. Skinner developed operant conditioning: behaviour is shaped by reinforcement. Behaviourism gave education small steps, immediate feedback, and practice — and Skinner's teaching machines of the 1950s.",
+      title: "2 · Behaviorism: learning as changed behavior",
+      body: "The first scientific school studied only what could be observed. Ivan Pavlov showed around 1900 that dogs learn to link a signal with food (classical conditioning). Edward Thorndike's law of effect held that actions followed by satisfying results tend to be repeated. John Watson's 1913 manifesto made behavior the whole subject of psychology, and B. F. Skinner developed operant conditioning: behavior is shaped by reinforcement. Behaviorism gave education small steps, immediate feedback, and practice — and Skinner's teaching machines of the 1950s.",
     },
     {
       title: "3 · Cognitivism: the mind as an information processor",
-      body: "From the 1950s the cognitive revolution opened the black box behaviourism had ignored. Learning came to be seen as information processing: attention selects what enters, working memory holds a few items at once — George Miller's 1956 paper put the span at about seven — and long-term memory stores organised knowledge in schemas. Richard Atkinson and Richard Shiffrin's 1968 multi-store model and John Sweller's cognitive load theory (1988) turned this into practical advice: do not overload working memory, and build well-organised knowledge.",
+      body: "From the 1950s the cognitive revolution opened the black box behaviorism had ignored. Learning came to be seen as information processing: attention selects what enters, working memory holds a few items at once — George Miller's 1956 paper put the span at about seven — and long-term memory stores organized knowledge in schemas. Richard Atkinson and Richard Shiffrin's 1968 multi-store model and John Sweller's cognitive load theory (1988) turned this into practical advice: do not overload working memory, and build well-organized knowledge.",
     },
     {
       title: "4 · Constructivism: learners build their own understanding",
@@ -1630,7 +1630,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "2 · Piaget: schemas, assimilation, accommodation",
-      body: "The Swiss psychologist Jean Piaget, studying how children reason from the 1920s onward, described the mind as a set of schemas — organised patterns for understanding the world. New experiences are either assimilated, absorbed into an existing schema, or they force accommodation, where the schema itself has to change. The drive to resolve the mismatch between what we expect and what we meet, which Piaget called equilibration, is what moves thinking forward. He also proposed that children pass through broad stages: sensorimotor, preoperational, concrete operational, and formal operational.",
+      body: "The Swiss psychologist Jean Piaget, studying how children reason from the 1920s onward, described the mind as a set of schemas — organized patterns for understanding the world. New experiences are either assimilated, absorbed into an existing schema, or they force accommodation, where the schema itself has to change. The drive to resolve the mismatch between what we expect and what we meet, which Piaget called equilibration, is what moves thinking forward. He also proposed that children pass through broad stages: sensorimotor, preoperational, concrete operational, and formal operational.",
     },
     {
       title: "3 · Vygotsky: learning is social first",
@@ -1641,7 +1641,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
       body: "In 1976 David Wood, Jerome Bruner, and Gail Ross named the support given inside that zone scaffolding: temporary help that is removed as the learner gains control. Bruner had earlier argued for discovery learning and a spiral curriculum, in which big ideas are revisited at increasing depth. A generation before, John Dewey had insisted that education should start from experience and activity rather than recitation. Together these became the practical toolkit of constructivist teaching.",
     },
     {
-      title: "5 · Two flavours: cognitive and radical",
+      title: "5 · Two flavors: cognitive and radical",
       body: "Constructivism is a family of views rather than one theory. Cognitive or psychological constructivism, in the line of Piaget, is a claim about how individual minds learn. Social constructivism, following Vygotsky, stresses that meaning is built together. Radical constructivism, associated with Ernst von Glasersfeld, goes further and makes a claim about knowledge itself: what we know is judged by whether it works for us — whether it is viable — rather than by how well it matches an outside reality we can never check directly.",
     },
     {
@@ -1660,15 +1660,15 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
   connectivism: [
     {
       title: "1 · A learning theory for the networked age",
-      body: "In 2004 the Canadian educator George Siemens published an essay arguing that the main learning theories — behaviourism, cognitivism, and constructivism — were developed before the internet and describe learning as something that happens inside one person's head. He called his alternative connectivism. The philosopher and educational technologist Stephen Downes developed the same ideas in parallel under the name connective knowledge, and the two became the theory's main voices.",
+      body: "In 2004 the Canadian educator George Siemens published an essay arguing that the main learning theories — behaviorism, cognitivism, and constructivism — were developed before the internet and describe learning as something that happens inside one person's head. He called his alternative connectivism. The philosopher and educational technologist Stephen Downes developed the same ideas in parallel under the name connective knowledge, and the two became the theory's main voices.",
     },
     {
       title: "2 · The core claim: learning is making connections",
-      body: "Connectivism describes knowledge as spread across a network, and learning as the process of building and navigating that network. The connections exist at several levels: between neurons, between ideas, and between people, books, websites, databases, and tools. A person's knowledge includes what they can reach through those connections, not only what they have memorised. Knowing where to find something, and whom to ask, becomes part of knowing it.",
+      body: "Connectivism describes knowledge as spread across a network, and learning as the process of building and navigating that network. The connections exist at several levels: between neurons, between ideas, and between people, books, websites, databases, and tools. A person's knowledge includes what they can reach through those connections, not only what they have memorized. Knowing where to find something, and whom to ask, becomes part of knowing it.",
     },
     {
       title: "3 · The principles Siemens set out",
-      body: "Siemens listed a set of principles. Learning and knowledge rest in a diversity of opinions. Learning is connecting specialised nodes or information sources, and it can sit in non-human devices. The capacity to learn more matters more than what is known right now. Connections have to be nurtured and maintained. Seeing links between fields, ideas, and concepts is a core skill. Keeping knowledge current is the aim. And choosing what to learn is itself an act of learning, because the right answer today may be wrong tomorrow.",
+      body: "Siemens listed a set of principles. Learning and knowledge rest in a diversity of opinions. Learning is connecting specialized nodes or information sources, and it can sit in non-human devices. The capacity to learn more matters more than what is known right now. Connections have to be nurtured and maintained. Seeing links between fields, ideas, and concepts is a core skill. Keeping knowledge current is the aim. And choosing what to learn is itself an act of learning, because the right answer today may be wrong tomorrow.",
     },
     {
       title: "4 · Why it appeared when it did",
@@ -1684,7 +1684,7 @@ export const ENTRY_STEPS: Record<string, KnowledgeGalleryStep[]> = {
     },
     {
       title: "7 · The criticism",
-      body: "From the start, critics questioned whether connectivism is a new learning theory at all. In 2006 Pløn Verhagen argued that it describes how to organise learning and curricula rather than explaining how learning happens. In 2008 Rita Kop and Adrian Hill concluded that it adds a useful perspective but had not yet earned the status of a separate theory. Others noted its overlap with older ideas such as distributed cognition and social learning, and the thin base of controlled evidence for its specific claims.",
+      body: "From the start, critics questioned whether connectivism is a new learning theory at all. In 2006 Pløn Verhagen argued that it describes how to organize learning and curricula rather than explaining how learning happens. In 2008 Rita Kop and Adrian Hill concluded that it adds a useful perspective but had not yet earned the status of a separate theory. Others noted its overlap with older ideas such as distributed cognition and social learning, and the thin base of controlled evidence for its specific claims.",
     },
     {
       title: "8 · Why it matters now",

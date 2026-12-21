@@ -253,7 +253,7 @@ export default function InteractiveGravity() {
         : phase === "escaped"
           ? "Escaped — at √2 × circular speed and beyond, kinetic energy beats gravity's grip and the pull (∝ 1/r²) fades too fast to win."
           : phase === "flying"
-            ? "Falling the whole time — the pull always points at the planet's centre and weakens with 1/r²."
+            ? "Falling the whole time — the pull always points at the planet's center and weakens with 1/r²."
             : "Set a launch speed and fire. Gravity does the rest: F = GMm/r².";
 
   return (

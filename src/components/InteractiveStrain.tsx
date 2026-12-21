@@ -144,7 +144,7 @@ const EVENTS: Ev[] = [
   },
   {
     kind: 2,
-    text: "The youth centre where you spent every evening closes for good.",
+    text: "The youth center where you spent every evening closes for good.",
     mag: 1,
     unjust: 0.4,
   },

@@ -35,7 +35,7 @@ type Status = "resting" | "firing" | "received" | "subthreshold";
 
 const STATUS_TEXT: Record<Status, string> = {
   resting: "Resting potential — set a stimulus and fire.",
-  firing: "Action potential firing — travelling down the axon…",
+  firing: "Action potential firing — traveling down the axon…",
   received: "Signal received — the downstream neuron is depolarized.",
   subthreshold: "Below threshold — the soma depolarizes, but no spike fires.",
 };

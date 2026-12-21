@@ -913,7 +913,21 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
           c: [
             {
               name: "Learning Theory",
-              c: [{ name: "Constructivism" }, { name: "Connectivism" }],
+              c: [
+                { name: "Behaviorism" },
+                { name: "Cognitivism" },
+                { name: "Constructivism" },
+                { name: "Humanism" },
+                { name: "Social Learning Theory" },
+                {
+                  name: "Connectivism",
+                  c: [
+                    { name: "Connective Knowledge" },
+                    { name: "Personal Learning Networks" },
+                    { name: "cMOOCs" },
+                  ],
+                },
+              ],
             },
           ],
         },

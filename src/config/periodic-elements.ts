@@ -180,7 +180,7 @@ export const ELEMENTS: ChemElement[] = [
   {
     z: 13,
     sym: "Al",
-    name: "Aluminium",
+    name: "Aluminum",
     cat: "post",
     col: 13,
     row: 3,
@@ -600,7 +600,7 @@ export const ELEMENTS: ChemElement[] = [
   {
     z: 55,
     sym: "Cs",
-    name: "Caesium",
+    name: "Cesium",
     cat: "alkali",
     col: 1,
     row: 6,
