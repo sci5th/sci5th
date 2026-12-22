@@ -29,6 +29,32 @@ export type AsiChronologyEntry = {
 // Newest first. Slides and videos are first-party artwork in /public.
 export const ASI_CHRONOLOGY: readonly AsiChronologyEntry[] = [
   {
+    date: "2026-12-22",
+    title: "One AI dreams, another AI checks",
+    summary: [
+      "Finding a new material can take scientists years. This time, two AIs shared the work.",
+      "The first AI dreamed up 51,200 new crystals. The second checked them all and kept 426. Physics calculations then left just 8: promising examples of a new kind of magnetic material that could lead to denser memory and low-power devices. None has been made in a lab yet.",
+      "Neither AI is perfect, but together they did what neither could do alone. AIs that check each other are another step toward ASI.",
+    ],
+    slides: [
+      {
+        src: "/AsiChronology-2026-12-22-1.webp",
+        alt: "asitime, 22 December 2026. On a bright lime background, a smooth drop of liquid metal sits beside a spiky magnetic metal ball, with eight small metal crystals around them. One AI dreams. One AI checks. 51,200 ideas, 8 promising new magnetic materials. None has been made in a lab yet.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiChronology-2026-12-22-reel.mp4",
+      poster: "/AsiChronology-2026-12-22-reel-poster.webp",
+      label:
+        "44-second animation with music on a bright lime background: a drop of liquid metal, the first AI, scatters into a field of metal beads; some turn dull; a spiky magnetic ball, the second AI, rolls over them, and good beads stick to it while the others fall; after physics calculations, 8 metal crystals are left; pink and black balls flip like memory cells. It ends with: One AI dreams. One AI checks. None has been made in a lab yet.",
+      width: 1080,
+      height: 1920,
+    },
+    sources: [{ label: "Internet" }],
+  },
+  {
     date: "2026-12-21",
     title: "AI agents chose their own goals",
     summary: [
