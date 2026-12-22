@@ -21,9 +21,9 @@ component conventions. The site is dark-only with modest pastel accents.
 
 ## Documentation
 
-- [`AGENTS.md`](./AGENTS.md) — Coding conventions, standing rules, and the most recent change log entries.
+- [`AGENTS.md`](./AGENTS.md) — Coding conventions and standing rules for coding agents (current rules only, no change log).
 - [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — Design tokens, component states, and styling rules.
-- [`docs/HISTORY.md`](./docs/HISTORY.md) — Archived change-log entries (everything older than the rolling window in `AGENTS.md`).
+- [`docs/HISTORY.md`](./docs/HISTORY.md) — The full change log, newest entries first.
 - [`docs/REVIEW_2026-05-13.md`](./docs/REVIEW_2026-05-13.md) — Architecture / tech-debt / design review and the plan for cloning this prototype into `fin5th`.
 
 ## Project Structure
@@ -31,10 +31,10 @@ component conventions. The site is dark-only with modest pastel accents.
 ```
 .
 ├── README.md                           # This file
-├── AGENTS.md                           # Coding-agent rules + recent history
+├── AGENTS.md                           # Coding-agent rules (loaded every session)
 ├── DESIGN_SYSTEM.md                    # Tokens, components, states
 ├── docs/
-│   ├── HISTORY.md                      # Archived change log (older than ~2 weeks)
+│   ├── HISTORY.md                      # Full change log
 │   └── REVIEW_2026-05-13.md           # Triple-lens review + fin5th conversion plan
 │
 ├── src/

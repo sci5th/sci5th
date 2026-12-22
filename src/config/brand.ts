@@ -38,7 +38,7 @@ export const BRAND = {
     accentAlt: "sci5th Logo Blue",
   },
 
-  // Favicon set generated from logos.accent. See AGENTS.md History
+  // Favicon set generated from logos.accent. See docs/HISTORY.md
   // (2026-05-18) for how these were produced.
   icons: {
     favicon: "/favicon.ico",
