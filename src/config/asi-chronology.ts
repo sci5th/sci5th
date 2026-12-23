@@ -29,6 +29,32 @@ export type AsiChronologyEntry = {
 // Newest first. Slides and videos are first-party artwork in /public.
 export const ASI_CHRONOLOGY: readonly AsiChronologyEntry[] = [
   {
+    date: "2026-12-23",
+    title: "AI helps physicists explain the growing universe",
+    summary: [
+      "Our universe is growing faster and faster, and nobody knows exactly why. One idea says that space hides extra dimensions, curled up too small to see. They must stay small while the rest of space grows, and that balance is very hard to find.",
+      "Three physicists worked on it with an AI, which combined known ideas in a new way. The physicists checked the main result: on paper, the balance holds.",
+      "It is an early model, not our real universe yet, and other experts have not reviewed it. Still, AI that helps with the deepest questions is another step toward ASI.",
+    ],
+    slides: [
+      {
+        src: "/AsiChronology-2026-12-23-1.webp",
+        alt: "asitime, 23 December 2026. Three shiny threads, gold, blue and pink, are woven into one ring in deep space, with a spiral galaxy in the middle and more galaxies around it. AI helps physicists explain the growing universe. An early model, not our universe yet.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiChronology-2026-12-23-reel.mp4",
+      poster: "/AsiChronology-2026-12-23-reel-poster.webp",
+      label:
+        "44-second space animation with cinematic music: galaxies drift apart faster and faster; a grid of space shows tiny curled-up shapes, the hidden dimensions; one of them swells and shrinks, out of balance; three colored rings, the known ideas, weave into one braided ring; test waves shake the ring and it returns to its size; it floats in a bubble, an early model and not our universe yet. It ends with: AI helps physicists explain the growing universe.",
+      width: 1080,
+      height: 1920,
+    },
+    sources: [{ label: "Internet" }],
+  },
+  {
     date: "2026-12-22",
     title: "One AI dreams, another AI checks",
     summary: [
