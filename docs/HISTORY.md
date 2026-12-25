@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-25 — "Page not found" page and phone toolbar fixed.** `not-found.tsx` moved to the app root, so wrong addresses get the site's own page with menu instead of the plain Next.js 404; on phones the Help button on the Knowledge page now shrinks, so Collapse stays inside its box and the page no longer scrolls sideways at 360px and below.
+- **2026-12-25 — Knowledge Gallery removed.** At the owner's request: both gallery routes, 63 entries, their pictures, the interactive heroes and the two Unity demos are deleted, together with the tree badges, menu item and rules. Last version with the gallery: commit `c81284c`.
 - **2026-12-25 — About page email link.** Underline removed, link is now blue (`accent-sky-dim`, lighter on hover) at the owner's request.
 - **2026-12-25 — Shorter page names.** Menu now says "knowledge" and "gallery"; the tree page title "System of Human Knowledge" became "Knowledge"; the gallery page keeps its title "Knowledge Gallery". Addresses and tree paths unchanged.
 - **2026-12-25 — Reels must fit the middle 3:4 part.** New standing rule in `AGENTS.md`, so one reel file also works in Threads next to a picture.

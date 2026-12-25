@@ -11,7 +11,6 @@ export default function Navigation() {
   const links = [
     { href: "/", label: "home" },
     { href: "/human-knowledge", label: "knowledge" },
-    { href: "/knowledge-gallery", label: "gallery" },
     { href: "/asitime", label: "asitime" },
     { href: "/about", label: "about" },
   ];

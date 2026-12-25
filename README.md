@@ -46,38 +46,27 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │       ├── page.tsx                # sci5th landing (tagline + animated hero)
 │   │       ├── about/
 │   │       │   └── page.tsx            # About — how content is produced, scope
-│   │       ├── human-knowledge/
-│   │       │   └── page.tsx            # Human Knowledge — interactive tree
-│   │       └── knowledge-gallery/
-│   │           ├── page.tsx            # Knowledge Gallery — card index
-│   │           └── [slug]/
-│   │               └── page.tsx        # Knowledge Gallery entry
+│   │       ├── asitime/
+│   │       │   └── page.tsx            # asitime — ASI clock + news chronology
+│   │       └── human-knowledge/
+│   │           └── page.tsx            # Knowledge — interactive tree
 │   ├── components/
-│   │   ├── BackButton.tsx              # Shared back-link with history fallback
 │   │   ├── ScienceTreeHero.tsx         # Animated landing-page hero: science tree (React, rAF)
-│   │   ├── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
-│   │   ├── KnowledgeGallery.tsx        # Gallery index (cards + sub-navbar)
-│   │   ├── KnowledgeGalleryEntry.tsx   # Gallery entry view (hero + steps)
-│   │   ├── KnowledgeGalleryFocusHandler.tsx  # Scroll/highlight via ?focus=<slug>
-│   │   ├── Interactive*.tsx            # First-party interactive entry heroes (client):
-│   │   │                               #   PeriodicTable, Neuron, Thruster, Gravity,
-│   │   │                               #   BlackHole, GaltonBoard, Strain
-│   │   ├── UnityHero.tsx               # Click-to-play wrapper for Unity demos
-│   │   └── UnityPlayer.tsx             # Unity WebGL loader (client-only)
+│   │   ├── AsiTimeFace.tsx             # asitime clock face
+│   │   ├── AsiChronologySlides.tsx     # asitime news pictures
+│   │   ├── AsiChronologyVideo.tsx      # asitime news reels
+│   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
-│   │   ├── knowledge-gallery.ts        # Gallery entry card metadata (typed)
-│   │   ├── knowledge-gallery-content.ts  # Per-entry step prose (server-only)
-│   │   └── periodic-elements.ts        # 118-element dataset for the periodic hero
+│   │   ├── human-knowledge-tree.ts     # Knowledge tree data
+│   │   ├── asi-time.ts                 # asitime clock settings
+│   │   └── asi-chronology.ts           # asitime news entries
 │   └── types/
 │       └── css.d.ts
 │
 └── public/
     ├── sci5th_Logo_Black.svg
     ├── sci5th_Logo_Blue.svg
-    ├── *.webp                          # Gallery thumbnails (AI-generated)
-    └── UnityGames/                     # First-party Unity WebGL builds
-        ├── BehaviourTree_Gallery/
-        └── GOAP_Hospital/
+    └── AsiChronology-*                 # asitime pictures and reels
 ```
 
 ## Pages
@@ -86,18 +75,14 @@ component conventions. The site is dark-only with modest pastel accents.
 | --------------------------- | ----------------------------------------------------------------- |
 | `/`                         | sci5th landing — tagline + animated hero                          |
 | `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
-| `/knowledge-gallery`        | Knowledge Gallery — curated step-by-step explorations             |
-| `/knowledge-gallery/[slug]` | Knowledge Gallery entry — hero (image or Unity demo) + step cards |
 | `/asitime`                  | asitime — 12-hour clock (AI 4:00, AGI 8:00, ASI 12:00) + chronology |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure
 
-Knowledge Gallery prose is AI-drafted and not independently fact-checked.
-The site surfaces this through three disclosure points: a footer line
-on every page, a banner on the Gallery index, and a per-thumbnail / per-hero
-credit on each gallery card and entry. See [`/about`](<./src/app/(main)/about/page.tsx>)
-for the user-facing version.
+The asitime news is AI-drafted and not reviewed by experts; its pictures,
+videos and music are original work made with AI assistance. The site says so in
+a footer line on every page and on [`/about`](<./src/app/(main)/about/page.tsx>).
 
 ## Getting Started
 

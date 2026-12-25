@@ -37,8 +37,8 @@ const roboto = localFont({
 
 export const metadata: Metadata = {
   // Title template lets child pages set just their own segment
-  // (e.g. metadata.title = "Knowledge Gallery") and Next will resolve it
-  // to "Knowledge Gallery | sci5th". `default` is used by pages that
+  // (e.g. metadata.title = "Knowledge") and Next will resolve it
+  // to "Knowledge | sci5th". `default` is used by pages that
   // don't override `metadata.title`.
   title: {
     default: BRAND.name,

@@ -26,18 +26,13 @@ const NEXT_DIR = resolve(ROOT, ".next");
 const CAP_KB = 150;
 const EXEMPTIONS = {
   // route → { capKb, reason }
-  // Both exemptions cover content inlined into the JS bundle. They
+  // The exemption covers content inlined into the JS bundle. It
   // would drop if/when content moves out — see docs/MDX_OPTION.md for
   // a parked-but-documented version of that move.
   "/human-knowledge": {
     capKb: 185,
     reason:
       "Knowledge tree DATA constant inlined; grew with added fundamental-law/theory/model nodes.",
-  },
-  "/knowledge-gallery": {
-    capKb: 160,
-    reason:
-      "Card metadata for 47 entries inlined in the client component. Step prose now lives in knowledge-gallery-content.ts (server-only), so it no longer ships here.",
   },
 };
 

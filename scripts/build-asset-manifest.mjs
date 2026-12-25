@@ -2,7 +2,7 @@
 // Build a content-hash manifest for /public assets that need cache-busting.
 //
 // Why this exists: static-export deployments serve /public/* verbatim with
-// long-lived caches. If you ship a same-name v2 of a WebP or Unity build
+// long-lived caches. If you ship a same-name v2 of a WebP or video
 // file, users see the cached v1 for a day. This script hashes those files
 // and writes src/config/asset-manifest.ts, which the app reads through
 // `assetUrl()` to get URLs like `/Foo.webp?v=ab12cd34`. When the file
@@ -10,9 +10,7 @@
 //
 // What gets hashed:
 //   • Every /public/*.webp
-//   • Every /public/UnityGames/<game>/{WebGL_build.loader.js,
-//     WebGL_build.data[.unityweb], WebGL_build.framework.js[.unityweb],
-//     WebGL_build.wasm[.unityweb]}
+//   • Every /public/*.mp4
 //   • Logo SVGs and favicons (so brand updates also bust caches)
 //
 // Anything not in the manifest falls through to the raw URL. New file
@@ -33,18 +31,12 @@ const PUBLIC_DIR = resolve(ROOT, "public");
 const OUT = resolve(ROOT, "src/config/asset-manifest.ts");
 
 const GLOBS = [
-  // Top-level WebP thumbnails used by Knowledge Gallery cards + heroes.
+  // Top-level WebP pictures (asitime chronology).
   { dir: PUBLIC_DIR, recursive: false, ext: [".webp"] },
   // Logo SVGs + favicons referenced from brand config.
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
   // Short videos (asitime chronology reels).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
-  // Unity WebGL builds — all four manifests per game.
-  {
-    dir: resolve(PUBLIC_DIR, "UnityGames"),
-    recursive: true,
-    ext: [".js", ".unityweb"],
-  },
 ];
 
 async function* walk(dir, recursive) {
@@ -81,7 +73,6 @@ async function hashFile(p) {
 
 function toPublicUrl(absPath) {
   // /Volumes/.../public/Foo.webp -> /Foo.webp
-  // /Volumes/.../public/UnityGames/x/y.js -> /UnityGames/x/y.js
   return "/" + relative(PUBLIC_DIR, absPath).split("\\").join("/");
 }
 

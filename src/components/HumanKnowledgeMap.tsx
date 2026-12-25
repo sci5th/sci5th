@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { KNOWLEDGE_GALLERY_BY_SYSTEM_PATH } from "@/config/knowledge-gallery";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -48,7 +46,6 @@ function TreeRow({
   const { node, depth, hasChildren, isOpen, path, category } = row;
   const Glyph = iconFor(node.name);
   const categoryClass = category ? `cat-${category}` : "";
-  const gallery = KNOWLEDGE_GALLERY_BY_SYSTEM_PATH[path];
 
   return (
     <div
@@ -89,16 +86,6 @@ function TreeRow({
         )}
         <span className="km-label">{node.name}</span>
       </span>
-      {gallery && (
-        <Link
-          href={`/knowledge-gallery/${gallery.slug}`}
-          className="km-gallery-badge"
-          onClick={(e) => e.stopPropagation()}
-          aria-label={`Open ${gallery.title} in Gallery`}
-        >
-          gallery →
-        </Link>
-      )}
     </div>
   );
 }

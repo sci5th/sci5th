@@ -23,12 +23,12 @@ export default function AboutPage() {
             How content is produced
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            The taxonomy on the Knowledge page is hand-curated. The step-by-step
-            explainers in the Gallery are drafted with AI assistance, then
-            lightly edited &mdash; they aim to follow the consensus view in each
-            field, but they have not been reviewed by subject-matter experts.
-            Treat them as a starting point for your own reading, not as a
-            citation in their own right. If you spot an error, please report it.
+            The taxonomy on the Knowledge page is hand-curated. The news on the
+            asitime page is drafted with AI assistance, then lightly edited
+            &mdash; it aims to describe each story correctly and in plain words,
+            but it has not been reviewed by subject-matter experts. Treat it as
+            a starting point for your own reading, not as a citation in its own
+            right. If you spot an error, please report it.
           </p>
         </section>
 
@@ -37,12 +37,10 @@ export default function AboutPage() {
             Images and other assets
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            Images that come from somewhere else are credited next to
-            themselves, on the card or hero where they appear &mdash; the credit
-            names the source, such as which AI model generated the image or the
-            course a tutorial-derived demo was built from. Images shown{" "}
-            <em>without</em> a credit are original artwork made for this site
-            (diagrams, the sci5th logo, site chrome, and interactive demos).
+            The pictures, videos, and music on this site are original work made
+            for it with AI assistance. The sci5th logo and the site design are
+            original, too. If something that comes from somewhere else is ever
+            used, it is credited next to where it appears.
           </p>
         </section>
 
