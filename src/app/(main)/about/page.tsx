@@ -24,11 +24,12 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The taxonomy on the Knowledge page is hand-curated. The news on the
-            asitime page is drafted with AI assistance, then lightly edited
-            &mdash; it aims to describe each story correctly and in plain words,
-            but it has not been reviewed by subject-matter experts. Treat it as
-            a starting point for your own reading, not as a citation in its own
-            right. If you spot an error, please report it.
+            asitime page and the guides on the asiedulab page are drafted with
+            AI assistance, then lightly edited &mdash; they aim to describe each
+            topic correctly and in plain words, but they have not been reviewed
+            by subject-matter experts. Treat them as a starting point for your
+            own reading, not as a citation in their own right. If you spot an
+            error, please report it.
           </p>
         </section>
 

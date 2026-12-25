@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-25 — New asiedulab page.** `/asiedulab` shows the four finished topics (AI tester for students and for teachers, Connectivism, Learning Theory) with picture, reel and text; both entry pages now share `EntryList.tsx`. The line "AI -> AGI -> ASI..." was removed from `/asitime`.
 - **2026-12-25 — asitime clock removed.** At the owner's request the `/asitime` page no longer has the clock section or the "asitime chronology" heading: a gold "asitime" title, the line "AI -> AGI -> ASI..." and the news. `AsiTimeFace.tsx`, the clock settings and animations are deleted. Last version with the clock: commit `b54416f`.
 - **2026-12-25 — "Page not found" page and phone toolbar fixed.** `not-found.tsx` moved to the app root, so wrong addresses get the site's own page with menu instead of the plain Next.js 404; on phones the Help button on the Knowledge page now shrinks, so Collapse stays inside its box and the page no longer scrolls sideways at 360px and below.
 - **2026-12-25 — Knowledge Gallery removed.** At the owner's request: both gallery routes, 63 entries, their pictures, the interactive heroes and the two Unity demos are deleted, together with the tree badges, menu item and rules. Last version with the gallery: commit `c81284c`.

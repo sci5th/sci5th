@@ -48,24 +48,29 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │       │   └── page.tsx            # About — how content is produced, scope
 │   │       ├── asitime/
 │   │       │   └── page.tsx            # asitime — AI news
+│   │       ├── asiedulab/
+│   │       │   └── page.tsx            # asiedulab — study and lesson guides
 │   │       └── human-knowledge/
 │   │           └── page.tsx            # Knowledge — interactive tree
 │   ├── components/
 │   │   ├── ScienceTreeHero.tsx         # Animated landing-page hero: science tree (React, rAF)
-│   │   ├── AsiChronologySlides.tsx     # asitime news pictures
-│   │   ├── AsiChronologyVideo.tsx      # asitime news reels
+│   │   ├── EntryList.tsx               # Entries on asitime and asiedulab
+│   │   ├── AsiChronologySlides.tsx     # Entry pictures
+│   │   ├── AsiChronologyVideo.tsx      # Entry reels
 │   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data
 │   │   ├── asi-time.ts                 # Date formatting for asitime
-│   │   └── asi-chronology.ts           # asitime news entries
+│   │   ├── asi-chronology.ts           # asitime news entries
+│   │   └── asi-edu-lab.ts              # asiedulab topics
 │   └── types/
 │       └── css.d.ts
 │
 └── public/
     ├── sci5th_Logo_Black.svg
     ├── sci5th_Logo_Blue.svg
-    └── AsiChronology-*                 # asitime pictures and reels
+    ├── AsiChronology-*                 # asitime pictures and reels
+    └── AsiEduLab-*                     # asiedulab pictures and reels
 ```
 
 ## Pages
@@ -74,12 +79,13 @@ component conventions. The site is dark-only with modest pastel accents.
 | --------------------------- | ----------------------------------------------------------------- |
 | `/`                         | sci5th landing — tagline + animated hero                          |
 | `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
-| `/asitime`                  | asitime — AI news in plain words (AI -> AGI -> ASI)               |
+| `/asitime`                  | asitime — AI news in plain words                                  |
+| `/asiedulab`                | asiedulab — study guides and lesson ideas                         |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure
 
-The asitime news is AI-drafted and not reviewed by experts; its pictures,
+The asitime news and asiedulab guides are AI-drafted and not reviewed by experts; their pictures,
 videos and music are original work made with AI assistance. The site says so in
 a footer line on every page and on [`/about`](<./src/app/(main)/about/page.tsx>).
 

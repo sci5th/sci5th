@@ -31,11 +31,11 @@ const PUBLIC_DIR = resolve(ROOT, "public");
 const OUT = resolve(ROOT, "src/config/asset-manifest.ts");
 
 const GLOBS = [
-  // Top-level WebP pictures (asitime chronology).
+  // Top-level WebP pictures (asitime, asiedulab).
   { dir: PUBLIC_DIR, recursive: false, ext: [".webp"] },
   // Logo SVGs + favicons referenced from brand config.
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
-  // Short videos (asitime chronology reels).
+  // Short videos (asitime, asiedulab reels).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
 ];
 
