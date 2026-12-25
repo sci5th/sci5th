@@ -10,7 +10,7 @@
 //
 // What gets hashed:
 //   • Every /public/*.webp
-//   • Every /public/*.mp4
+//   • Every /public/*.mp4 and *.mp3
 //   • Logo SVGs and favicons (so brand updates also bust caches)
 //
 // Anything not in the manifest falls through to the raw URL. New file
@@ -37,6 +37,8 @@ const GLOBS = [
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
   // Short videos (asitime, asiedulab reels).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
+  // Music (home page).
+  { dir: PUBLIC_DIR, recursive: false, ext: [".mp3"] },
 ];
 
 async function* walk(dir, recursive) {

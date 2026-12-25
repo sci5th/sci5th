@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-25 — Music on the home page.** A "Play with music" button plays our own organ version of Bach's BWV 639 (public-domain score, CC0 organ samples), and the science tree grows in time with the bars. Without the button the hero works as before.
 - **2026-12-25 — Gray asiedulab title.** The `/asiedulab` title and its square are now `text-300`, matching `/asitime`; before, light purple with a pink square.
 - **2026-12-25 — Gray asitime title.** The `/asitime` title and its dot are now light gray (`text-300`), the owner's choice; before, gold with a pink dot. The gray of the logo row was tried first but was too hard to see.
 - **2026-12-25 — New asiedulab page.** `/asiedulab` shows the four finished topics (AI tester for students and for teachers, Connectivism, Learning Theory) with picture, reel and text; both entry pages now share `EntryList.tsx`. The line "AI -> AGI -> ASI..." was removed from `/asitime`.
