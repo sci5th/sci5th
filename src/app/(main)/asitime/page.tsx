@@ -26,6 +26,12 @@ export default function AsiTimePage() {
         <header className="mb-4 text-center">
           <h1 className="text-3xl font-medium tracking-tight text-text-100 md:text-4xl">
             asitime
+            {/* Wordmark dot: always this one color on the site (owner's rule).
+                The negative margin keeps the word itself centered. */}
+            <span
+              aria-hidden="true"
+              className="-mr-[0.32em] ml-[0.08em] inline-block size-[0.24em] rounded-full bg-accent-rose align-[0.535em]"
+            />
           </h1>
           <p className="mt-3 text-xs leading-snug text-text-300 md:text-sm">
             The current position of Artificial Superintelligence (ASI) on its
