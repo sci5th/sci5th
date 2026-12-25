@@ -65,7 +65,7 @@ export default function AboutPage() {
             be on the site? Please reach out at{" "}
             <a
               href="mailto:s_object@yahoo.com"
-              className="decoration-text-700 underline underline-offset-2 transition-colors hover:text-text-100 focus-visible:text-text-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className="text-accent-sky-dim transition-colors hover:text-brand-blue focus-visible:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               s_object@yahoo.com
             </a>{" "}
