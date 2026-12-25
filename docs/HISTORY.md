@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-25 — Threads text.** New standing rule in `AGENTS.md`: news longer than 500 characters gets a compressed Threads version (first one: 25 Dec).
 - **2026-12-25 — Daily test folders.** New standing rule in `AGENTS.md`: all versions go into a dated `test` folder for each wordmark until the owner chooses.
 - **2026-12-25 — asitime dot.** The `/asitime` page title now has the wordmark dot in one fixed color (`accent-rose`); in news artwork the dot color is freestyle (was always pink). The asiedulab square follows the same freestyle rule.
 - **2026-12-25 — Reel covers must fit the Instagram main page.** New standing rule in `AGENTS.md` (3:4 center crop); seven existing Instagram covers were rebuilt to fit. Site files not changed.
