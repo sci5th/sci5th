@@ -2,12 +2,12 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ASI_CHRONOLOGY } from "./asi-chronology";
-import { formatClockDate } from "./asi-time";
+import { formatDate } from "./asi-time";
 
 describe("asitime chronology", () => {
   it("lists entries newest first with valid dates", () => {
     const dates = ASI_CHRONOLOGY.map((e) => e.date);
-    dates.forEach((d) => expect(() => formatClockDate(d)).not.toThrow());
+    dates.forEach((d) => expect(() => formatDate(d)).not.toThrow());
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 

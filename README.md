@@ -47,18 +47,17 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │       ├── about/
 │   │       │   └── page.tsx            # About — how content is produced, scope
 │   │       ├── asitime/
-│   │       │   └── page.tsx            # asitime — ASI clock + news chronology
+│   │       │   └── page.tsx            # asitime — AI news
 │   │       └── human-knowledge/
 │   │           └── page.tsx            # Knowledge — interactive tree
 │   ├── components/
 │   │   ├── ScienceTreeHero.tsx         # Animated landing-page hero: science tree (React, rAF)
-│   │   ├── AsiTimeFace.tsx             # asitime clock face
 │   │   ├── AsiChronologySlides.tsx     # asitime news pictures
 │   │   ├── AsiChronologyVideo.tsx      # asitime news reels
 │   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data
-│   │   ├── asi-time.ts                 # asitime clock settings
+│   │   ├── asi-time.ts                 # Date formatting for asitime
 │   │   └── asi-chronology.ts           # asitime news entries
 │   └── types/
 │       └── css.d.ts
@@ -75,7 +74,7 @@ component conventions. The site is dark-only with modest pastel accents.
 | --------------------------- | ----------------------------------------------------------------- |
 | `/`                         | sci5th landing — tagline + animated hero                          |
 | `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
-| `/asitime`                  | asitime — 12-hour clock (AI 4:00, AGI 8:00, ASI 12:00) + chronology |
+| `/asitime`                  | asitime — AI news in plain words (AI -> AGI -> ASI)               |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure

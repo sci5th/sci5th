@@ -46,7 +46,6 @@ the same values.
 | `accent.rose` / `accent.rose-dim` | `#e7b9c7` / `#d17893` | Category — Social Sciences (`cat-social`), `rose` = `brand.pink`, hue ~342°. Icon uses `rose-dim`. |
 | `accent.sage` / `accent.sage-dim` | `#a3d4bd` / `#68b893` | Category — Humanities (`cat-humanities`), hue ~152°. Icon uses `sage-dim`. |
 | `accent.lilac` / `accent.lilac-dim` | `#c4b0e3` / `#9470cc` | Category — Professions & Interdisciplinary (`cat-professions`), hue ~262°. Icon uses `lilac-dim`. |
-| `accent.red` | `#e5484d` | `/asitime` only: the ASI dot pulses `brand.pink` → `accent.red` → `brand.pink` (`asitime-pulse` keyframes; CSS var `--accent-red`). Not a category colour. |
 | `feedback.error` | `#d98b8b` | Only real errors — never instructional copy |
 
 All pastel accents pass WCAG AA (contrast ≥ 4.8 : 1) against `ink.900`.
