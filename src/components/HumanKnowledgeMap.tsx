@@ -94,7 +94,7 @@ function TreeRow({
           href={`/knowledge-gallery/${gallery.slug}`}
           className="km-gallery-badge"
           onClick={(e) => e.stopPropagation()}
-          aria-label={`Open ${gallery.title} in Knowledge Gallery`}
+          aria-label={`Open ${gallery.title} in Gallery`}
         >
           gallery →
         </Link>
@@ -340,7 +340,7 @@ export default function HumanKnowledgeMap() {
 
   return (
     <div className="km-root">
-      <h2 className="km-title">System of Human Knowledge</h2>
+      <h2 className="km-title">Knowledge</h2>
       <p className="km-subtitle">Interactive Folder Tree</p>
 
       {/* Toolbar — row 1: search */}
@@ -427,7 +427,7 @@ export default function HumanKnowledgeMap() {
         <div
           className="km-tree"
           role="tree"
-          aria-label="System of Human Knowledge"
+          aria-label="Knowledge"
           onKeyDown={handleKeyDown}
         >
           {rows.map((row, i) => (

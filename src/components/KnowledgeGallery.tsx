@@ -238,7 +238,7 @@ function SectionTabs({
 }) {
   return (
     <nav
-      aria-label="Knowledge Gallery sections"
+      aria-label="Gallery sections"
       className="mb-6 flex justify-center md:mb-8"
     >
       <ul className="flex flex-wrap items-center justify-center gap-1 rounded-lg border border-line-700 bg-ink-900 p-1">

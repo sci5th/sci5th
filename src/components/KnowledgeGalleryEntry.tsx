@@ -53,7 +53,7 @@ export default function KnowledgeGalleryEntryView({
               className="inline-flex items-center gap-1.5 text-sm text-text-300 transition-colors hover:text-text-100 focus-visible:text-text-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <ArrowLeftIcon className="h-4 w-4" />
-              <span>Back to Knowledge Gallery</span>
+              <span>Back to Gallery</span>
             </a>
           }
         >
@@ -61,7 +61,7 @@ export default function KnowledgeGalleryEntryView({
             fallbackHref="/knowledge-gallery"
             href={backHref}
             appendFromSection
-            label="Back to Knowledge Gallery"
+            label="Back to Gallery"
           />
         </Suspense>
         <Link

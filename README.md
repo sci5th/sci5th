@@ -85,7 +85,7 @@ component conventions. The site is dark-only with modest pastel accents.
 | Route                       | Description                                                       |
 | --------------------------- | ----------------------------------------------------------------- |
 | `/`                         | sci5th landing — tagline + animated hero                          |
-| `/human-knowledge`          | Human Knowledge — interactive folder tree of fields               |
+| `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
 | `/knowledge-gallery`        | Knowledge Gallery — curated step-by-step explorations             |
 | `/knowledge-gallery/[slug]` | Knowledge Gallery entry — hero (image or Unity demo) + step cards |
 | `/asitime`                  | asitime — 12-hour clock (AI 4:00, AGI 8:00, ASI 12:00) + chronology |

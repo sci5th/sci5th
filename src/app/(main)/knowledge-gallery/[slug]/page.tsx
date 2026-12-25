@@ -18,9 +18,9 @@ export async function generateMetadata({
   const entry = findKnowledgeGalleryEntry(slug);
   // Title template in src/app/layout.tsx appends " | sci5th"; we only
   // supply the leading segment here.
-  if (!entry) return { title: "Not found | Knowledge Gallery" };
+  if (!entry) return { title: "Not found | Gallery" };
   return {
-    title: `${entry.title} | Knowledge Gallery`,
+    title: `${entry.title} | Gallery`,
     description: entry.summary,
   };
 }

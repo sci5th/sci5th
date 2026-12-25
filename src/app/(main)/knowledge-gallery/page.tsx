@@ -7,7 +7,7 @@ import KnowledgeGalleryFocusHandler from "@/components/KnowledgeGalleryFocusHand
 export const metadata = {
   title: "Knowledge Gallery",
   description:
-    "Knowledge Gallery — step-by-step explorations of topics from the System of Human Knowledge. Curated interactive entries on science, math, and ideas.",
+    "Knowledge Gallery — step-by-step explorations of topics from the Knowledge page. Curated interactive entries on science, math, and ideas.",
 };
 
 // Note: this page is fully static (`output: "export"` in `next.config.ts`).

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 
 // Reads `?focus=<slug>` from the URL and scrolls the matching gallery
-// card into view. Used by the entry page's "Back to Knowledge Gallery"
+// card into view. Used by the entry page's "Back to Gallery"
 // button so the user returns to exactly the card they came from.
 //
 // No visual highlight — the scroll alone is enough to orient the user.
@@ -18,7 +18,7 @@ export default function KnowledgeGalleryFocusHandler() {
     if (!focusSlug) return;
 
     const el = document.querySelector<HTMLElement>(
-      `[data-card-slug="${CSS.escape(focusSlug)}"]`,
+      `[data-card-slug="${CSS.escape(focusSlug)}"]`
     );
     if (!el) return;
 

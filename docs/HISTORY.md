@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-25 — Shorter page names.** Menu now says "knowledge" and "gallery"; the tree page title "System of Human Knowledge" became "Knowledge"; the gallery page keeps its title "Knowledge Gallery". Addresses and tree paths unchanged.
 - **2026-12-25 — Reels must fit the middle 3:4 part.** New standing rule in `AGENTS.md`, so one reel file also works in Threads next to a picture.
 - **2026-12-25 — Threads text.** New standing rule in `AGENTS.md`: news longer than 500 characters gets a compressed Threads version (first one: 25 Dec).
 - **2026-12-25 — Daily test folders.** New standing rule in `AGENTS.md`: all versions go into a dated `test` folder for each wordmark until the owner chooses.

@@ -23,8 +23,8 @@ export default function AboutPage() {
             How content is produced
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            The taxonomy in Human Knowledge is hand-curated. The step-by-step
-            explainers in Knowledge Gallery are drafted with AI assistance, then
+            The taxonomy on the Knowledge page is hand-curated. The step-by-step
+            explainers in the Gallery are drafted with AI assistance, then
             lightly edited &mdash; they aim to follow the consensus view in each
             field, but they have not been reviewed by subject-matter experts.
             Treat them as a starting point for your own reading, not as a

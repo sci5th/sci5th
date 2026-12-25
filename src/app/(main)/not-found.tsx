@@ -24,7 +24,7 @@ export default function NotFound() {
             href="/knowledge-gallery"
             className="rounded-md border border-line-700 bg-ink-800 px-4 py-2 font-mono text-xs uppercase tracking-wide text-text-100 transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           >
-            Knowledge Gallery
+            Gallery
           </Link>
         </div>
       </div>

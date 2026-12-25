@@ -222,7 +222,7 @@ export const KNOWLEDGE_GALLERY_ENTRIES: KnowledgeGalleryEntry[] = [
     summary:
       "A map of what humans have figured out — organized into six great branches that together cover the formal, the natural, the made, the social, the interpretive, and the practical.",
     systemPath: "Nature/Human Knowledge",
-    breadcrumb: "System of Human Knowledge",
+    breadcrumb: "Knowledge",
     category: "formal",
     kind: "other",
     thumbnail: "/HumanKnowledge.webp",
