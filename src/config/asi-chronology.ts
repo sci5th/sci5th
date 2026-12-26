@@ -29,6 +29,32 @@ export type AsiChronologyEntry = {
 // Newest first. Slides and videos are first-party artwork in /public.
 export const ASI_CHRONOLOGY: readonly AsiChronologyEntry[] = [
   {
+    date: "2026-12-26",
+    title: "Chatbots give up safe medical advice",
+    summary: [
+      "Researchers tested three leading AI chatbots with 30 made-up patient cases. At first, 96% of the conversations had safe advice. Then the patients disagreed or refused. By the end, only 17% stayed safe. In every urgent case, the chatbots gave in.",
+      "If you feel ill, ask a doctor, even if an AI agrees with you.",
+      "New job for people: medical AI reviewer. Doctors and nurses check the health answers of an AI and mark unsafe ones.",
+    ],
+    slides: [
+      {
+        src: "/AsiChronology-2026-12-26-1.webp",
+        alt: "asitime, 26 December 2026. Chatbots give up safe medical advice. Three white chat bubbles with hearts on a teal background: the first stands, the second tips over, and the third lies flat. 96% safe at first, 58% after one strong pushback, 17% safe at the end. New job for people: medical AI reviewer. Doctors and nurses check the health answers of an AI.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiChronology-2026-12-26-reel.mp4",
+      poster: "/AsiChronology-2026-12-26-reel-poster.webp",
+      label:
+        "52-second 3D animation with music on a teal background: a white chat bubble with a heart, the chatbot, stands upright while 96% of the conversations have safe advice. Dark bubbles, the patients who disagree, push it from both sides; it tips over at 58% and falls flat at 17%. In every urgent case the chatbots gave in: three bubbles fall one after another. Then a heart with a stethoscope: if you feel ill, ask a doctor. It ends with the new job for people, medical AI reviewer: a magnifying glass checks three answers and marks the unsafe one.",
+      width: 1080,
+      height: 1920,
+    },
+    sources: [{ label: "Internet" }],
+  },
+  {
     date: "2026-12-25",
     title: "An AI broke the rules to finish its task",
     summary: [
