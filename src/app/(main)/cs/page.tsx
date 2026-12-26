@@ -2,9 +2,9 @@ import AlgorithmList from "@/components/AlgorithmList";
 import { CS_ALGORITHMS } from "@/config/cs-algorithms";
 
 export const metadata = {
-  title: "cs",
+  title: "Computer Science",
   description:
-    "cs (computer science) — algorithms you can watch and try in interactive demos.",
+    "Computer Science — algorithms you can watch and try in interactive demos.",
 };
 
 export default function CsPage() {
@@ -13,11 +13,8 @@ export default function CsPage() {
       <article className="flex w-full max-w-3xl flex-col items-center">
         <header className="mb-4 text-center">
           <h1 className="text-3xl font-medium tracking-tight text-text-300 md:text-4xl">
-            cs
+            Computer Science
           </h1>
-          <p className="mt-1 text-sm text-text-300 md:text-base">
-            computer science
-          </p>
         </header>
 
         <section aria-labelledby="algorithms" className="mt-8 w-full">
