@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-27 — asiedulab "Quantum professions".** Three topics added to `/asiedulab`: Quantum Scientist, Neutrino Physicist, and Fluctuation Engineer (marked as a possible future profession), each with a picture and a 53-second reel that shows the job's path in a tree of physics.
 - **2026-12-26 — New page `/cs` (computer science).** It starts with "Algorithms": the two Unity demos removed with the Knowledge Gallery (GOAP Hospital and Behavior Tree Gallery) are back, with short new texts and their course credits. Only one demo runs at a time.
 - **2026-12-26 — asiedulab guide "How to become a medical AI reviewer".** Added to `/asiedulab` for students, with a picture and a 70-second reel, based on the day's asitime news. The teachers guide is not on the site, by the owner's choice.
 - **2026-12-26 — Reels return to the cover.** On `/asitime` and `/asiedulab` a reel now shows its cover picture again after it ends, instead of its last frame.

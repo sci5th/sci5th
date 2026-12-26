@@ -14,6 +14,96 @@ export type AsiEduLabEntry = {
 // reels are lighter web copies of the Instagram files.
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
+    date: "2026-12-27",
+    title: "Quantum professions: Quantum Scientist",
+    summary: [
+      "A quantum scientist uses the smallest parts of nature to build better computers and sensors.",
+    ],
+    steps: [
+      "The work: control tiny quantum parts with lasers and microwaves.",
+      "What to learn: physics, math, and coding. Many jobs ask for a PhD.",
+      "Where: research labs, universities, and technology companies.",
+    ],
+    closing:
+      "The way to this job: physics, quantum mechanics, and quantum information science.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-quantum-scientist-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum professions: Quantum Scientist. Uses the smallest parts of nature to build better computers and sensors. A 3D person with a tablet stands next to a golden quantum computer on a green background. The work: controls tiny quantum parts with lasers and microwaves. What to learn: physics, math, and coding; many jobs ask for a PhD. Where: research labs, universities, and technology companies.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-quantum-scientist-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-quantum-scientist-reel-poster.webp",
+      label:
+        "53-second 3D animation with music: a quantum scientist next to a golden quantum computer. A tree of physics appears, and the path to this job lights up: physics, quantum mechanics, quantum information science, quantum scientist. Then come the work, what to learn, and where. It ends with the question: Could this be your job?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
+    title: "Quantum professions: Neutrino Physicist",
+    summary: [
+      "A neutrino physicist studies neutrinos, tiny particles that pass through almost everything.",
+    ],
+    steps: [
+      "The work: build giant detectors and look for rare flashes of light.",
+      "What to learn: physics, math, statistics, and coding, usually with a PhD.",
+      "Where: universities and labs. Many detectors are underground.",
+    ],
+    closing:
+      "The way to this job: physics, quantum mechanics, particle physics, and neutrino physics.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-neutrino-physicist-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum professions: Neutrino Physicist. Studies neutrinos, tiny particles that pass through almost everything. A 3D person with a flashlight stands on a small boat inside a giant detector full of golden sensors, where a ring of sensors glows blue. The work: builds giant detectors and looks for rare flashes of light. What to learn: physics, math, statistics, and coding, usually with a PhD. Where: universities and labs; many detectors are underground.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-neutrino-physicist-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-neutrino-physicist-reel-poster.webp",
+      label:
+        "53-second 3D animation with music: a neutrino physicist on a small boat inside a giant detector, where rings of blue light appear on golden sensors. A tree of physics appears, and the path to this job lights up: physics, quantum mechanics, particle physics, neutrino physics, neutrino physicist. Then come the work, what to learn, and where. It ends with the question: Could this be your job?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
+    title: "Quantum professions: Fluctuation Engineer",
+    summary: [
+      "A possible future profession. A fluctuation engineer would use the natural ripples of empty space to change materials.",
+    ],
+    steps: [
+      "The work: put a material between two tiny mirrors and test it.",
+      "What to learn: physics, materials science, nanotechnology, and coding.",
+      "Today: this is not a job title yet. Physicists do this research in labs.",
+    ],
+    closing:
+      "The way to this job: physics, quantum mechanics, condensed matter physics, quantum materials, and fluctuation engineering.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-fluctuation-engineer-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum professions: Fluctuation Engineer, a possible future profession. Would use the natural ripples of empty space to change materials. A 3D person turns a knob on one of two mirrors with neon edges; glowing ripples and a sheet of atoms float between them on a dark background. The work: put a material between two tiny mirrors and test it. What to learn: physics, materials science, nanotechnology, and coding. Today: not a job title yet; physicists do this research in labs.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-fluctuation-engineer-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-fluctuation-engineer-reel-poster.webp",
+      label:
+        "53-second neon 3D animation with music: a fluctuation engineer turns a knob on one of two mirrors, and glowing ripples move around a sheet of atoms between them. A tree of physics appears, and the path to this possible future job lights up: physics, quantum mechanics, condensed matter physics, quantum materials, fluctuation engineering, fluctuation engineer. Then come the work, what to learn, and today. It ends with the question: Could you be the first?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
     date: "2026-12-26",
     title: "How to become a medical AI reviewer",
     summary: [
