@@ -11,6 +11,7 @@
 // What gets hashed:
 //   • Every /public/*.webp
 //   • Every /public/*.mp4
+//   • Every Unity WebGL build file under /public/UnityGames/ (.js, .unityweb)
 //   • Logo SVGs and favicons (so brand updates also bust caches)
 //
 // Anything not in the manifest falls through to the raw URL. New file
@@ -31,12 +32,18 @@ const PUBLIC_DIR = resolve(ROOT, "public");
 const OUT = resolve(ROOT, "src/config/asset-manifest.ts");
 
 const GLOBS = [
-  // Top-level WebP pictures (asitime, asiedulab).
+  // Top-level WebP pictures (asitime, asiedulab, cs).
   { dir: PUBLIC_DIR, recursive: false, ext: [".webp"] },
   // Logo SVGs + favicons referenced from brand config.
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
   // Short videos (asitime, asiedulab reels).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
+  // Unity WebGL builds (cs demos).
+  {
+    dir: resolve(PUBLIC_DIR, "UnityGames"),
+    recursive: true,
+    ext: [".js", ".unityweb"],
+  },
 ];
 
 async function* walk(dir, recursive) {

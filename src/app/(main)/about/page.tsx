@@ -24,12 +24,12 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The taxonomy on the Knowledge page is hand-curated. The news on the
-            asitime page and the guides on the asiedulab page are drafted with
-            AI assistance, then lightly edited &mdash; they aim to describe each
-            topic correctly and in plain words, but they have not been reviewed
-            by subject-matter experts. Treat them as a starting point for your
-            own reading, not as a citation in their own right. If you spot an
-            error, please report it.
+            asitime page, the guides on the asiedulab page, and the texts on the
+            cs page are drafted with AI assistance, then lightly edited &mdash;
+            they aim to describe each topic correctly and in plain words, but
+            they have not been reviewed by subject-matter experts. Treat them as
+            a starting point for your own reading, not as a citation in their
+            own right. If you spot an error, please report it.
           </p>
         </section>
 
@@ -40,8 +40,9 @@ export default function AboutPage() {
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The pictures, videos, and music on this site are original work made
             for it with AI assistance. The sci5th logo and the site design are
-            original, too. If something that comes from somewhere else is ever
-            used, it is credited next to where it appears.
+            original, too. The two Unity demos on the cs page are different:
+            they were built by following online courses, and each course is
+            credited next to its demo.
           </p>
         </section>
 

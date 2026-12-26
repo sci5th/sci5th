@@ -13,6 +13,7 @@ export default function Navigation() {
     { href: "/human-knowledge", label: "knowledge" },
     { href: "/asitime", label: "asitime" },
     { href: "/asiedulab", label: "asiedulab" },
+    { href: "/cs", label: "cs" },
     { href: "/about", label: "about" },
   ];
 

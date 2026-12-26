@@ -50,6 +50,8 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │       │   └── page.tsx            # asitime — AI news
 │   │       ├── asiedulab/
 │   │       │   └── page.tsx            # asiedulab — study and lesson guides
+│   │       ├── cs/
+│   │       │   └── page.tsx            # cs — computer science: algorithms
 │   │       └── human-knowledge/
 │   │           └── page.tsx            # Knowledge — interactive tree
 │   ├── components/
@@ -57,12 +59,16 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │   ├── EntryList.tsx               # Entries on asitime and asiedulab
 │   │   ├── AsiChronologySlides.tsx     # Entry pictures
 │   │   ├── AsiChronologyVideo.tsx      # Entry reels
+│   │   ├── AlgorithmList.tsx           # Algorithms on the cs page (one demo runs at a time)
+│   │   ├── UnityHero.tsx               # Click-to-play wrapper for Unity demos
+│   │   ├── UnityPlayer.tsx             # Unity WebGL loader (client-only)
 │   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data
 │   │   ├── asi-time.ts                 # Date formatting for asitime
 │   │   ├── asi-chronology.ts           # asitime news entries
-│   │   └── asi-edu-lab.ts              # asiedulab topics
+│   │   ├── asi-edu-lab.ts              # asiedulab topics
+│   │   └── cs-algorithms.ts            # cs algorithms and course credits
 │   └── types/
 │       └── css.d.ts
 │
@@ -70,7 +76,8 @@ component conventions. The site is dark-only with modest pastel accents.
     ├── sci5th_Logo_Black.svg
     ├── sci5th_Logo_Blue.svg
     ├── AsiChronology-*                 # asitime pictures and reels
-    └── AsiEduLab-*                     # asiedulab pictures and reels
+    ├── AsiEduLab-*                     # asiedulab pictures and reels
+    └── UnityGames/                     # Unity WebGL builds (course-based, see cs page)
 ```
 
 ## Pages
@@ -81,6 +88,7 @@ component conventions. The site is dark-only with modest pastel accents.
 | `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
 | `/asitime`                  | asitime — AI news in plain words                                  |
 | `/asiedulab`                | asiedulab — study guides and lesson ideas                         |
+| `/cs`                       | cs — computer science: algorithms with Unity demos                |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure

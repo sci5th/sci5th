@@ -86,6 +86,7 @@ Type scale (rem): `xs 0.75` · `sm 0.875` · `base 1` · `lg 1.125` · `xl 1.375
 | Logo strip | `(main)/layout.tsx` | default, hover, focus-visible | `bg-ink-600` with Black wordmark + Black/Blue/Pink SVG pair. |
 | Footer | `(main)/layout.tsx` | default | `bg-ink-900`, `text-text-500`. |
 | Home tagline + hero | `(main)/page.tsx` + `ScienceTreeHero.tsx` | default, reduced-motion | Frameless 16:9 container (`bg-ink-700`, no border, no radius) so the hero blends seamlessly into the page background. Hosts the animated five-dimensions hero (autoplay + loop, no controls); honors `prefers-reduced-motion` by holding a static near-end composition. |
+| `UnityHero` + `UnityPlayer` | `src/components/UnityHero.tsx`, `UnityPlayer.tsx` | thumbnail, hover, focus-visible, loading, playing, fullscreen, error | Click-to-play Unity demo on `/cs` in a 16:9 frame on `border-line-700`. Nothing loads before Play; `AlgorithmList` runs one demo at a time. |
 | `HumanKnowledgeMap` | `src/components/HumanKnowledgeMap.tsx` | see below | Scoped `km-*` CSS, category colors, full ARIA treeview. |
 
 ### Knowledge tree states
