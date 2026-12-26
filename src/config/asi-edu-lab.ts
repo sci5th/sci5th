@@ -14,6 +14,40 @@ export type AsiEduLabEntry = {
 // reels are lighter web copies of the Instagram files.
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
+    date: "2026-12-26",
+    title: "Nature",
+    summary: [
+      "What is nature? Follow one river from the mountains to the sea, and seven sciences explain it on the way:",
+    ],
+    steps: [
+      "Physics: the Sun lifts water into the sky, and gravity pulls it back down.",
+      "Earth science: grain by grain, a river carves its valley through rock.",
+      "Chemistry: water is H₂O, two hydrogen atoms and one oxygen atom.",
+      "Biology: fish take oxygen from the water with their gills.",
+      "Ecology: trees shade the water, insects feed the fish, and fish feed the birds.",
+      "Mathematics: the wider the river, the bigger its curves. One full curve is about 11 river widths long.",
+      "Astronomy: the Moon’s gravity pulls on the sea and makes the tides.",
+    ],
+    closing:
+      "Your turn: find water near you and ask three questions. Where does it come from? Where does it go? Who needs it?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-26-nature-1.webp",
+        alt: "Nature: What is nature? A river winds from snowy mountains through green land to the sea. Seven sciences are marked along it: physics, Earth science, chemistry, biology, ecology, mathematics, and astronomy.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-26-nature-reel.mp4",
+      poster: "/AsiEduLab-2026-12-26-nature-reel-poster.webp",
+      label:
+        "101-second 3D animation with slow jazz-rock music based on Bach: one river flows from snowy mountains to the sea, and seven sciences each explain a part of it, from physics to astronomy. It ends with three questions to ask about water near you.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
     date: "2026-12-25",
     title: "How to become an AI tester",
     summary: [

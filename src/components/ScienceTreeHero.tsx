@@ -9,13 +9,6 @@ import {
   useState,
 } from "react";
 import {
-  MusicalNoteIcon,
-  PauseIcon,
-  PlayIcon,
-} from "@heroicons/react/24/outline";
-import { assetUrl } from "@/config/asset-manifest";
-import { HOME_MUSIC, animationTimeAt } from "@/config/home-music";
-import {
   CYCLE2_START,
   SCIENCE_BRANCHES,
   SCIENCE_BRIDGES,
@@ -1517,25 +1510,11 @@ function ToBeContinued({
   );
 }
 
-// ── Music ───────────────────────────────────────────────────────────────────
-/** off = the silent autoplay; the others follow the <audio> element. */
-type MusicState = "off" | "playing" | "paused" | "ended";
-
-const MUSIC_LABEL: Record<MusicState, string> = {
-  off: "Play with music",
-  playing: "Pause",
-  paused: "Play",
-  ended: "Play again",
-};
-
 // ── Stage ───────────────────────────────────────────────────────────────────
 export default function ScienceTreeHero() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [music, setMusic] = useState<MusicState>("off");
-  const musicOff = music === "off";
 
   // `mounted` gates the animated scene so SSR emits only the outer
   // container — avoiding hydration mismatch on dynamic transforms/opacities.
@@ -1611,10 +1590,9 @@ export default function ScienceTreeHero() {
     return () => ro.disconnect();
   }, [mounted]);
 
-  // Autoplay once without sound, then hold the final frame. Reduced motion →
-  // final frame. Once the visitor starts the music, the music leads instead.
+  // Autoplay once, then hold the final frame. Reduced motion → final frame.
   useEffect(() => {
-    if (!mounted || !musicOff) return;
+    if (!mounted) return;
     if (reducedMotion) {
       setTime(DURATION);
       return;
@@ -1636,57 +1614,7 @@ export default function ScienceTreeHero() {
       rafRef.current = null;
       startRef.current = null;
     };
-  }, [mounted, reducedMotion, musicOff]);
-
-  // With music: the audio element is the clock, so pausing, seeking with the
-  // media keys or a slow connection can never pull picture and sound apart.
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (musicOff || !audio) return;
-    if (reducedMotion || music === "ended") {
-      setTime(DURATION);
-      return;
-    }
-    if (music !== "playing") return;
-    let raf = 0;
-    let last: number | null = null;
-    let pos = audio.currentTime;
-    const step = (ts: number) => {
-      // Some browsers report the position in coarse steps: run on the frame
-      // clock and lean gently toward the reported position.
-      const real = audio.currentTime;
-      const dt = last == null || audio.readyState < 3 ? 0 : (ts - last) / 1000;
-      last = ts;
-      pos += dt;
-      pos = Math.abs(real - pos) > 0.25 ? real : pos + (real - pos) * 0.1;
-      setTime(animationTimeAt(pos));
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [music, musicOff, reducedMotion]);
-
-  const toggleMusic = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    // From the start (first play, play again): the camera leads again.
-    if (audio.ended || audio.currentTime === 0) setManualCam(null);
-    audio.play().catch((error: unknown) => {
-      // Pausing while it is still loading is not a failure.
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      setMusic("off");
-    });
-  };
-  const MusicIcon =
-    music === "playing"
-      ? PauseIcon
-      : music === "paused"
-        ? PlayIcon
-        : MusicalNoteIcon;
+  }, [mounted, reducedMotion]);
 
   // Camera: 0 = Cycle 1 panel, 1 = Cycle 2 panel. It follows the timeline
   // until the visitor scrolls / swipes.
@@ -1787,125 +1715,100 @@ export default function ScienceTreeHero() {
   }, [mounted]);
 
   return (
-    <>
-      <div
-        ref={containerRef}
-        role="img"
-        aria-label="Science tree in two cycles. Cycle 1: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI; dotted threads link every subject on the left to every subject on the right; Human and AI merge into one point, mirroring how Nature split. Cycle 2 grows straight out of that point into New Physics, New Mathematics, New Chemistry, New Programming, New Biology and New Data, and ends with Human, Android and Super AI, which merge into one point the way Cycle 1 ended, followed by the words to be continued."
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          overflow: "hidden",
-          background: PAGE_BG,
-          // Vertical swipes are handled in code (see the touch listeners).
-          touchAction: "pan-x pinch-zoom",
-          overscrollBehavior: "contain",
-        }}
-      >
-        {/* Film grain over the whole hero box (not just the scaled stage),
+    <div
+      ref={containerRef}
+      role="img"
+      aria-label="Science tree in two cycles. Cycle 1: Nature branches into Physics and Mathematics; Physics leads to Chemistry, then Biology, then the human being; Mathematics leads to Programming, then Data, then AI; dotted threads link every subject on the left to every subject on the right; Human and AI merge into one point, mirroring how Nature split. Cycle 2 grows straight out of that point into New Physics, New Mathematics, New Chemistry, New Programming, New Biology and New Data, and ends with Human, Android and Super AI, which merge into one point the way Cycle 1 ended, followed by the words to be continued."
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        background: PAGE_BG,
+        // Vertical swipes are handled in code (see the touch listeners).
+        touchAction: "pan-x pinch-zoom",
+        overscrollBehavior: "contain",
+      }}
+    >
+      {/* Film grain over the whole hero box (not just the scaled stage),
           so there is no visible seam where the stage ends. */}
-        {mounted && !reducedMotion && !lite && <Grain t={time} />}
-        {mounted && (
-          <LiteContext.Provider value={lite}>
+      {mounted && !reducedMotion && !lite && <Grain t={time} />}
+      {mounted && (
+        <LiteContext.Provider value={lite}>
+          <div
+            style={{
+              position: "relative",
+              width: layout.width,
+              height: layout.height,
+              transform: `scale(${scale})`,
+              transformOrigin: "center",
+              flexShrink: 0,
+              overflow: "hidden",
+            }}
+          >
+            {/* The world: two stage-sized panels, panned by the camera. */}
             <div
               style={{
-                position: "relative",
-                width: layout.width,
-                height: layout.height,
-                transform: `scale(${scale})`,
-                transformOrigin: "center",
-                flexShrink: 0,
-                overflow: "hidden",
+                position: "absolute",
+                left: 0,
+                top: 0,
+                width: worldW,
+                height: worldH,
+                transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
+                willChange: lite ? undefined : "transform",
               }}
             >
-              {/* The world: two stage-sized panels, panned by the camera. */}
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  width: worldW,
-                  height: worldH,
-                  transform: `translate(${-layout.cycleOffset.x * cam}px, ${-layout.cycleOffset.y * cam}px)`,
-                  willChange: lite ? undefined : "transform",
-                }}
-              >
-                {([1, 2] as const).map((c) => (
-                  <div
-                    key={c}
-                    style={{
-                      position: "absolute",
-                      left: c === 2 ? layout.cycleOffset.x : 0,
-                      top: c === 2 ? layout.cycleOffset.y : 0,
-                      width: layout.width,
-                      height: layout.height,
-                      pointerEvents: "none",
-                    }}
-                  >
-                    <Cloud
-                      t={c === 1 ? time : time - (CYCLE2_START - 1)}
-                      width={layout.width}
-                      height={layout.height}
-                    />
-                  </div>
-                ))}
-                <Lines
-                  t={time}
-                  placed={placed}
-                  width={worldW}
-                  height={worldH}
-                  rowGap={layout.positions.physics.y - layout.positions.root.y}
-                />
-                {SCIENCE_NODES.map((n, i) => (
-                  <NodeView
-                    key={n.key}
-                    node={placed[n.key]}
-                    index={i}
-                    t={time}
+              {([1, 2] as const).map((c) => (
+                <div
+                  key={c}
+                  style={{
+                    position: "absolute",
+                    left: c === 2 ? layout.cycleOffset.x : 0,
+                    top: c === 2 ? layout.cycleOffset.y : 0,
+                    width: layout.width,
+                    height: layout.height,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <Cloud
+                    t={c === 1 ? time : time - (CYCLE2_START - 1)}
+                    width={layout.width}
+                    height={layout.height}
                   />
-                ))}
-                <ToBeContinued t={time} placed={placed} layout={layout} />
-              </div>
-              {/* Soft fade at the top edge when the view has moved down, so the
-              bottom of Cycle 1 dissolves instead of being cut off. */}
-              <div
-                aria-hidden
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: layout.height * 0.13,
-                  background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
-                  opacity: cam,
-                  pointerEvents: "none",
-                }}
+                </div>
+              ))}
+              <Lines
+                t={time}
+                placed={placed}
+                width={worldW}
+                height={worldH}
+                rowGap={layout.positions.physics.y - layout.positions.root.y}
               />
+              {SCIENCE_NODES.map((n, i) => (
+                <NodeView key={n.key} node={placed[n.key]} index={i} t={time} />
+              ))}
+              <ToBeContinued t={time} placed={placed} layout={layout} />
             </div>
-          </LiteContext.Provider>
-        )}
-      </div>
-      {/* Sound never starts by itself; nothing is downloaded before the click. */}
-      <audio
-        ref={audioRef}
-        src={assetUrl(HOME_MUSIC.src)}
-        preload="none"
-        onPlay={() => setMusic("playing")}
-        onPause={(e) => setMusic(e.currentTarget.ended ? "ended" : "paused")}
-        onEnded={() => setMusic("ended")}
-      />
-      <button
-        type="button"
-        onClick={toggleMusic}
-        title={HOME_MUSIC.title}
-        className="absolute bottom-3 right-3 flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-line-700 bg-ink-800/80 px-2.5 text-sm text-text-300 transition-colors hover:text-text-100 focus-visible:text-text-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue md:bottom-4 md:right-6 md:px-4"
-      >
-        <MusicIcon className="h-5 w-5" aria-hidden="true" />
-        <span className="sr-only md:not-sr-only">{MUSIC_LABEL[music]}</span>
-      </button>
-    </>
+            {/* Soft fade at the top edge when the view has moved down, so the
+              bottom of Cycle 1 dissolves instead of being cut off. */}
+            <div
+              aria-hidden
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                top: 0,
+                height: layout.height * 0.13,
+                background: `linear-gradient(${PAGE_BG}, ${PAGE_BG}00)`,
+                opacity: cam,
+                pointerEvents: "none",
+              }}
+            />
+          </div>
+        </LiteContext.Provider>
+      )}
+    </div>
   );
 }

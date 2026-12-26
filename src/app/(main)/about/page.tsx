@@ -39,14 +39,9 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The pictures, videos, and music on this site are original work made
-            for it with AI assistance, with one exception: the music on the home
-            page is by Johann Sebastian Bach (&ldquo;Ich ruf zu dir, Herr Jesu
-            Christ,&rdquo; BWV 639), which is in the public domain. This version
-            was made for the site by computer, with free pipe organ sounds from
-            the Versilian Community Sample Library (CC0). The sci5th logo and
-            the site design are original, too. If something that comes from
-            somewhere else is ever used, it is credited next to where it
-            appears.
+            for it with AI assistance. The sci5th logo and the site design are
+            original, too. If something that comes from somewhere else is ever
+            used, it is credited next to where it appears.
           </p>
         </section>
 

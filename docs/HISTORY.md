@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-26 — asiedulab topic "Nature".** Added to `/asiedulab`: one river from the mountains to the sea, explained by seven sciences, with a jazz-rock version of Bach's BWV 639 (plucked double bass). By the owner's choice its artwork has no wordmark, square or date.
+- **2026-12-26 — Home page music removed.** At the owner's request the "Play with music" button and the Bach recording are gone; the hero plays silently again, exactly as before. Last version with the music: commit `76f98b1`.
 - **2026-12-25 — Music on the home page.** A "Play with music" button plays our own organ version of Bach's BWV 639 (public-domain score, CC0 organ samples), and the science tree grows in time with the bars. Without the button the hero works as before.
 - **2026-12-25 — Gray asiedulab title.** The `/asiedulab` title and its square are now `text-300`, matching `/asitime`; before, light purple with a pink square.
 - **2026-12-25 — Gray asitime title.** The `/asitime` title and its dot are now light gray (`text-300`), the owner's choice; before, gold with a pink dot. The gray of the logo row was tried first but was too hard to see.
