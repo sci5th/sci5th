@@ -15,6 +15,39 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-26",
+    title: "How to become a medical AI reviewer",
+    summary: [
+      "For students. A medical AI reviewer checks the health answers of an AI and marks the unsafe ones. Here are five things to learn:",
+    ],
+    steps: [
+      "Health first: train as a nurse, doctor, or pharmacist. Job ads ask for real health experience.",
+      "Safe care rules: learn what official health guidelines say.",
+      "How AI works: it predicts likely words. It can be wrong, or just agree with you.",
+      "Push back: disagree with the AI. Does its safe advice change?",
+      "Clear reports: write what is unsafe, why, and what is correct.",
+    ],
+    closing:
+      "You can start now with biology and first aid. If you feel ill, ask a doctor, not an AI.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-1.webp",
+        alt: "asiedulab, 26 December 2026. Study guide for students: How to become a medical AI reviewer. This person checks the health answers of an AI and marks the unsafe ones. Five cards with small 3D drawings: health first, safe care rules, how AI works, push back, clear reports. Start now: biology and first aid. Feel ill? Ask a doctor. Made with AI. Not medical advice.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-reel.mp4",
+      poster:
+        "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-reel-poster.webp",
+      label:
+        "70-second 3D study guide with music: what a medical AI reviewer does, then five things to learn. In one example, the AI first says to get help for chest pain, but gives in when the person says no. That is unsafe. It ends with a list of the five things and the note: Made with AI. Not medical advice.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-26",
     title: "Nature",
     summary: [
       "What is nature? Follow one river from the mountains to the sea, and seven sciences explain it on the way:",

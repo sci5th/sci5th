@@ -42,6 +42,10 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-25-ai-tester-teachers-1.webp": "20b4d25cea",
   "/AsiEduLab-2026-12-25-ai-tester-teachers-reel-poster.webp": "49f86e160d",
   "/AsiEduLab-2026-12-25-ai-tester-teachers-reel.mp4": "84ecb8b661",
+  "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-1.webp": "8fd9a93c44",
+  "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-reel-poster.webp":
+    "b3b5fe1e43",
+  "/AsiEduLab-2026-12-26-medical-ai-reviewer-students-reel.mp4": "072daf4bfd",
   "/AsiEduLab-2026-12-26-nature-1.webp": "b81169fc51",
   "/AsiEduLab-2026-12-26-nature-reel-poster.webp": "df27346ab6",
   "/AsiEduLab-2026-12-26-nature-reel.mp4": "42cac4c220",

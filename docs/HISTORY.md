@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-26 — asiedulab guide "How to become a medical AI reviewer".** Added to `/asiedulab` for students, with a picture and a 70-second reel, based on the day's asitime news. The teachers guide is not on the site, by the owner's choice.
 - **2026-12-26 — Reels return to the cover.** On `/asitime` and `/asiedulab` a reel now shows its cover picture again after it ends, instead of its last frame.
 - **2026-12-26 — asitime news "Chatbots give up safe medical advice".** Added to `/asitime` with a picture and a 52-second reel.
 - **2026-12-26 — asiedulab topic "Nature".** Added to `/asiedulab`: one river from the mountains to the sea, explained by seven sciences, with a jazz-rock version of Bach's BWV 639 (plucked double bass). By the owner's choice its artwork has no wordmark, square or date.
