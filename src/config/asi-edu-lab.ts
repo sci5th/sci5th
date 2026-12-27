@@ -15,6 +15,35 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-27",
+    title: "Neutrino Physics",
+    summary: [
+      "The science of “ghost particles.” A neutrino is a tiny particle with almost no mass.",
+    ],
+    steps: [
+      "They pass through almost everything. Trillions fly through you every second, and you feel nothing.",
+      "They change as they fly. There are three types: electron, muon, and tau. One can turn into another.",
+      "Scientists catch them underground. Giant detectors wait for a tiny flash of light.",
+    ],
+    closing: "Neutrinos bring us news from inside the Sun.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-neutrino-physics-1.webp",
+        alt: "asiedulab, 27 December 2026. Neutrino Physics, the science of ghost particles. A neutrino is a tiny particle with almost no mass. Three pictures: 1. Lines in three colors fly from the Sun straight through a scientist. They pass through almost everything; trillions fly through you every second, and you feel nothing. 2. Three colored balls named electron, muon, and tau on one line that changes color. They change as they fly; there are three types, and one can turn into another. 3. A neutrino goes through a mountain into an underground detector, where a ring of sensors lights up next to a scientist in a small boat. Scientists catch them underground; giant detectors wait for a tiny flash of light. Neutrinos bring us news from inside the Sun.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-neutrino-physics-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-neutrino-physics-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: a neutrino flies through a wall, the Earth, and a scientist. Three neutrinos named electron, muon, and tau turn into each other. The scientist tries to catch neutrinos with a net, but they fly through it. In a giant detector under a mountain, one neutrino hits an atom, and a ring of light appears. Then neutrinos stream out from inside the Sun. It ends with the question: Would you like to catch one?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
     title: "Fluctuation Engineering",
     summary: [
       "A future field of engineering. A fluctuation is a small, random change.",

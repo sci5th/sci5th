@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-27 — asiedulab topic "Neutrino Physics".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a picture and a one-minute reel with original music, in the colors of the owner's neutrino scientist costume.
 - **2026-12-27 — asiedulab topic "Fluctuation Engineering".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a neon picture and a 58-second reel with original music.
 - **2026-12-27 — GOAP instruction box removed.** At the owner's request the "How to control it" box is gone from `/cs`; the camera buttons, mouse, and keyboard still work.
 - **2026-12-27 — New music and cloud names on the home page.** A "Play with music" button starts the science tree again with an original 36-second piece composed for it (`public/home-music.mp3`); the first pass stays silent. The clouds inside the two cycles are now named BUSINESS and NEW BUSINESS.
