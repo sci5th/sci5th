@@ -10,7 +10,7 @@
 //
 // What gets hashed:
 //   • Every /public/*.webp
-//   • Every /public/*.mp4
+//   • Every /public/*.mp4 and *.mp3
 //   • Every Unity WebGL build file under /public/UnityGames/ (.js, .unityweb)
 //   • Logo SVGs and favicons (so brand updates also bust caches)
 //
@@ -38,6 +38,8 @@ const GLOBS = [
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
   // Short videos (asitime, asiedulab reels).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
+  // Music (home page).
+  { dir: PUBLIC_DIR, recursive: false, ext: [".mp3"] },
   // Unity WebGL builds (cs demos).
   {
     dir: resolve(PUBLIC_DIR, "UnityGames"),

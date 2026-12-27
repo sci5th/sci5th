@@ -39,8 +39,10 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The pictures, videos, and music on this site are original work made
-            for it with AI assistance. The sci5th logo and the site design are
-            original, too. The two Unity demos on the cs page are different:
+            for it with AI assistance. The home page music is an original piece
+            played with free, public-domain (CC0) recordings of instruments from
+            Versilian Studios and Karoryfer. The sci5th logo and the site design
+            are original, too. The two Unity demos on the cs page are different:
             they were built by following online courses, and each course is
             credited next to its demo.
           </p>

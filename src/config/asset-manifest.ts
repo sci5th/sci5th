@@ -72,6 +72,7 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/apple-touch-icon.png": "443be3a069",
   "/favicon-32x32.png": "089e4474cd",
   "/favicon.ico": "44bfd8d463",
+  "/home-music.mp3": "72237db7c4",
   "/sci5th_Logo_Black.svg": "3fec14766a",
   "/sci5th_Logo_Blue.svg": "0c361d1043",
   "/sci5th_Logo_Pink.svg": "7673a871af",

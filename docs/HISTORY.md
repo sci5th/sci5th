@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-27 — GOAP instruction box removed.** At the owner's request the "How to control it" box is gone from `/cs`; the camera buttons, mouse, and keyboard still work.
+- **2026-12-27 — New music and cloud names on the home page.** A "Play with music" button starts the science tree again with an original 36-second piece composed for it (`public/home-music.mp3`); the first pass stays silent. The clouds inside the two cycles are now named BUSINESS and NEW BUSINESS.
 - **2026-12-27 — Camera controls for the GOAP demo.** On `/cs` the hospital view can be moved and zoomed with the mouse, keyboard, or on-screen buttons, with limits, "Reset view", and a short instruction. The Unity project is not available, so `unityCamera.ts` presses the build's own camera keys.
 - **2026-12-27 — Quantum professions in the knowledge tree.** Particle Physics and Condensed Matter Physics moved under Quantum Mechanics, "Quantum Information & Computing" renamed to "Quantum Information Science", and the paths to Quantum Scientist, Neutrino Physicist, and Fluctuation Engineer (possible future job) added.
 - **2026-12-27 — asiedulab "Quantum professions".** Three topics added to `/asiedulab`: Quantum Scientist, Neutrino Physicist, and Fluctuation Engineer (marked as a possible future profession), each with a picture and a 53-second reel that shows the job's path in a tree of physics.

@@ -67,6 +67,8 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data
+│   │   ├── science-tree.ts             # Home page science tree: subjects, timing, layouts
+│   │   ├── home-music.ts               # Home page music
 │   │   ├── asi-time.ts                 # Date formatting for asitime
 │   │   ├── asi-chronology.ts           # asitime news entries
 │   │   ├── asi-edu-lab.ts              # asiedulab topics

@@ -438,6 +438,22 @@ export const SCIENCE_TREE_DURATION = +(
   2.2
 ).toFixed(3);
 
+/**
+ * The name of each cycle's cloud: it fades in behind the dotted threads as
+ * they start to connect the two sides.
+ */
+export const SCIENCE_CLOUD_NAMES: Record<
+  ScienceCycle,
+  { label: string; appear: number; dur: number }
+> = {
+  1: { label: "BUSINESS", appear: 9.6, dur: 1.8 },
+  2: {
+    label: "NEW BUSINESS",
+    appear: toCycle2Time(9.6),
+    dur: +(1.8 * CYCLE2_SPEED).toFixed(3),
+  },
+};
+
 // ── Layouts ────────────────────────────────────────────────────────────────
 // "landscape" is the desktop stage; "portrait" is used when the hero is
 // taller than it is wide (phones, upright tablets) so labels stay legible.
