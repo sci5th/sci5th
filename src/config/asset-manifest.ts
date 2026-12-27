@@ -52,6 +52,10 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-27-fluctuation-engineer-1.webp": "f52ee1d9b6",
   "/AsiEduLab-2026-12-27-fluctuation-engineer-reel-poster.webp": "710d512640",
   "/AsiEduLab-2026-12-27-fluctuation-engineer-reel.mp4": "8162a78c0a",
+  "/AsiEduLab-2026-12-27-fluctuation-engineering-1.webp": "3a15ef8300",
+  "/AsiEduLab-2026-12-27-fluctuation-engineering-reel-poster.webp":
+    "c596235d1f",
+  "/AsiEduLab-2026-12-27-fluctuation-engineering-reel.mp4": "6300d9fe74",
   "/AsiEduLab-2026-12-27-neutrino-physicist-1.webp": "0fe4451f2f",
   "/AsiEduLab-2026-12-27-neutrino-physicist-reel-poster.webp": "bfb06ef569",
   "/AsiEduLab-2026-12-27-neutrino-physicist-reel.mp4": "3b768ab7ee",

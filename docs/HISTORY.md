@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-27 — asiedulab topic "Fluctuation Engineering".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a neon picture and a 58-second reel with original music.
 - **2026-12-27 — GOAP instruction box removed.** At the owner's request the "How to control it" box is gone from `/cs`; the camera buttons, mouse, and keyboard still work.
 - **2026-12-27 — New music and cloud names on the home page.** A "Play with music" button starts the science tree again with an original 36-second piece composed for it (`public/home-music.mp3`); the first pass stays silent. The clouds inside the two cycles are now named BUSINESS and NEW BUSINESS.
 - **2026-12-27 — Camera controls for the GOAP demo.** On `/cs` the hospital view can be moved and zoomed with the mouse, keyboard, or on-screen buttons, with limits, "Reset view", and a short instruction. The Unity project is not available, so `unityCamera.ts` presses the build's own camera keys.

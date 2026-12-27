@@ -15,6 +15,36 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-27",
+    title: "Fluctuation Engineering",
+    summary: [
+      "A future field of engineering. A fluctuation is a small, random change.",
+    ],
+    steps: [
+      "Empty space is never still. Like the sea on a calm day, it always has tiny ripples.",
+      "Two mirrors choose the ripples. Only ripples that fit can stay between them.",
+      "The ripples change a material. It can work in a new way, with no extra heat or light.",
+    ],
+    closing:
+      "Scientists test this in labs today. Could it be your job one day?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-fluctuation-engineering-1.webp",
+        alt: "asiedulab, 27 December 2026. Fluctuation Engineering, a future field of engineering. A fluctuation is a small, random change. Three neon pictures: 1. A paper boat on a calm sea of glowing lines. Empty space is never still; like the sea on a calm day, it always has tiny ripples. 2. Messy waves outside two mirrors and three neat waves between them. Two mirrors choose the ripples; only ripples that fit can stay between them. 3. A gray sheet of atoms, an arrow, and the same sheet glowing between two mirrors. The ripples change a material; it can work in a new way, with no extra heat or light. Scientists test this in labs today.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-fluctuation-engineering-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-fluctuation-engineering-reel-poster.webp",
+      label:
+        "58-second neon 3D animation with music: a paper boat on a calm sea of glowing lines. The sea turns into the ripples of empty space, and two mirrors move close together, so only the ripples that fit stay between them. An engineer moves a mirror, and the ripples change. A gray sheet of atoms goes between the mirrors and starts to glow. It ends with the question: Could it be your job one day?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
     title: "Quantum professions: Quantum Scientist",
     summary: [
       "A quantum scientist uses the smallest parts of nature to build better computers and sensors.",
