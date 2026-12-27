@@ -382,7 +382,7 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                   ],
                 },
                 {
-                  name: "Quantum Information & Computing",
+                  name: "Quantum Information Science",
                   c: [
                     {
                       name: "Quantum Hardware",
@@ -433,6 +433,34 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                     { name: "Quantum Cryptography & QKD" },
                     { name: "Quantum Complexity Theory" },
                     { name: "Quantum Simulation" },
+                    { name: "Quantum Scientist" },
+                  ],
+                },
+                {
+                  name: "Particle Physics",
+                  c: [
+                    {
+                      name: "Neutrino Physics",
+                      c: [{ name: "Neutrino Physicist" }],
+                    },
+                  ],
+                },
+                {
+                  name: "Condensed Matter Physics (Physics of Materials)",
+                  c: [
+                    {
+                      name: "Quantum Materials",
+                      c: [
+                        {
+                          name: "Fluctuation Engineering",
+                          c: [
+                            {
+                              name: "Fluctuation Engineer (Possible Future Job)",
+                            },
+                          ],
+                        },
+                      ],
+                    },
                   ],
                 },
                 { name: "Quantum Optics" },
@@ -465,8 +493,6 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                 { name: "General Relativity" },
               ],
             },
-            { name: "Particle Physics" },
-            { name: "Condensed Matter" },
             {
               name: "Astrophysics & Cosmology",
               c: [
