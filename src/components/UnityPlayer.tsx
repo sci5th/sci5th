@@ -7,6 +7,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { StopIcon } from "@heroicons/react/24/solid";
 import { assetUrl } from "@/config/asset-manifest";
+import CameraButtons from "./CameraButtons";
+import { attachUnityCamera, type CameraDriver } from "./unityCamera";
 
 // The Unity WebGL loader attaches `createUnityInstance` to the global scope
 // after `WebGL_build.loader.js` executes. We declare it here so TypeScript
@@ -34,6 +36,8 @@ interface UnityPlayerProps {
   gameName: string;
   /** If true, asset filenames carry the `.unityweb` suffix (gzipped). */
   useUnityWebExtension?: boolean;
+  /** Adds mouse, keyboard and on-screen control of the build's camera. */
+  cameraControls?: boolean;
   /** If provided, a Stop button is shown next to the fullscreen toggle. */
   onStop?: () => void;
   /**
@@ -53,11 +57,14 @@ export default function UnityPlayer({
   gamePath,
   gameName,
   useUnityWebExtension = true,
+  cameraControls = false,
   onStop,
   maxWidth = 1280,
   maxHeight = 720,
 }: UnityPlayerProps) {
+  const areaRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const cameraRef = useRef<CameraDriver | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [unityReady, setUnityReady] = useState(false);
@@ -78,6 +85,20 @@ export default function UnityPlayer({
   useEffect(() => {
     setDimensions({ width: 1280, height: 720 });
   }, [isFullscreen]);
+
+  // Declared before the loader effect, so its listeners come before Unity's.
+  useEffect(() => {
+    if (!cameraControls || !canvasRef.current || !areaRef.current) return;
+    const { driver, detach } = attachUnityCamera(
+      canvasRef.current,
+      areaRef.current
+    );
+    cameraRef.current = driver;
+    return () => {
+      cameraRef.current = null;
+      detach();
+    };
+  }, [cameraControls]);
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -167,7 +188,7 @@ export default function UnityPlayer({
   };
 
   return (
-    <div className="flex w-full flex-col items-center">
+    <div ref={areaRef} className="flex w-full flex-col items-center">
       <div
         ref={containerRef}
         className={
@@ -228,7 +249,30 @@ export default function UnityPlayer({
           }
           style={{ backgroundColor: "#000" }}
         />
+
+        {isFullscreen && (
+          <div className="absolute right-4 top-4 flex flex-wrap items-center justify-end gap-1.5">
+            {cameraControls && (
+              <CameraButtons getDriver={() => cameraRef.current} />
+            )}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              title="Exit full screen"
+              aria-label="Exit full screen"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line-700 bg-ink-800 text-text-300 transition-colors hover:border-brand-pink hover:text-text-100 focus-visible:text-text-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+            >
+              <ArrowsPointingInIcon className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
+
+      {cameraControls && (
+        <div className="mt-3">
+          <CameraButtons getDriver={() => cameraRef.current} />
+        </div>
+      )}
 
       <div className="mt-2 flex w-full items-center justify-between gap-3">
         {onStop ? (

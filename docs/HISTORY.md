@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-27 — Camera controls for the GOAP demo.** On `/cs` the hospital view can be moved and zoomed with the mouse, keyboard, or on-screen buttons, with limits, "Reset view", and a short instruction. The Unity project is not available, so `unityCamera.ts` presses the build's own camera keys.
 - **2026-12-27 — Quantum professions in the knowledge tree.** Particle Physics and Condensed Matter Physics moved under Quantum Mechanics, "Quantum Information & Computing" renamed to "Quantum Information Science", and the paths to Quantum Scientist, Neutrino Physicist, and Fluctuation Engineer (possible future job) added.
 - **2026-12-27 — asiedulab "Quantum professions".** Three topics added to `/asiedulab`: Quantum Scientist, Neutrino Physicist, and Fluctuation Engineer (marked as a possible future profession), each with a picture and a 53-second reel that shows the job's path in a tree of physics.
 - **2026-12-26 — New page `/cs` (computer science).** It starts with "Algorithms": the two Unity demos removed with the Knowledge Gallery (GOAP Hospital and Behavior Tree Gallery) are back, with short new texts and their course credits. Only one demo runs at a time.

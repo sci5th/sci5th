@@ -3,9 +3,11 @@ export type CsAlgorithm = {
   title: string;
   summary: string;
   demo: string;
+  /** Short "what to do, and how" lines shown under the demo. */
+  controls?: readonly { action: string; how: string }[];
   thumbnail: string;
   /** `path` is a folder under /public with a WebGL build, no trailing slash. */
-  unity: { path: string; name: string };
+  unity: { path: string; name: string; cameraControls?: boolean };
   /** The course the demo was built from; always shown next to the demo. */
   credit: { author: string; course: string; url: string };
 };
@@ -16,9 +18,37 @@ export const CS_ALGORITHMS: readonly CsAlgorithm[] = [
     title: "Goal-Oriented Action Planning (GOAP)",
     summary:
       "Each character has a goal and a list of actions it can take. It works out which steps lead to the goal, and it makes a new plan when something changes.",
-    demo: "In this hospital, patients, nurses, doctors, and a janitor plan their own steps. Click “Cubicle” or “Toilet,” then click the floor to add one. Drag it to the trash can to remove it.",
+    demo: "In this hospital, patients, nurses, doctors, and a janitor plan their own steps. Add rooms and watch how everyone changes their plans.",
+    controls: [
+      {
+        action: "Add a room",
+        how: "Click “Cubicle” or “Toilet,” then click the floor.",
+      },
+      { action: "Move a room", how: "Drag it with the left mouse button." },
+      { action: "Remove a room", how: "Drag it to the trash can." },
+      {
+        action: "Move the view",
+        how: "Hold the arrow buttons, use W, A, S, D or the arrow keys, or drag with the right mouse button.",
+      },
+      {
+        action: "Zoom",
+        how: "Use the mouse wheel, the plus and minus buttons, or R and F.",
+      },
+      {
+        action: "Full screen",
+        how: "Click the button at the bottom right of the demo. Press Esc to go back.",
+      },
+      {
+        action: "Lost?",
+        how: "Click “Reset view.” To start again, press Stop, then Play.",
+      },
+    ],
     thumbnail: "/GOAP.webp",
-    unity: { path: "/UnityGames/GOAP_Hospital", name: "GOAP Hospital" },
+    unity: {
+      path: "/UnityGames/GOAP_Hospital",
+      name: "GOAP Hospital",
+      cameraControls: true,
+    },
     credit: {
       author: "Penny de Byl",
       course: "Goal-Oriented Action Planning",

@@ -62,6 +62,8 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │   ├── AlgorithmList.tsx           # Algorithms on the cs page (one demo runs at a time)
 │   │   ├── UnityHero.tsx               # Click-to-play wrapper for Unity demos
 │   │   ├── UnityPlayer.tsx             # Unity WebGL loader (client-only)
+│   │   ├── CameraButtons.tsx           # On-screen camera buttons for a Unity demo
+│   │   ├── unityCamera.ts              # Moves a Unity camera by pressing its keys
 │   │   └── HumanKnowledgeMap.tsx       # Interactive knowledge tree component
 │   ├── config/
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import UnityHero from "@/components/UnityHero";
 import type { CsAlgorithm } from "@/config/cs-algorithms";
 
@@ -16,7 +16,16 @@ export default function AlgorithmList({
   return (
     <ul className="mt-6 flex flex-col gap-12">
       {algorithms.map(
-        ({ slug, title, summary, demo, thumbnail, unity, credit }) => (
+        ({
+          slug,
+          title,
+          summary,
+          demo,
+          controls,
+          thumbnail,
+          unity,
+          credit,
+        }) => (
           <li key={slug}>
             <article className="flex flex-col gap-4">
               <h3 className="text-xl font-medium text-text-100 md:text-2xl">
@@ -33,6 +42,23 @@ export default function AlgorithmList({
                 <p>{summary}</p>
                 <p>{demo}</p>
               </div>
+              {controls && (
+                <section className="rounded-lg border border-line-700 bg-ink-900 p-4 text-sm leading-relaxed">
+                  <h4 className="font-medium text-text-100">
+                    How to control it
+                  </h4>
+                  <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
+                    {controls.map(({ action, how }) => (
+                      <Fragment key={action}>
+                        <dt className="mt-1 text-accent-sand sm:mt-0">
+                          {action}
+                        </dt>
+                        <dd className="text-text-300">{how}</dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </section>
+              )}
               <p className="text-xs text-text-300 md:text-sm">
                 Unity demo, built by following the course{" "}
                 <a

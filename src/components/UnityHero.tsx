@@ -4,7 +4,7 @@ import UnityPlayer from "./UnityPlayer";
 
 interface UnityHeroProps {
   thumbnail: string;
-  unity: { path: string; name: string };
+  unity: { path: string; name: string; cameraControls?: boolean };
   playing: boolean;
   onPlay: () => void;
   onStop: () => void;
@@ -22,6 +22,7 @@ export default function UnityHero({
       <UnityPlayer
         gamePath={unity.path}
         gameName={unity.name}
+        cameraControls={unity.cameraControls}
         onStop={onStop}
       />
     );
