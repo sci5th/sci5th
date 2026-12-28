@@ -15,6 +15,60 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-27",
+    title: "Quantum Mechanics, part 1: What is it?",
+    summary: ["The science of the very tiny world."],
+    steps: [
+      "Everything is made of tiny parts. Atoms and electrons follow their own strange rules.",
+      "Energy comes in steps. In an atom, an electron jumps from step to step. It is never in between.",
+      "Tiny things act like waves, too. One electron makes one dot. Many electrons make stripes, like waves do.",
+    ],
+    closing: "One small packet of energy is called a quantum.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum Mechanics, part 1: What is it? The science of the very tiny world. Three pictures: 1. An apple, and a magnifying glass that shows an atom with electrons inside it. Everything is made of tiny parts; atoms and electrons follow their own strange rules. 2. An electron jumps from one step of a staircase to the next. Energy comes in steps; in an atom, an electron jumps from step to step and is never in between. 3. Electrons fly to a wall with two slits, and dots on a screen behind it form stripes. Tiny things act like waves, too; one electron makes one dot, and many electrons make stripes, like waves do. One small packet of energy is called a quantum.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: we fly into an apple and find atoms with electrons. An electron jumps up and down a staircase and is never in between. A small packet of energy, a quantum, flies in, and the electron jumps one step up. Then waves pass through two slits and make stripes on a screen. One electron makes one dot, and many electrons make the same stripes. It ends with the words: Next: Part 2, Strange rules.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
+    title: "Quantum Mechanics, part 2: Strange rules",
+    summary: ["In the tiny world, strange things are normal."],
+    steps: [
+      "Many states at once. A particle can be like a spinning coin: both sides at the same time. This is called superposition.",
+      "Measuring changes it. When we measure the particle, it shows only one state.",
+      "Two particles can be linked. Measure one, and you know the other, even when it is far away. This is called entanglement.",
+    ],
+    closing: "Strange, but true.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum Mechanics, part 2: Strange rules. In the tiny world, strange things are normal. Three pictures: 1. A spinning coin that shows a star and a moon together, between two small coins, one with the star and one with the moon. Many states at once; a particle can be like a spinning coin, both sides at the same time. 2. The spinning coin, an arrow, and the coin under a magnifying glass, where it shows only the star. Measuring changes it; when we measure the particle, it shows only one state. 3. A coin with a star on the Earth and a coin with a moon on the Moon, joined by two twisted lines. Two particles can be linked; measure one, and you know the other, even when it is far away. The names: superposition, measurement, entanglement.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: a coin has a star on one side and a moon on the other. It spins fast, and we see both sides at once, like a particle in superposition. A magnifying glass stops the coin, and it shows only one side: first the star, then the moon twice. Two linked coins travel to the Earth and the Moon. When one shows the star, the other shows the moon. This is called entanglement. It ends with the words: Strange, but true.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
     title: "Neutrino Physics",
     summary: [
       "The science of “ghost particles.” A neutrino is a tiny particle with almost no mass.",

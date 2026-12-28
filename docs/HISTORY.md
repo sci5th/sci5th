@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-28 — asiedulab topic "Quantum Mechanics", parts 1 and 2.** Added to `/asiedulab`: "What is it?" and "Strange rules", each with three simple steps for school students, a picture, and a one-minute reel with original music. Part 2 uses the colors of the owner's photo instead of the site palette.
 - **2026-12-27 — asiedulab topic "Neutrino Physics".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a picture and a one-minute reel with original music, in the colors of the owner's neutrino scientist costume.
 - **2026-12-27 — asiedulab topic "Fluctuation Engineering".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a neon picture and a 58-second reel with original music.
 - **2026-12-27 — GOAP instruction box removed.** At the owner's request the "How to control it" box is gone from `/cs`; the camera buttons, mouse, and keyboard still work.
