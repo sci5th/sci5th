@@ -14,28 +14,28 @@ export type AsiEduLabEntry = {
 // reels are lighter web copies of the Instagram files.
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
-    date: "2026-12-27",
-    title: "Quantum Mechanics, part 1: What is it?",
-    summary: ["The science of the very tiny world."],
+    date: "2026-12-28",
+    title: "Quantum Mechanics, part 3: Quantum around us",
+    summary: ["It is already in your pocket."],
     steps: [
-      "Everything is made of tiny parts. Atoms and electrons follow their own strange rules.",
-      "Energy comes in steps. In an atom, an electron jumps from step to step. It is never in between.",
-      "Tiny things act like waves, too. One electron makes one dot. Many electrons make stripes, like waves do.",
+      "Your phone. Its chip has billions of tiny switches. They control electrons, and electrons follow quantum rules.",
+      "Laser light. When light passes an atom, the atom can add the same light. Many stores use lasers to read barcodes.",
+      "Quantum computers. A normal bit is 0 or 1. A qubit can be both at once. Quantum computers still make many errors, and scientists are improving them.",
     ],
-    closing: "One small packet of energy is called a quantum.",
+    closing: "Tiny rules make big inventions.",
     slides: [
       {
-        src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-1.webp",
-        alt: "asiedulab, 27 December 2026. Quantum Mechanics, part 1: What is it? The science of the very tiny world. Three pictures: 1. An apple, and a magnifying glass that shows an atom with electrons inside it. Everything is made of tiny parts; atoms and electrons follow their own strange rules. 2. An electron jumps from one step of a staircase to the next. Energy comes in steps; in an atom, an electron jumps from step to step and is never in between. 3. Electrons fly to a wall with two slits, and dots on a screen behind it form stripes. Tiny things act like waves, too; one electron makes one dot, and many electrons make stripes, like waves do. One small packet of energy is called a quantum.",
+        src: "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-1.webp",
+        alt: "asiedulab, 28 December 2026. Quantum Mechanics, part 3: Quantum around us. It is already in your pocket. Three pictures: 1. A phone, and a magnifying glass that shows its chip with small switches. Your phone: its chip has billions of tiny switches, and they work with quantum rules. 2. A laser with glowing atoms inside sends red light to a barcode on a box. Laser light: atoms give out the same light together, and many stores use it to read barcodes. 3. A golden quantum computer, and a spinning coin that shows 0 and 1 together. Quantum computers: their qubits can be 0 and 1 at once, and scientists are still improving them. Tiny rules make big inventions.",
         width: 1080,
         height: 1350,
       },
     ],
     video: {
-      src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel.mp4",
-      poster: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel-poster.webp",
+      src: "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel.mp4",
+      poster: "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel-poster.webp",
       label:
-        "One-minute 3D animation with music: we fly into an apple and find atoms with electrons. An electron jumps up and down a staircase and is never in between. A small packet of energy, a quantum, flies in, and the electron jumps one step up. Then waves pass through two slits and make stripes on a screen. One electron makes one dot, and many electrons make the same stripes. It ends with the words: Next: Part 2, Strange rules.",
+        "One-minute 3D animation with music: a phone opens and shows a tiny chip. We fly over its many small switches, and one switch turns on and lets electrons pass. Then a laser shines, and three atoms add the same light. A scanner reads barcodes on boxes in a store. A golden quantum computer appears. A coin shows 0 or 1, like a normal bit, and a second coin shows both at once, like a qubit. Some qubits turn red because of errors, and a line of light repairs them. It ends with the words: Tiny rules make big inventions.",
       width: 1080,
       height: 1920,
     },
@@ -63,6 +63,33 @@ export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
       poster: "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel-poster.webp",
       label:
         "One-minute 3D animation with music: a coin has a star on one side and a moon on the other. It spins fast, and we see both sides at once, like a particle in superposition. A magnifying glass stops the coin, and it shows only one side: first the star, then the moon twice. Two linked coins travel to the Earth and the Moon. When one shows the star, the other shows the moon. This is called entanglement. It ends with the words: Strange, but true.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-27",
+    title: "Quantum Mechanics, part 1: What is it?",
+    summary: ["The science of the very tiny world."],
+    steps: [
+      "Everything is made of tiny parts. Atoms and electrons follow their own strange rules.",
+      "Energy comes in steps. In an atom, an electron jumps from step to step. It is never in between.",
+      "Tiny things act like waves, too. One electron makes one dot. Many electrons make stripes, like waves do.",
+    ],
+    closing: "One small packet of energy is called a quantum.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-1.webp",
+        alt: "asiedulab, 27 December 2026. Quantum Mechanics, part 1: What is it? The science of the very tiny world. Three pictures: 1. An apple, and a magnifying glass that shows an atom with electrons inside it. Everything is made of tiny parts; atoms and electrons follow their own strange rules. 2. An electron jumps from one step of a staircase to the next. Energy comes in steps; in an atom, an electron jumps from step to step and is never in between. 3. Electrons fly to a wall with two slits, and dots on a screen behind it form stripes. Tiny things act like waves, too; one electron makes one dot, and many electrons make stripes, like waves do. One small packet of energy is called a quantum.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel.mp4",
+      poster: "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: we fly into an apple and find atoms with electrons. An electron jumps up and down a staircase and is never in between. A small packet of energy, a quantum, flies in, and the electron jumps one step up. Then waves pass through two slits and make stripes on a screen. One electron makes one dot, and many electrons make the same stripes. It ends with the words: Next: Part 2, Strange rules.",
       width: 1080,
       height: 1920,
     },
