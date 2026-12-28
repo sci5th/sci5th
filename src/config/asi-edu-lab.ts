@@ -15,6 +15,36 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-28",
+    title: "What is Physics?",
+    summary: ["The science of how the world works. Follow one ball and see."],
+    steps: [
+      "Force. The ball is still. It needs a push. A push or a pull is called a force.",
+      "Gravity. Gravity pulls the ball down, and it gets faster.",
+      "Energy. Height turns into speed, and speed turns into height. Energy changes its form. It never disappears.",
+      "Sound. The ball hits a bar, and the bar shakes. The air shakes, too, and we hear sound.",
+      "Electricity. It makes light, the fastest thing there is. It makes magnets, too, and they pull the steel ball up.",
+      "Orbit. The ball flies so fast that it falls around the Earth. The Moon has an orbit, too.",
+    ],
+    closing: "Physics is everywhere. Just ask: why?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-28-physics-1.webp",
+        alt: "#Physics, 28 December 2026. What is Physics? The science of how the world works. Six pictures of the same red ball with a star: 1. A hammer hits the ball. Force: a push or a pull. 2. The ball rolls down a hill. Gravity: it pulls things down. 3. The ball goes around a loop. Energy: it never disappears. 4. The ball jumps on colored bars, and dots around it move like waves. Sound: the air shakes. 5. Blue-green coils and a bright lamp. Electricity: it makes light and magnets. 6. The ball and the Moon fly around the Earth. Orbit: falling around the Earth. Physics is everywhere. Just ask: Why?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-28-physics-reel.mp4",
+      poster: "/AsiEduLab-2026-12-28-physics-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: we follow one ball. A hammer pushes it, and a magnet pulls it. It rolls down a hill, through a loop, and over more hills, while two bars show how height turns into speed and back. It jumps down a row of colored bars and plays a melody, and the air around it shakes. It presses a button, a lamp lights up, and magnetic coils pull it up into space. There it flies around the Earth, like the Moon. It ends with the words: Physics is everywhere. Just ask: Why?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-28",
     title: "Quantum Mechanics, part 3: Quantum around us",
     summary: ["It is already in your pocket."],
     steps: [

@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-28 — Texts for school students.** New standing rule in `AGENTS.md`: everything, under every tag, is explained in a way school students can understand.
+- **2026-12-28 — asiedulab topic "What is Physics?".** Added to `/asiedulab`: one ball shows force, gravity, energy, sound, electricity, and orbit, with a picture and a one-minute reel with original music. At the owner's request this topic uses the wordmark "#Physics" instead of "asiedulab"; the date stays.
 - **2026-12-28 — asiedulab topic "Quantum Mechanics", part 3.** Added to `/asiedulab`: "Quantum around us" (phone chips, laser light, quantum computers), with a picture and a one-minute reel with original music, in the colors of the "Nature" reel and the site. The three parts are listed newest first.
 - **2026-12-28 — asiedulab topic "Quantum Mechanics", parts 1 and 2.** Added to `/asiedulab`: "What is it?" and "Strange rules", each with three simple steps for school students, a picture, and a one-minute reel with original music. Part 2 mixes the colors of the "Nature" reel with the site palette, and its background changes with every scene.
 - **2026-12-27 — asiedulab topic "Neutrino Physics".** Added to `/asiedulab`: a simple explanation for school students in three steps, with a picture and a one-minute reel with original music, in the colors of the owner's neutrino scientist costume.
