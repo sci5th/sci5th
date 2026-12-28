@@ -15,6 +15,39 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-28",
+    title: "What is Human Knowledge?",
+    summary: [
+      "Everything people have learned so far. Follow one small light, an idea, and see how knowledge grows.",
+    ],
+    steps: [
+      "Ask. It starts with a question.",
+      "Try. People try, make mistakes, and learn.",
+      "Share. People tell other people. When you share an idea, you still have it.",
+      "Write. Writing keeps ideas for thousands of years. Books carry them around the world.",
+      "Check. Long ago, people thought the Sun moved around the Earth. They checked it. The Earth moves around the Sun. Science checks ideas and fixes mistakes.",
+      "Grow. Every person can add a small piece. Together, knowledge grows like a tree.",
+    ],
+    closing:
+      "There is still so much that we don’t know. Your question can be next. What will you add?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-28-human-knowledge-1.webp",
+        alt: "#HumanKnowledge, 28 December 2026. What is Human Knowledge? Everything people have learned so far. Six pictures: 1. A child raises her hands under a big, bright question mark. Ask: it starts with a question. 2. A boy is happy because the round wheel rolls; a wheel with six sides stands behind it. Try: mistakes help us learn. 3. Five people sit around a fire, and each one has a small light above the head. Share: share an idea, and you still have it. 4. An old man writes bright signs on a big stone. Write: it keeps ideas for a long time. 5. A scientist with a telescope looks at the Earth and the Sun. Check: science fixes mistakes. 6. People stand around a tree with six bright branches. Grow: knowledge grows like a tree. What will you add?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-28-human-knowledge-reel.mp4",
+      poster: "/AsiEduLab-2026-12-28-human-knowledge-reel-poster.webp",
+      label:
+        "One-minute 3D animation with music: we follow one small light. It draws a question mark above a child. A boy tries a square wheel and a wheel with six sides, and then a round wheel works. The light goes from person to person around a fire. It writes signs on a stone, and books fly around the Earth. A scientist looks through a telescope, and the Sun and the Earth change places, so the Earth moves around the Sun. People add small lights, and a tree grows with six branches: Math, Nature, Technology, People, History and Art, Jobs and Skills. Then many question marks appear in the dark. It ends with the words: What will you add? Your question can be next.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-28",
     title: "What is Physics?",
     summary: ["The science of how the world works. Follow one ball and see."],
     steps: [

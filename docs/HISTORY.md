@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-28 — asiedulab topic "What is Human Knowledge?".** Added to `/asiedulab` under `#HumanKnowledge`: six steps (ask, try, share, write, check, grow), with a picture and a one-minute reel with original music. The tree in the reel has the same six main branches as the knowledge page, with simpler names.
+- **2026-12-28 — Hashtags instead of wordmarks.** New standing rule in `AGENTS.md`: new pictures, reels, and covers show a topic hashtag (first one: `#Physics`) instead of "asitime" or "asiedulab"; the date stays, and page, folder, and file names do not change.
 - **2026-12-28 — Texts for school students.** New standing rule in `AGENTS.md`: everything, under every tag, is explained in a way school students can understand.
 - **2026-12-28 — asiedulab topic "What is Physics?".** Added to `/asiedulab`: one ball shows force, gravity, energy, sound, electricity, and orbit, with a picture and a one-minute reel with original music. At the owner's request this topic uses the wordmark "#Physics" instead of "asiedulab"; the date stays.
 - **2026-12-28 — asiedulab topic "Quantum Mechanics", part 3.** Added to `/asiedulab`: "Quantum around us" (phone chips, laser light, quantum computers), with a picture and a one-minute reel with original music, in the colors of the "Nature" reel and the site. The three parts are listed newest first.
