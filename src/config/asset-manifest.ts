@@ -66,10 +66,10 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel-poster.webp":
     "f97716c66e",
   "/AsiEduLab-2026-12-27-quantum-mechanics-part-1-reel.mp4": "db480100dc",
-  "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-1.webp": "c555f8703b",
+  "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-1.webp": "87d4540a44",
   "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel-poster.webp":
-    "8bb9be59c1",
-  "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel.mp4": "893f216db1",
+    "75495ddada",
+  "/AsiEduLab-2026-12-27-quantum-mechanics-part-2-reel.mp4": "c22eb0eef1",
   "/AsiEduLab-2026-12-27-quantum-scientist-1.webp": "2a0c7388be",
   "/AsiEduLab-2026-12-27-quantum-scientist-reel-poster.webp": "9a99445f10",
   "/AsiEduLab-2026-12-27-quantum-scientist-reel.mp4": "07e8c19108",
