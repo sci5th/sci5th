@@ -8,6 +8,9 @@
 
 Newest first.
 
+- **2026-12-29 — asiedulab topic "Are we part of nature?".** First topic under `#Philosophy`, added to `/asiedulab`: six steps (air, breath, water, stars, around us, in us), with a picture and a 90-second reel with original music. The reel shows both views and does not choose one.
+- **2026-12-29 — Slower reels.** New standing rule in `AGENTS.md`: every reel must be slow enough to read, with one short message at a time for about 5 seconds or more.
+- **2026-12-29 — asiedulab topic "What is Particle Physics?".** Added to `/asiedulab` under `#ParticlePhysics`: six steps (atoms, the center, quarks, three pieces, crash, mystery), with a picture and an 87-second reel with original music. This reel is slower than the others because the first version was too fast to read.
 - **2026-12-28 — asiedulab topic "What is Human Knowledge?".** Added to `/asiedulab` under `#HumanKnowledge`: six steps (ask, try, share, write, check, grow), with a picture and a one-minute reel with original music. The tree in the reel has the same six main branches as the knowledge page, with simpler names.
 - **2026-12-28 — Hashtags instead of wordmarks.** New standing rule in `AGENTS.md`: new pictures, reels, and covers show a topic hashtag (first one: `#Physics`) instead of "asitime" or "asiedulab"; the date stays, and page, folder, and file names do not change.
 - **2026-12-28 — Texts for school students.** New standing rule in `AGENTS.md`: everything, under every tag, is explained in a way school students can understand.

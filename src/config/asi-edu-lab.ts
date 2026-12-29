@@ -14,6 +14,71 @@ export type AsiEduLabEntry = {
 // reels are lighter web copies of the Instagram files.
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
+    date: "2026-12-29",
+    title: "Are we part of nature?",
+    summary: [
+      "Philosophy means asking big questions. Here is one of them. Follow one breath and see.",
+    ],
+    steps: [
+      "Air. The air you need comes from trees and the sea. Tiny living things in the sea make about half of the new oxygen on Earth. Oxygen is the part of the air that your body needs.",
+      "Breath. You breathe out, and the tree uses your breath to grow.",
+      "Water. The water in you was once a cloud.",
+      "Stars. Parts of your body were made in stars, long before the Earth was born.",
+      "Around us? Some people say nature is around us: forests, rivers, and animals.",
+      "Or in us? Others say we are nature. So where do you end, and where does nature begin?",
+    ],
+    closing:
+      "There is no easy answer. So we keep asking. What do you think? Ask a friend, and listen.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-29-philosophy-nature-1.webp",
+        alt: "#Philosophy, 29 December 2026. Are we part of nature? Philosophy means asking big questions. Six pictures: 1. A child sits on a hill with closed eyes, and small lights fly from a tree and the sea to the child. Air: from the trees and the sea. 2. Golden lights fly from the child to a bigger tree with flowers. Breath: trees use your breath to grow. 3. Rain falls from a cloud, and a clear figure of a child fills with water. Water: it was once a cloud. 4. A figure of a child made of small stars. Stars: they made parts of your body. 5. The child sits inside a clear ball next to the tree. Around us? Some say nature is around us. 6. The shape of a child with a tree, a hill, and a pink sky inside. Or in us? Others say we are nature. What do you think?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-29-philosophy-nature-reel.mp4",
+      poster: "/AsiEduLab-2026-12-29-philosophy-nature-reel-poster.webp",
+      label:
+        "3D animation with slow, calm music, 90 seconds: a child looks at a hill and a tree through a window. Then the child sits on the hill and takes a deep breath, and small lights come from the tree and the sea. The child breathes out, and the tree grows and opens its flowers. A cloud rains, and a clear figure of a child fills with water. A star opens, and its small lights make a figure of a child. Then the shape of a child shows a whole landscape inside. The child sits in a clear ball, the ball opens, and butterflies and flowers come close. At night, two friends sit on the hill under the Moon, and the Sun rises. It ends with the words: What do you think? Ask a friend, and listen.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-29",
+    title: "What is Particle Physics?",
+    summary: [
+      "The science of the smallest pieces of everything. Start with an ice cream and zoom in, smaller and smaller.",
+    ],
+    steps: [
+      "Atoms. Zoom in a billion times, and you see atoms. You are made of them, too.",
+      "The center. If an atom were a stadium, its center would be like a pea. The center is made of protons and neutrons.",
+      "Quarks. Inside each proton and each neutron, there are three quarks.",
+      "Three pieces. Up quarks, down quarks, and electrons make everything you touch.",
+      "Crash. To find new particles, scientists crash particles together. The energy turns into new particles.",
+      "Mystery. Today we know 17 basic particles. But most of the matter in space is still unknown.",
+    ],
+    closing: "The next discovery can be yours. What will you find?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-29-particle-physics-1.webp",
+        alt: "#ParticlePhysics, 29 December 2026. What is Particle Physics? The science of the smallest pieces. Six pictures: 1. Many blue-green balls, and a clear one in front with a bright center and small dots flying around it. Atoms: you are made of them, too. 2. A group of pink and blue balls with friendly faces. The center: it has protons and neutrons. 3. Two red balls and one blue ball inside a clear ball, joined by springs. Quarks: three are in each proton. 4. A red, a blue, and a yellow ball. Three pieces: up quark, down quark, electron. 5. Bright lines and new balls fly out from one point. Crash: energy makes new particles. 6. A galaxy with question marks around it. Mystery: most matter is still unknown. What will you find?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-29-particle-physics-reel.mp4",
+      poster: "/AsiEduLab-2026-12-29-particle-physics-reel-poster.webp",
+      label:
+        "3D animation with music, 87 seconds: we zoom into an ice cream and see atoms. An atom becomes a stadium with a tiny green pea in the middle. The center of the atom is a group of smiling protons and neutrons, and inside a proton there are three quarks joined by springs. An up quark, a down quark, and an electron say hello. Many of them build a cat, and then an ice cream. Two protons race around a big ring and crash, and new particles fly out. Then 17 particles appear, one by one. A galaxy turns in the dark with question marks around it. It ends with the words: What will you find? The next discovery can be yours.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
     date: "2026-12-28",
     title: "What is Human Knowledge?",
     summary: [

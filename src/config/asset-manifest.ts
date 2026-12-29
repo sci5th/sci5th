@@ -83,6 +83,12 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel-poster.webp":
     "2acfc7c692",
   "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel.mp4": "8ce3f1405a",
+  "/AsiEduLab-2026-12-29-particle-physics-1.webp": "eb2f2b2c0c",
+  "/AsiEduLab-2026-12-29-particle-physics-reel-poster.webp": "234ffaca89",
+  "/AsiEduLab-2026-12-29-particle-physics-reel.mp4": "dcf4aa6e78",
+  "/AsiEduLab-2026-12-29-philosophy-nature-1.webp": "244f1364e7",
+  "/AsiEduLab-2026-12-29-philosophy-nature-reel-poster.webp": "79f0f282eb",
+  "/AsiEduLab-2026-12-29-philosophy-nature-reel.mp4": "95cf2cb803",
   "/BehaviourTrees.webp": "6d0a59aadd",
   "/GOAP.webp": "ca30510d2f",
   "/UnityGames/BehaviourTree_Gallery/WebGL_build.data.unityweb": "2104bc7de7",
