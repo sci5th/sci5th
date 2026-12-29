@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-29 — asiedulab topic "What can nature teach us?".** Third topic under `#Philosophy`, added to `/asiedulab`: five teachers with one lesson each (water, ants, a bee, a seed, birds) and one question (is everything in nature good?), with a picture and an 88-second reel with original music. Each teacher has its own instruments, and at the end they all play together.
 - **2026-12-29 — asiedulab topic "Are you still you?".** Second topic under `#Philosophy`, added to `/asiedulab`: six steps (a river, a tree, your skin, you, memories, like a river), with a picture and an 83-second reel with original music. The music is one short tune that keeps changing, like the person in the story.
 - **2026-12-29 — asiedulab topic "Are we part of nature?".** First topic under `#Philosophy`, added to `/asiedulab`: six steps (air, breath, water, stars, around us, in us), with a picture and a 90-second reel with original music. The reel shows both views and does not choose one.
 - **2026-12-29 — Slower reels.** New standing rule in `AGENTS.md`: every reel must be slow enough to read, with one short message at a time for about 5 seconds or more.

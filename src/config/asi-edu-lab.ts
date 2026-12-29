@@ -15,6 +15,39 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-29",
+    title: "What can nature teach us?",
+    summary: [
+      "Nature can be a teacher. Here are five teachers, five short lessons, and one hard question.",
+    ],
+    steps: [
+      "Water. Water is soft, and stone is hard. But drop by drop, water shapes the stone. Lesson one: keep going.",
+      "Ants. One ant is small. Together, ants carry big things. Lesson two: work together.",
+      "A bee. The flower feeds the bee, and the bee helps the flower make seeds. Lesson three: help each other.",
+      "A seed. Some seeds wait under the snow all winter. In spring, they grow. Lesson four: be patient.",
+      "Birds. People watched birds, and they learned how to fly. Lesson five: watch and learn.",
+      "You. Storms are nature, too. So is everything in nature good? Nature can teach us, but we choose what is good.",
+    ],
+    closing: "What did nature teach you? Go outside and look closely.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-29-philosophy-nature-teacher-1.webp",
+        alt: "#Philosophy, 29 December 2026. What can nature teach us? Five teachers, five lessons, and one question. Six pictures: 1. A child looks at a big stone with a small waterfall. Water: keep going. 2. Purple ants carry a big raspberry past mushrooms. Ants: work together. 3. A bee sits on an orange flower. A bee: help each other. 4. A seed with a friendly face under the ground, with a yellow flower above it. A seed: be patient. 5. A child flies a small red plane below white birds. Birds: watch and learn. 6. A child holds an umbrella over a small blue bird, with a rainbow behind them. You: choose what is good. Is everything in nature good?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-29-philosophy-nature-teacher-reel.mp4",
+      poster:
+        "/AsiEduLab-2026-12-29-philosophy-nature-teacher-reel-poster.webp",
+      label:
+        "3D animation with calm music, 88 seconds: a child looks at you through a magnifying glass. Drops of water fall on a stone and slowly make a bowl in it, and the water runs over. One ant pushes a raspberry, but it does not move. More ants come, and together they carry it. A bee visits two flowers, seeds fall, and new flowers grow. A seed sleeps under the snow, and in spring it grows into a yellow flower. Birds fly over the sea, and a child in a small plane flies with them. Then a storm comes. The child holds the umbrella over a small wet bird, the rain stops, and a rainbow comes out. At the end, the child stands with a water drop, ants, a bee, and a bird. It ends with the words: What did nature teach you? Go outside and look closely.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-29",
     title: "Are you still you?",
     summary: [
       "Everything changes: rivers, trees, and you. So here is a big question. Are you still the same person?",

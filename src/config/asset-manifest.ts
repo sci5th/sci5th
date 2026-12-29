@@ -89,6 +89,10 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-29-philosophy-nature-1.webp": "244f1364e7",
   "/AsiEduLab-2026-12-29-philosophy-nature-reel-poster.webp": "79f0f282eb",
   "/AsiEduLab-2026-12-29-philosophy-nature-reel.mp4": "95cf2cb803",
+  "/AsiEduLab-2026-12-29-philosophy-nature-teacher-1.webp": "875485290b",
+  "/AsiEduLab-2026-12-29-philosophy-nature-teacher-reel-poster.webp":
+    "6c63dad3d2",
+  "/AsiEduLab-2026-12-29-philosophy-nature-teacher-reel.mp4": "21c7297104",
   "/AsiEduLab-2026-12-29-philosophy-still-you-1.webp": "7b31b2a09f",
   "/AsiEduLab-2026-12-29-philosophy-still-you-reel-poster.webp": "71860688b8",
   "/AsiEduLab-2026-12-29-philosophy-still-you-reel.mp4": "c2b5cfef16",
