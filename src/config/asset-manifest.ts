@@ -83,6 +83,9 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel-poster.webp":
     "2acfc7c692",
   "/AsiEduLab-2026-12-28-quantum-mechanics-part-3-reel.mp4": "8ce3f1405a",
+  "/AsiEduLab-2026-12-29-nature-japanese-garden-1.webp": "ec45e10ecd",
+  "/AsiEduLab-2026-12-29-nature-japanese-garden-reel-poster.webp": "0f20715aad",
+  "/AsiEduLab-2026-12-29-nature-japanese-garden-reel.mp4": "e594e8d08f",
   "/AsiEduLab-2026-12-29-particle-physics-1.webp": "eb2f2b2c0c",
   "/AsiEduLab-2026-12-29-particle-physics-reel-poster.webp": "234ffaca89",
   "/AsiEduLab-2026-12-29-particle-physics-reel.mp4": "dcf4aa6e78",

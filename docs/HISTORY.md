@@ -8,6 +8,9 @@
 
 Newest first.
 
+- **2026-12-29 — "AI content" in every Threads text.** New standing rule in `AGENTS.md`: each Threads text has the line "AI content" just above the hashtag (first one: "Build a small Japanese garden").
+- **2026-12-29 — asiedulab topic "Build a small Japanese garden".** First topic under `#Nature`, added to `/asiedulab`, and the first one written for parents (children 3 to 8, always with an adult): eight steps from the place to the drawings, with safety notes, a picture, and a 122-second reel with original music. The children's drawings are shown as their first science visualization.
+- **2026-12-29 — High school level.** The standing rule in `AGENTS.md` about texts for school students now means high school students, before university, not younger children.
 - **2026-12-29 — asiedulab topic "What can nature teach us?".** Third topic under `#Philosophy`, added to `/asiedulab`: five teachers with one lesson each (water, ants, a bee, a seed, birds) and one question (is everything in nature good?), with a picture and an 88-second reel with original music. Each teacher has its own instruments, and at the end they all play together.
 - **2026-12-29 — asiedulab topic "Are you still you?".** Second topic under `#Philosophy`, added to `/asiedulab`: six steps (a river, a tree, your skin, you, memories, like a river), with a picture and an 83-second reel with original music. The music is one short tune that keeps changing, like the person in the story.
 - **2026-12-29 — asiedulab topic "Are we part of nature?".** First topic under `#Philosophy`, added to `/asiedulab`: six steps (air, breath, water, stars, around us, in us), with a picture and a 90-second reel with original music. The reel shows both views and does not choose one.

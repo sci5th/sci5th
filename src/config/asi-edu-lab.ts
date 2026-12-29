@@ -15,6 +15,40 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-29",
+    title: "Build a small Japanese garden",
+    summary: [
+      "For parents: you can build a small Japanese garden, and it can be a science place for your children. It is made for children from 3 to 8 years, always with an adult.",
+    ],
+    steps: [
+      "Place. You need about 2 × 2 meters. If you have no garden, use a tray on a table or a balcony.",
+      "Stones. Bury about one third of each big stone, so it stands safely. Small stones are not safe for children under 3, because a child can choke on them.",
+      "Sand. In a Japanese garden, raked sand looks like water. Your child draws the waves with a small rake. Cover the sand after play to keep animals out.",
+      "Plants. Choose safe plants. Azalea and oleander are poisonous, so do not plant them here. Teach your child not to eat any plant.",
+      "Water. Use a shallow bowl. Always stay close, because even a little water can be dangerous for a small child. Empty the bowl after play.",
+      "Experiments. Pour water on sand and on stone: where does it go? Put out a piece of apple and a lettuce leaf: which one do ants choose? Watch from a distance: which flower do bees like most? Give two plants the same water, one in the sun and one in the shade: which one grows better?",
+      "Questions. Do not give the answer. Ask: What do you see? What do you think will happen?",
+      "Drawings. Let your child draw what they saw, in the garden or at home, and draw it again every few days. The pictures show the change. Science in pictures is called science visualization.",
+    ],
+    closing: "What will your child discover?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-29-nature-japanese-garden-1.webp",
+        alt: "#Nature, 29 December 2026. Build a small Japanese garden. A science place for children 3 to 8. Six pictures: 1. A girl rakes a tiny garden in a tray on a table. Place: 2 × 2 meters, or just a tray. 2. Three big stones stand partly under the ground. Stones: bury one third of each stone. 3. A boy pulls a rake through the sand. Sand: your child draws the waves. 4. A parent stops a girl next to a pot with pink flowers and a red stop sign. Plants: no azalea, it is poisonous. 5. A parent pours water into a low bowl while a girl watches. Water: a shallow bowl, stay close. 6. A boy draws a small blue bird on an easel. Science: look, ask, draw, compare. Always with an adult. No small stones under age 3. Empty the water and cover the sand after play.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-29-nature-japanese-garden-reel.mp4",
+      poster: "/AsiEduLab-2026-12-29-nature-japanese-garden-reel-poster.webp",
+      label:
+        "3D animation with calm music, 122 seconds, for parents: a family stands around a small Japanese garden. They measure a place with a rope, and a girl makes a tiny garden in a tray. Three stones go into the ground, one third deep. Two children rake waves into the sand. A parent shows that a plant with pink flowers is poisonous. A parent fills a shallow bowl and stays close. Then the children do experiments: they pour water on sand and stone, watch ants at an apple and a lettuce leaf, watch bees from a distance, and compare a plant in the sun with a plant in the shade. A parent asks what they see. A boy draws a bird on an easel, and in a notebook the drawings of a plant on days 1, 5, 10, and 15 become a graph. It ends with the words: What will your child discover? For children 3 to 8, with an adult.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-29",
     title: "What can nature teach us?",
     summary: [
       "Nature can be a teacher. Here are five teachers, five short lessons, and one hard question.",
