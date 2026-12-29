@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-29 — asiedulab topic "Are you still you?".** Second topic under `#Philosophy`, added to `/asiedulab`: six steps (a river, a tree, your skin, you, memories, like a river), with a picture and an 83-second reel with original music. The music is one short tune that keeps changing, like the person in the story.
 - **2026-12-29 — asiedulab topic "Are we part of nature?".** First topic under `#Philosophy`, added to `/asiedulab`: six steps (air, breath, water, stars, around us, in us), with a picture and a 90-second reel with original music. The reel shows both views and does not choose one.
 - **2026-12-29 — Slower reels.** New standing rule in `AGENTS.md`: every reel must be slow enough to read, with one short message at a time for about 5 seconds or more.
 - **2026-12-29 — asiedulab topic "What is Particle Physics?".** Added to `/asiedulab` under `#ParticlePhysics`: six steps (atoms, the center, quarks, three pieces, crash, mystery), with a picture and an 87-second reel with original music. This reel is slower than the others because the first version was too fast to read.

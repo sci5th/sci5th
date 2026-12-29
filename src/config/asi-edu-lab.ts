@@ -15,6 +15,39 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-29",
+    title: "Are you still you?",
+    summary: [
+      "Everything changes: rivers, trees, and you. So here is a big question. Are you still the same person?",
+    ],
+    steps: [
+      "A river. Step into a river, and the water moves on. Step in again, and it is new water.",
+      "A tree. It changes with every season. But is it still the same tree?",
+      "Your skin. The outer layer of your skin is new about every month.",
+      "You. You grow, you learn, and you change your mind. But are you still the same person?",
+      "Memories? Some people say you are your memories, the things you remember.",
+      "Like a river? Others say you are like a river, always new.",
+    ],
+    closing:
+      "People have asked this for about 2,500 years. What stays the same? Ask someone who knew you as a baby.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-29-philosophy-still-you-1.webp",
+        alt: "#Philosophy, 29 December 2026. Are you still you? Everything changes. Six pictures: 1. A child in a yellow shirt stands in a river. A river: the water is always new. 2. The child looks at an orange tree in fall. A tree: it changes with every season. 3. A child made of many small balls, and some of them fly away. Your skin: it is new about every month. 4. One person at five ages, from baby to grandparent, stands on a hill, always in a yellow shirt. You: you grow, learn, and change. 5. The child sits with closed eyes, and bubbles with a cake, a boat, a house, a heart, a ball, and a cat float above. Memories? Some say that is who you are. 6. A figure of a child made of river water. Like a river? Others say you are always new. What stays the same?",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-29-philosophy-still-you-reel.mp4",
+      poster: "/AsiEduLab-2026-12-29-philosophy-still-you-reel-poster.webp",
+      label:
+        "3D animation with calm music, 83 seconds: one person at five ages stands on a hill, always in a yellow shirt. A child jumps into a river two times, and the water moves on. A tree changes from spring to summer, fall, and winter. A child made of small balls gets new skin. Then a baby walks behind a tree and comes out as a child, then as a teenager, an adult, and a grandparent. A child remembers a cake, a boat, a house, and more in bubbles. A figure made of river water stands in the river. All five ages walk together at night. At the end, a child and a grandparent watch the Sun rise. It ends with the words: What stays the same? Ask someone who knew you as a baby.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-29",
     title: "Are we part of nature?",
     summary: [
       "Philosophy means asking big questions. Here is one of them. Follow one breath and see.",
