@@ -14,6 +14,199 @@ export type AsiEduLabEntry = {
 // reels are lighter web copies of the Instagram files.
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
+    date: "2026-12-30",
+    title: "Profession: Theoretical Physicist",
+    summary: [
+      "Who explores the universe with ideas? A theoretical physicist builds models of nature and predicts what experiments should show.",
+    ],
+    steps: [
+      "Tools. A pencil, a board, a computer, and imagination.",
+      "Ask “what if?” At 16, Einstein asked: what if I chase a ray of light? Later, this question helped him on the way to his theory of relativity.",
+      "Build a model. A model is a small world made of math. It shows only the most important parts of the real world.",
+      "Predict. The model gives a prediction: what should we see?",
+      "Compare. An experiment checks the prediction. Then he knows more.",
+      "Try again. Most new ideas are wrong. That is normal. One can be great.",
+      "Ask why. AI finds patterns in big data. He asks: why is the pattern there?",
+      "The map of the field. Relativity is about big, fast, and heavy things. Quantum theory is about very small things. Statistical physics is about many things together, such as the particles in a gas.",
+      "Two kinds of physicist. A mathematical physicist proves. A theoretical physicist explains and predicts. They are a team, and some people do both.",
+      "The path. Math, physics, and coding at school, then university. Often a PhD comes next: a few years of your own research.",
+      "Try it. Imagine that the Sun goes dark now. When do we see it? After about 8 minutes, because light needs time to travel from the Sun to Earth.",
+    ],
+    closing: "Ask big questions. Check every answer. Could this be you?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-profession-theoretical-physicist-1.webp",
+        alt: "#TheoreticalPhysics, 30 December 2026. What does a theoretical physicist do? Six pictures: 1. A young man rides on a wave of light. Ask “what if?” What if I ride on light? 2. A glass cube with a small sun, planets, and a bent grid. Build a model: a small world made of math. 3. He holds a card with a drawing of an orbit. Predict: what should we see? 4. A woman looks through a telescope next to a card with a check mark. Compare: does the experiment agree? 5. He throws paper balls into a basket. Try again: most new ideas are wrong. 6. Points of light form a spiral with a question mark. Ask why: AI finds a pattern. He asks why. Math, physics, and coding at school, then university. Often a PhD comes next. Ask big questions!",
+        width: 1080,
+        height: 1350,
+      },
+      {
+        src: "/AsiEduLab-2026-12-30-profession-theoretical-physicist-2.webp",
+        alt: "#TheoreticalPhysics, 30 December 2026. The map of theoretical physics: three big theories, many fields of work. Theoretical physics: ideas that explain nature. The profession: theoretical physicist. First branch: relativity (space, time, gravity), then cosmology (the whole universe) and black holes (extreme gravity). Second branch: quantum theory (atoms and light), then particle physics (smallest parts) and quantum computers (new machines). Third branch: statistical physics (many particles), then materials (solids and liquids) and complex systems (weather, life, crowds). No tested theory joins gravity and quantum theory yet. This is one of the biggest open questions.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-profession-theoretical-physicist-reel.mp4",
+      poster:
+        "/AsiEduLab-2026-12-30-profession-theoretical-physicist-reel-poster.webp",
+      label:
+        "3D animation in sunrise colors with calm music, 121 seconds: a young man in a blue sweater stands between a planet, an atom, a galaxy, and a black hole. A pencil, a board with E = mc², a laptop, and a light bulb appear. A boy rides on a golden wave of light. The physicist builds a small solar system in a glass cube. He sends a card with his prediction to a woman with a telescope, and it comes back with a check mark. He throws paper balls into a basket, and one of them becomes a star. A robot scans thousands of points until they form a spiral, and he points at the question mark in the middle. A map shows relativity, quantum theory, and statistical physics. A mathematical physicist builds a chain of blocks, and he shows a small solar system. Then they touch hands. A light climbs four steps: a book, a laptop, a university, and a PhD cap. The Sun goes dark, and its last light reaches Earth after 8 minutes. At the end, he stands next to a girl, with the words: Could this be you? Ask big questions. Check every answer.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-30",
+    title: "Theoretical Physics",
+    summary: [
+      "Can you discover something with only an idea? Theoretical physics explains nature with ideas that we can test.",
+    ],
+    steps: [
+      "Ideas and tests. Experiments measure nature. Theory explains it. They need each other.",
+      "Falling things. Does a heavy ball fall faster? Galileo solved it by thinking. Tie a light ball to a heavy ball. If light things fell more slowly, the light ball would hold the heavy ball back. But together they are heavier, so they should fall faster. Both cannot be true.",
+      "The test on the Moon. Without air, all things fall equally fast. In 1971, an astronaut dropped a hammer and a feather on the Moon, and they landed together.",
+      "Einstein’s elevator. Einstein imagined a falling elevator. Inside, you float and do not feel your weight. This idea led him to a new theory of gravity.",
+      "What a theory is. In daily life, a theory is a guess. In science, it is an explanation that passed many tests.",
+      "Neptune. The planet Uranus did not move as expected. Something was pulling it. Math said where to look, and in 1846, Neptune was found there.",
+      "Waves in space. In 1916, Einstein predicted gravitational waves: tiny ripples in space itself. In 2015, detectors measured them for the first time. They came from two black holes that became one.",
+      "Some theories fail. One said that light travels through a hidden material called ether. Experiments said no. Light needs no ether.",
+      "Dark matter. Most matter in the universe is invisible. We notice it because its gravity pulls on stars and galaxies. What is it? Nobody knows yet.",
+    ],
+    closing: "Every theory began with a question. What is your “what if”?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-theoretical-physics-1.webp",
+        alt: "#TheoreticalPhysics, 30 December 2026. What is theoretical physics? It explains nature with ideas that we can test. Six pictures: 1. Colorful gears with a ruler and a star. Ideas and tests: they need each other. 2. An astronaut on the Moon with a hammer and a feather. Falling things: without air, equally fast. 3. A girl floats in an elevator with an apple and a pencil. Einstein’s elevator: if it falls, you float. 4. The Sun, Uranus, and Neptune on their orbits. Neptune: math said where to look. 5. Two black holes make waves in a blue grid. Waves in space: an idea in 1916, found in 2015. 6. A galaxy inside a violet ball. Dark matter: what is it? Nobody knows yet. In science, a theory is not a guess. It is an explanation that passed many tests.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-theoretical-physics-reel.mp4",
+      poster: "/AsiEduLab-2026-12-30-theoretical-physics-reel-poster.webp",
+      label:
+        "3D animation in night sky colors with calm music, 106 seconds: a small galaxy shines inside a light bulb. Three gears turn together: a ruler, a star, and a bulb. A heavy ball and a light ball fall from a tower, first alone and then tied together. On the Moon, an astronaut drops a hammer and a feather, and they land together. A girl, an apple, and a pencil float inside a falling elevator. A cloud with a question mark pops, and a golden light flies through six rings with check marks. Uranus moves in a strange way, a beam of light points to an empty place, and Neptune appears there. Two black holes circle, become one, and send waves through space to Earth. A wave of light moves through a mist called ether, and the mist disappears. A large invisible ball appears around a galaxy, with a question mark. At the end, two teenagers stand next to the light bulb, with the words: What is your “what if”? Every theory began with a question.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-30",
+    title: "Profession: Mathematical Physicist",
+    summary: [
+      "Who turns nature into equations? A mathematical physicist describes nature with exact math and proves that the math is right.",
+    ],
+    steps: [
+      "Look. She looks at nature, for example at a flock of birds, and asks: what is the rule?",
+      "Make it simple. A cow becomes a ball! This is a model. It keeps only what matters. The surface of a ball is easy to calculate: A = 4πr². Here r is the radius, the distance from the center to the edge.",
+      "Write an equation. T = 2π√(L/g) gives the time of one full swing. L is the length of the swing, and g is the strength of gravity. This rule works well for small swings.",
+      "Prove it. A proof is a chain of steps, like dominoes. One gap, and it stops. So she finds the missing step.",
+      "Test it. If nature says no, she starts again.",
+      "Be patient. Being stuck is normal. Some problems take years.",
+      "Use AI, and check. AI can help her search for a proof. But she asks the question, and she checks the answer.",
+      "The map of the field. It joins two dreams. In physics, it is a Theory of Everything, one theory for all four forces. In math, it is the Langlands program, which links numbers and shapes. The Theory of Everything is not confirmed yet.",
+      "Where it helps. Weather, new materials, space, and quantum computers.",
+      "The path. Math, physics, and coding at school, then university. Often a PhD comes next: a few years of your own research.",
+      "Try it. Hang a key on a string and let it swing. Then make the string 4 times longer. Each swing now takes 2 times longer. You found a rule of nature!",
+    ],
+    closing: "Stay curious. It is okay to be wrong. Could this be you?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-profession-mathematical-physicist-1.webp",
+        alt: "#MathematicalPhysics, 30 December 2026. What does a mathematical physicist do? Six pictures: 1. A flock of birds. Look: what is the rule? 2. A woman next to a round cow. Make it simple: a cow becomes a ball. 3. A board with the equation T = 2π√(L/g). Write an equation, for example for a swing. 4. A chain of colorful dominoes reaches a star. Prove it: step after step, no gaps. 5. A graph with measured points and a check mark. Test it: does nature agree? 6. Many paths of light, one of them golden. Use AI, and check: people ask the question. Math, physics, and coding at school, then university. Often a PhD comes next. It is okay to be wrong!",
+        width: 1080,
+        height: 1350,
+      },
+      {
+        src: "/AsiEduLab-2026-12-30-profession-mathematical-physicist-2.webp",
+        alt: "#MathematicalPhysics, 30 December 2026. The map of mathematical physics. It joins two dreams: one in physics, one in math. Mathematical physics: the field that joins both. The profession: mathematical physicist. First branch: Theory of Everything (candidate: string theory). From it, general relativity (gravity, space, time) leads to cosmology (the universe), and the Grand Unified Theory (joins 3 forces) leads to the Standard Model (known particles). Second branch: Langlands program (“grand unified theory of math”), with number theory (whole numbers) and geometry (shapes, space). A bridge: part of the Langlands program is linked to quantum physics. The Theory of Everything and the Grand Unified Theory are not confirmed yet.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-profession-mathematical-physicist-reel.mp4",
+      poster:
+        "/AsiEduLab-2026-12-30-profession-mathematical-physicist-reel-poster.webp",
+      label:
+        "3D animation in rose garden colors with calm music, 135 seconds: a woman with glasses stands between math symbols. She watches a flock of birds at sunset. A cow becomes a ball. She writes the equation of a swing on a board. Dominoes fall, stop at a gap, and after the missing step is added, they reach a star. Measured points do not fit a pink curve, and then a new curve fits them. She stands under a knot while the Sun and the Moon pass, and the knot opens into a ring. A robot searches many paths of light, one path becomes golden, and she checks it. A map shows the Theory of Everything and the Langlands program. Four bubbles show weather, a crystal, a planet with a rocket, and a quantum chip. A light travels from a school to a university and to a PhD cap. A key swings on a short string, and then on a string that is 4 times longer. At the end, she stands next to a boy, with the words: Could this be you? Stay curious. It is okay to be wrong.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-30",
+    title: "Mathematical Physics",
+    summary: [
+      "Why does nature follow mathematics? Physics asks: what happens? Math asks: what must be true? Mathematical physics joins them. It explains nature with exact math.",
+    ],
+    steps: [
+      "One equation. A thrown ball draws a curve, and one short equation describes it: h = vt − ½gt². Here h is the height above the start, v is the upward speed at the start, t is the time, and g is the strength of gravity.",
+      "One equation for many things. A swing, a spring, and a guitar string look different, but one equation describes them all: a = −ω²x. It means: the farther something is from the middle, the more strongly it is pulled back. The symbol ω (omega) tells how fast it moves back and forth.",
+      "Symmetry. Turn a snowflake by one sixth of a circle, and it looks the same. This is symmetry. The laws of nature have a symmetry, too: they are the same every day. In 1918, Emmy Noether proved that this is why energy is never lost. It only changes its form.",
+      "Curved space. On a ball, a triangle can have three right angles. In 1854, Bernhard Riemann studied the math of curved space. About 60 years later, Einstein used this math for his theory of gravity.",
+      "Two answers. The equation x² = 4 has two answers: 2 and −2. Paul Dirac’s equation for the electron had two answers, too. The second one was antimatter: a particle like the electron, but with the opposite charge. It was found in 1932.",
+      "Chaos. The rules are simple, but a tiny change at the start makes a very different end. This is one reason why nobody can predict the exact weather for next month.",
+      "An open question. The strong force holds the nucleus of an atom together. Our equations for it work well, but part of the math has no proof yet.",
+      "Try it. Count the spirals in a sunflower. You often find numbers from the Fibonacci sequence, such as 34 and 55. In this row of numbers, each number is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, and so on.",
+    ],
+    closing: "Where do you see math?",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-mathematical-physics-1.webp",
+        alt: "#MathematicalPhysics, 30 December 2026. What is mathematical physics? It explains nature with exact math. Six pictures: 1. Two children throw a ball under the equation h = vt − ½gt². One equation: it describes a thrown ball. 2. A snowflake in a circle. Symmetry: turn it, it looks the same. 3. A blue ball with a golden triangle. Curved space: a triangle with 3 right angles. 4. A blue minus ball and a red plus ball fly apart in a ring. Antimatter: found first in an equation. 5. Blue and yellow lines in the shape of a butterfly. Chaos: tiny change, very different end. 6. A puzzle with one missing piece. Open question: some math has no proof yet. Physics asks: what happens? Math asks: what must be true? Mathematical physics joins them.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-mathematical-physics-reel.mp4",
+      poster: "/AsiEduLab-2026-12-30-mathematical-physics-reel-poster.webp",
+      label:
+        "3D animation in sea colors with calm music, 108 seconds: a ball rolls on a surface that moves like water. Two children throw a ball, and its path becomes an equation. A swing, a spring, and a guitar string move together above one wave. A bridge grows between an island of physics and an island of math. A snowflake turns and looks the same, and then a ball rolls up and down in a curved track while the Sun and the Moon pass. A golden triangle with three right angles appears on a blue ball, and a heavy ball bends a grid. The equation x² = 4 gives two answers, and two opposite particles fly apart in a ring. Two lines start almost together and draw a butterfly shape. A puzzle has one missing piece, with a question mark. At the end, a girl points at a sunflower with bright spirals, with the words: Where do you see math?",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-30",
+    title: "Theory of Everything",
+    summary: [
+      "Can one theory explain all of nature? A Theory of Everything would describe all four forces of nature together. Nobody has a complete, tested one yet, so it is still an open question in physics.",
+    ],
+    steps: [
+      "Gravity. An apple falls, and the Moon orbits Earth. Newton showed that one law of gravity explains both.",
+      "Electromagnetism. Electricity and magnetism look different, but they are one force. Light is its wave.",
+      "Strong force and weak force. The strong force holds the nucleus of an atom together. The weak force can change one particle into another, and this helps the Sun shine.",
+      "Two forces become one. At very high energy, electromagnetism and the weak force act as one force. It is called the electroweak force, and experiments support it.",
+      "The gap. The Standard Model describes three forces: electromagnetism, the weak force, and the strong force. Gravity is missing. It has its own theory, general relativity: mass bends space and time.",
+      "The problem. Quantum physics describes very small things, such as atoms, where energy changes in steps. Deep in a black hole, we need general relativity and quantum physics together. But together, they give infinity. This is a sign that something is missing in our theories.",
+      "Two ideas. In string theory, particles are tiny vibrating strings. In loop quantum gravity, space is made of tiny loops. This second idea tries to join gravity with quantum physics, but not all four forces. No test has confirmed them yet.",
+      "How small is a string? If an atom were as big as the visible universe, a string would be only about as tall as a tree. That is why we cannot see strings.",
+      "Rules, not every answer. When you know the rules of chess, you still do not know every game. A Theory of Everything would give us the basic rules, not every answer.",
+    ],
+    closing:
+      "What connects everything? Nobody knows yet. Maybe you will find out.",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-theory-of-everything-1.webp",
+        alt: "#TheoryOfEverything, 30 December 2026. What is a Theory of Everything? One theory for all four forces of nature. Six pictures: 1. Earth with an apple tree, a falling apple, and the Moon. Gravity: apples fall, the Moon orbits. 2. A pink magnet and a blue lightning bolt. Electromagnetism: light, atoms, electricity. 3. Red and lilac balls held together by green threads. Strong force: it holds the nucleus together. 4. The Sun behind two particles, one of them inside a pink thread. Weak force: it helps the Sun shine. 5. A black hole with a bright ring. The problem: in a black hole, infinity. 6. A vibrating pink string next to many linked loops. Two ideas: strings or loops, not confirmed. The Standard Model describes three forces. Gravity is missing. A Theory of Everything is still an open question.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-theory-of-everything-reel.mp4",
+      poster: "/AsiEduLab-2026-12-30-theory-of-everything-reel-poster.webp",
+      label:
+        "3D animation with calm music, 119 seconds: four colored threads, one for each force of nature, wind into a glowing ball. An apple falls and the Moon orbits Earth. A magnet and a lightning bolt become a wave of light. Green threads pull the nucleus of an atom together. Two particles meet in front of the Sun, and one of them changes. In a ring-shaped machine, two threads become one. Three threads form a braid, but the golden thread of gravity cannot join. A heavy ball bends a grid, an electron jumps between steps in an atom, and an infinity sign grows under a black hole. A string vibrates, and many small loops form a net. An atom fills with galaxies, and then a string stands next to a tree and is just as tall. Chess pieces move, and many possible games appear as lines of light. At the end, the four threads grow into one tree between two teenagers, with the words: What connects everything? Nobody knows yet. Maybe you will find out.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
     date: "2026-12-29",
     title: "Build a small Japanese garden",
     summary: [

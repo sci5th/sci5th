@@ -99,6 +99,29 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-29-philosophy-still-you-1.webp": "7b31b2a09f",
   "/AsiEduLab-2026-12-29-philosophy-still-you-reel-poster.webp": "71860688b8",
   "/AsiEduLab-2026-12-29-philosophy-still-you-reel.mp4": "c2b5cfef16",
+  "/AsiEduLab-2026-12-30-mathematical-physics-1.webp": "ebcfc5ac9a",
+  "/AsiEduLab-2026-12-30-mathematical-physics-reel-poster.webp": "880a666e09",
+  "/AsiEduLab-2026-12-30-mathematical-physics-reel.mp4": "a1fea85bdc",
+  "/AsiEduLab-2026-12-30-profession-mathematical-physicist-1.webp":
+    "70cf281df3",
+  "/AsiEduLab-2026-12-30-profession-mathematical-physicist-2.webp":
+    "1d2692bfb4",
+  "/AsiEduLab-2026-12-30-profession-mathematical-physicist-reel-poster.webp":
+    "619946abe7",
+  "/AsiEduLab-2026-12-30-profession-mathematical-physicist-reel.mp4":
+    "d259db2bcb",
+  "/AsiEduLab-2026-12-30-profession-theoretical-physicist-1.webp": "21f8baf484",
+  "/AsiEduLab-2026-12-30-profession-theoretical-physicist-2.webp": "d4a94e59ef",
+  "/AsiEduLab-2026-12-30-profession-theoretical-physicist-reel-poster.webp":
+    "188dcc57c9",
+  "/AsiEduLab-2026-12-30-profession-theoretical-physicist-reel.mp4":
+    "0ddd3eba67",
+  "/AsiEduLab-2026-12-30-theoretical-physics-1.webp": "56d88511a1",
+  "/AsiEduLab-2026-12-30-theoretical-physics-reel-poster.webp": "1811d6191e",
+  "/AsiEduLab-2026-12-30-theoretical-physics-reel.mp4": "3e75d94364",
+  "/AsiEduLab-2026-12-30-theory-of-everything-1.webp": "9f8af5282c",
+  "/AsiEduLab-2026-12-30-theory-of-everything-reel-poster.webp": "640363fea7",
+  "/AsiEduLab-2026-12-30-theory-of-everything-reel.mp4": "9393ea4de2",
   "/BehaviourTrees.webp": "6d0a59aadd",
   "/GOAP.webp": "ca30510d2f",
   "/UnityGames/BehaviourTree_Gallery/WebGL_build.data.unityweb": "2104bc7de7",

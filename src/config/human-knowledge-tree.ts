@@ -501,6 +501,61 @@ const HUMAN_KNOWLEDGE: KnowledgeNode = {
                 { name: "Black Hole" },
               ],
             },
+            {
+              name: "Mathematical Physics",
+              c: [
+                {
+                  name: "Theory of Everything (Open Question)",
+                  c: [
+                    {
+                      name: "General Relativity",
+                      c: [{ name: "Cosmology" }],
+                    },
+                    {
+                      name: "Grand Unified Theory (GUT)",
+                      c: [{ name: "Standard Model of Particle Physics" }],
+                    },
+                    { name: "Electroweak Unification" },
+                    {
+                      name: "Quantum Gravity",
+                      c: [
+                        { name: "String Theory" },
+                        { name: "Loop Quantum Gravity" },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  name: "Langlands Program",
+                  c: [{ name: "Number Theory" }, { name: "Geometry" }],
+                },
+                { name: "Mathematical Physicist" },
+              ],
+            },
+            {
+              name: "Theoretical Physics",
+              c: [
+                {
+                  name: "Relativity",
+                  c: [{ name: "Cosmology" }, { name: "Black Holes" }],
+                },
+                {
+                  name: "Quantum Theory",
+                  c: [
+                    { name: "Particle Physics" },
+                    { name: "Quantum Computers" },
+                  ],
+                },
+                {
+                  name: "Statistical Physics",
+                  c: [
+                    { name: "Physics of Materials" },
+                    { name: "Complex Systems" },
+                  ],
+                },
+                { name: "Theoretical Physicist" },
+              ],
+            },
           ],
         },
         {
