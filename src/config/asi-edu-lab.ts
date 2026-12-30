@@ -15,6 +15,41 @@ export type AsiEduLabEntry = {
 export const ASI_EDU_LAB: readonly AsiEduLabEntry[] = [
   {
     date: "2026-12-30",
+    title: "Two Physicists, One Team",
+    summary: [
+      "How do a theoretical physicist and a mathematical physicist work together? The story of the black hole shows it: one looks for the idea, the other looks for the proof.",
+    ],
+    steps: [
+      "Two jobs. A theoretical physicist looks for an idea that explains nature. A mathematical physicist looks for the proof: steps of logic that leave no doubt.",
+      "1915, the idea. Einstein says that mass bends space and time. We feel this bending as gravity.",
+      "1916, a strange answer. Karl Schwarzschild solves Einstein’s equations. The answer allows a strange place: when enough mass is pressed into a small enough ball, even light cannot leave.",
+      "How small? Press all of Earth into a ball less than 2 centimeters wide, about the size of a marble, and it becomes a black hole.",
+      "1939, is it real? Even Einstein does not think so. In a paper, he argues that such an object cannot exist in nature.",
+      "1965, the proof. Roger Penrose shows with math that when a huge star collapses, a black hole can really form. In 2020, he received a Nobel Prize for this work.",
+      "1970, the team. Stephen Hawking, a theoretical physicist, and Roger Penrose, a mathematical physicist, write a paper together. If Einstein’s theory is correct, their math leads back to the start of the universe.",
+      "2019, the picture. Eight radio telescopes in different parts of the world work together as one. The first picture of a black hole fits Einstein’s theory.",
+      "Who is the boss, and who is the assistant? Nobody. Sometimes the idea comes first, sometimes the math. They need each other.",
+    ],
+    closing: "Theory gives the idea. Math gives the proof. Better together!",
+    slides: [
+      {
+        src: "/AsiEduLab-2026-12-30-physics-team-1.webp",
+        alt: "#PhysicsTeam, 30 December 2026. Two Physicists, One Team. A theoretical and a mathematical physicist, with a black hole as the example. Six cards, each in its own color: 1. Pink, 1915, theory. A young man in a yellow sweater points at a blue grid that bends under a golden ball. An idea: Einstein says that mass bends space. 2. Green, 1916, math. A young woman in a coral red sweater points at a board with r = 2GM/c² and a small black hole. A strange answer: the math allows a black hole. 3. Violet, 1939, theory. A question mark in front of a black hole. Is it real? Even Einstein does not think so. 4. Yellow, 1965, math. Lines of light curve into a black ball, next to pages with a check mark. The proof: Penrose shows that it can really form. 5. Blue, 1970, team. The two physicists touch hands under a black hole. Side by side: Hawking and Penrose write one paper. 6. Peach, 2019, picture. Eight radio telescopes under a frame with a glowing ring. Now we see it: the first picture fits the theory. Theory gives the idea. Math gives the proof.",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    video: {
+      src: "/AsiEduLab-2026-12-30-physics-team-reel.mp4",
+      poster: "/AsiEduLab-2026-12-30-physics-team-reel-poster.webp",
+      label:
+        "3D animation in soft evening colors with calm music, 120 seconds: a young man in a yellow sweater and a young woman in a coral red sweater stand under a black hole. Threads of small colored dots move far behind them. He finds an idea, shown as a light bulb. She builds a proof, shown as a chain of blocks with a check mark. A golden ball falls onto a grid and bends it, and a small planet circles around it. On a board, the equation r = 2GM/c² turns into a black hole that swallows light. Arrows press Earth to the size of a marble, and it becomes a black hole. A question mark over a black hole turns into a cross, and the man shakes his head. A huge star collapses into a black ball, and three pages with the proof get a check mark. The two physicists touch hands, and above them the galaxies move back to one bright point and spread out again. Eight radio telescopes make the first picture of a black hole, and it fits the picture from the theory. On a seesaw, a crown moves from him to her and then flies away. The light bulb and the symbol pi become one, with the words: Better Together. Theory gives the idea. Math gives the proof.",
+      width: 1080,
+      height: 1920,
+    },
+  },
+  {
+    date: "2026-12-30",
     title: "Profession: Theoretical Physicist",
     summary: [
       "Who explores the universe with ideas? A theoretical physicist builds models of nature and predicts what experiments should show.",

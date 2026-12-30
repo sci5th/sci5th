@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-30 — Young adults in the artwork.** Added to the high school level rule in `AGENTS.md`: people in pictures, reels, and covers look like first-year university students, not like school students; the text level stays the same.
+- **2026-12-30 — asiedulab topic "Two Physicists, One Team", and the owner's favorite palettes.** Added to `/asiedulab` under `#PhysicsTeam`, with one picture and a 120-second reel in the "Evening Garden" colors with new music ("Ghosts II"). The favorites (palettes Ghost Light, Night Sky, Neon, Evening Garden; music "Ghosts") are listed in `AGENTS.md`.
 - **2026-12-30 — Four asiedulab topics: Mathematical Physics and Theoretical Physics, each with its profession.** Added to `/asiedulab` under `#MathematicalPhysics` and `#TheoreticalPhysics`, with pictures, two maps of the fields, and four reels with new music (108, 135, 106, and 121 seconds). Each reel has its own color palette: sea, rose garden, night sky, and sunrise.
 - **2026-12-30 — "Mathematical Physics" and "Theoretical Physics" in the knowledge tree.** Two new branches under Physics on `/human-knowledge`, each with its profession (Mathematical Physicist, Theoretical Physicist): the owner's own tree (Theory of Everything and the Langlands program), and a map of relativity, quantum theory, and statistical physics. "Theory of Everything (Open Question)" moved into Mathematical Physics; some fields appear in two branches on purpose, because the maps overlap.
 - **2026-12-30 — asiedulab topic "Theory of Everything".** Added to `/asiedulab` under `#TheoryOfEverything`: the four forces, why gravity is missing from the Standard Model, and two ideas that no test has confirmed (strings and loops), with a picture and a 119-second reel with new music.

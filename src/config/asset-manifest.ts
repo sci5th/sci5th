@@ -102,6 +102,9 @@ export const ASSET_HASHES: Readonly<Record<string, string>> = {
   "/AsiEduLab-2026-12-30-mathematical-physics-1.webp": "ebcfc5ac9a",
   "/AsiEduLab-2026-12-30-mathematical-physics-reel-poster.webp": "880a666e09",
   "/AsiEduLab-2026-12-30-mathematical-physics-reel.mp4": "a1fea85bdc",
+  "/AsiEduLab-2026-12-30-physics-team-1.webp": "98b8c92038",
+  "/AsiEduLab-2026-12-30-physics-team-reel-poster.webp": "dfee583fb9",
+  "/AsiEduLab-2026-12-30-physics-team-reel.mp4": "6e6713b82e",
   "/AsiEduLab-2026-12-30-profession-mathematical-physicist-1.webp":
     "70cf281df3",
   "/AsiEduLab-2026-12-30-profession-mathematical-physicist-2.webp":
