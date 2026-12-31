@@ -13,8 +13,8 @@ export default function AboutPage() {
             About
           </h1>
           <p className="mt-3 text-xs leading-snug text-text-300 md:text-sm">
-            sci5th is a prototype exploring the structure of human knowledge,
-            with a focus on science and technology.
+            sci5th explores the structure of human knowledge, with a focus on
+            science and technology.
           </p>
         </header>
 
