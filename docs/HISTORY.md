@@ -8,6 +8,8 @@
 
 Newest first.
 
+- **2026-12-31 — asitime and asiedulab pages removed.** At the owner's request both pages, their entries, code, and 107 pictures and videos are deleted from the site; the originals stay in `RR_ProjectsData`. Last version with both pages: commit `928f77f`.
+- **2026-12-31 — `/cs` is now `/algorithms`.** The menu, the address, and the title say "Algorithms"; `/about` is corrected to match the site as it is now.
 - **2026-12-31 — Darkest gray text made lighter.** `text.500` changed from `#6d6e68` to `#999a94`, because the old gray reached only 2.5 to 3.6 : 1 contrast. It now passes WCAG AA (4.5 : 1) on every text surface, and `DESIGN_SYSTEM.md` is corrected.
 - **2026-12-30 — Young adults in the artwork.** Added to the high school level rule in `AGENTS.md`: people in pictures, reels, and covers look like first-year university students, not like school students; the text level stays the same.
 - **2026-12-30 — asiedulab topic "Two Physicists, One Team", and the owner's favorite palettes.** Added to `/asiedulab` under `#PhysicsTeam`, with one picture and a 120-second reel in the "Evening Garden" colors with new music ("Ghosts II"). The favorites (palettes Ghost Light, Night Sky, Neon, Evening Garden; music "Ghosts") are listed in `AGENTS.md`.

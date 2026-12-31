@@ -46,20 +46,13 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │       ├── page.tsx                # sci5th landing (tagline + animated hero)
 │   │       ├── about/
 │   │       │   └── page.tsx            # About — how content is produced, scope
-│   │       ├── asitime/
-│   │       │   └── page.tsx            # asitime — AI news
-│   │       ├── asiedulab/
-│   │       │   └── page.tsx            # asiedulab — study and lesson guides
-│   │       ├── cs/
-│   │       │   └── page.tsx            # cs — computer science: algorithms
+│   │       ├── algorithms/
+│   │       │   └── page.tsx            # Algorithms — interactive demos
 │   │       └── human-knowledge/
 │   │           └── page.tsx            # Knowledge — interactive tree
 │   ├── components/
 │   │   ├── ScienceTreeHero.tsx         # Animated landing-page hero: science tree (React, rAF)
-│   │   ├── EntryList.tsx               # Entries on asitime and asiedulab
-│   │   ├── AsiChronologySlides.tsx     # Entry pictures
-│   │   ├── AsiChronologyVideo.tsx      # Entry reels
-│   │   ├── AlgorithmList.tsx           # Algorithms on the cs page (one demo runs at a time)
+│   │   ├── AlgorithmList.tsx           # Algorithms page list (one demo runs at a time)
 │   │   ├── UnityHero.tsx               # Click-to-play wrapper for Unity demos
 │   │   ├── UnityPlayer.tsx             # Unity WebGL loader (client-only)
 │   │   ├── CameraButtons.tsx           # On-screen camera buttons for a Unity demo
@@ -69,19 +62,16 @@ component conventions. The site is dark-only with modest pastel accents.
 │   │   ├── human-knowledge-tree.ts     # Knowledge tree data
 │   │   ├── science-tree.ts             # Home page science tree: subjects, timing, layouts
 │   │   ├── home-music.ts               # Home page music
-│   │   ├── asi-time.ts                 # Date formatting for asitime
-│   │   ├── asi-chronology.ts           # asitime news entries
-│   │   ├── asi-edu-lab.ts              # asiedulab topics
-│   │   └── cs-algorithms.ts            # cs algorithms and course credits
+│   │   └── cs-algorithms.ts            # Algorithms and course credits
 │   └── types/
 │       └── css.d.ts
 │
 └── public/
     ├── sci5th_Logo_Black.svg
     ├── sci5th_Logo_Blue.svg
-    ├── AsiChronology-*                 # asitime pictures and reels
-    ├── AsiEduLab-*                     # asiedulab pictures and reels
-    └── UnityGames/                     # Unity WebGL builds (course-based, see cs page)
+    ├── home-music.mp3                  # Home page music
+    ├── GOAP.webp, BehaviourTrees.webp  # Pictures for the two demos
+    └── UnityGames/                     # Unity WebGL builds (course-based, see Algorithms page)
 ```
 
 ## Pages
@@ -90,15 +80,13 @@ component conventions. The site is dark-only with modest pastel accents.
 | --------------------------- | ----------------------------------------------------------------- |
 | `/`                         | sci5th landing — tagline + animated hero                          |
 | `/human-knowledge`          | Knowledge — interactive folder tree of fields                     |
-| `/asitime`                  | asitime — AI news in plain words                                  |
-| `/asiedulab`                | asiedulab — study guides and lesson ideas                         |
-| `/cs`                       | cs — computer science: algorithms with Unity demos                |
+| `/algorithms`               | Algorithms — two algorithms with Unity demos                      |
 | `/about`                    | About — how content is produced, scope, what this site isn't      |
 
 ## AI Disclosure
 
-The asitime news and asiedulab guides are AI-drafted and not reviewed by experts; their pictures,
-videos and music are original work made with AI assistance. The site says so in
+The texts on the site are AI-drafted and not reviewed by experts; the home page
+animation and music are original work made with AI assistance. The site says so in
 a footer line on every page and on [`/about`](<./src/app/(main)/about/page.tsx>).
 
 ## Getting Started

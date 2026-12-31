@@ -19,9 +19,9 @@ export default function AlgorithmList({
         ({ slug, title, summary, demo, thumbnail, unity, credit }) => (
           <li key={slug}>
             <article className="flex flex-col gap-4">
-              <h3 className="text-xl font-medium text-text-100 md:text-2xl">
+              <h2 className="text-xl font-medium text-text-100 md:text-2xl">
                 {title}
-              </h3>
+              </h2>
               <UnityHero
                 thumbnail={thumbnail}
                 unity={unity}

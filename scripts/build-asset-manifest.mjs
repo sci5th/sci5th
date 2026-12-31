@@ -32,15 +32,15 @@ const PUBLIC_DIR = resolve(ROOT, "public");
 const OUT = resolve(ROOT, "src/config/asset-manifest.ts");
 
 const GLOBS = [
-  // Top-level WebP pictures (asitime, asiedulab, cs).
+  // Top-level WebP pictures (algorithms).
   { dir: PUBLIC_DIR, recursive: false, ext: [".webp"] },
   // Logo SVGs + favicons referenced from brand config.
   { dir: PUBLIC_DIR, recursive: false, ext: [".svg", ".ico", ".png"] },
-  // Short videos (asitime, asiedulab reels).
+  // Short videos.
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp4"] },
   // Music (home page).
   { dir: PUBLIC_DIR, recursive: false, ext: [".mp3"] },
-  // Unity WebGL builds (cs demos).
+  // Unity WebGL builds (algorithms demos).
   {
     dir: resolve(PUBLIC_DIR, "UnityGames"),
     recursive: true,

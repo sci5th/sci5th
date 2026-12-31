@@ -1,7 +1,7 @@
 export const metadata = {
   title: "About",
   description:
-    "About sci5th — how content is produced, what is AI-generated, and how to flag errors.",
+    "About sci5th — how content is produced, what is AI-generated, and how to report errors.",
 };
 
 export default function AboutPage() {
@@ -23,27 +23,28 @@ export default function AboutPage() {
             How content is produced
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            The taxonomy on the Knowledge page is hand-curated. The news on the
-            asitime page, the guides on the asiedulab page, and the texts on the
-            cs page are drafted with AI assistance, then lightly edited &mdash;
-            they aim to describe each topic correctly and in plain words, but
-            they have not been reviewed by subject-matter experts. Treat them as
-            a starting point for your own reading, not as a citation in their
-            own right. If you spot an error, please report it.
+            The topic tree on the Knowledge page is hand-curated with AI
+            assistance. The texts on the Algorithms page are drafted with AI
+            assistance, then lightly edited. We aim to describe each topic
+            correctly and in plain words, but subject-matter experts have not
+            reviewed this site. Treat it as a starting point for your own
+            reading, not as a source to cite. If you spot an error, please
+            report it.
           </p>
         </section>
 
         <section className="mb-8 rounded-lg border border-line-700 bg-ink-900 p-5">
           <h2 className="text-lg font-medium text-text-100">
-            Images and other assets
+            Animation, music, and demos
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            The pictures, videos, and music on this site are original work made
-            for it with AI assistance. The home page music is an original piece
-            played with free, public-domain (CC0) recordings of instruments from
-            Versilian Studios and Karoryfer. The sci5th logo and the site design
-            are original, too. The two Unity demos on the cs page are different:
-            they were built by following online courses, and each course is
+            The home page animation and its music are original work made for
+            this site with AI assistance. The music is played with free,
+            public-domain (CC0) instrument recordings from Versilian Studios and
+            Karoryfer, together with our own computer-made sounds. The sci5th
+            logo and the site design are original, too. The two demos on the
+            Algorithms page are different: they were built in Unity, a program
+            for making games, by following online courses. Each course is
             credited next to its demo.
           </p>
         </section>
@@ -53,10 +54,11 @@ export default function AboutPage() {
             What this site is not
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
-            sci5th is not a peer-reviewed reference, not a textbook, and not a
-            source of medical, legal, or financial advice. It is a working
-            prototype intended to scale into something larger; the disclosures
-            here will be revised as the project grows.
+            sci5th is not a peer-reviewed reference (experts have not checked
+            it), not a textbook, and not a source of medical, legal, or
+            financial advice. It is a working prototype that we plan to grow
+            into something larger, and this page will be updated as the project
+            grows.
           </p>
         </section>
 
