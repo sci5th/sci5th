@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-31 — Name in the logo strip made lighter, `DESIGN_SYSTEM.md` corrected.** "sci5th" is now `text.500` instead of `ink.950` (contrast on `ink.600`: 3.55 : 1, before 1.86 : 1). `DESIGN_SYSTEM.md` now matches the code: logo pair, text sizes, icon lines, page spacing, footer, the Nature gold, and file names.
 - **2026-12-31 — Title colors.** The "Knowledge" title and the two algorithm names on `/algorithms` are now gold (`accent.sand-dim`, `#d0ae57`), and the "About" title is light gray (`text.300`), like "Algorithms".
 - **2026-12-31 — asitime and asiedulab pages removed.** At the owner's request both pages, their entries, code, and 107 pictures and videos are deleted from the site; the originals stay in `RR_ProjectsData`. Last version with both pages: commit `928f77f`.
 - **2026-12-31 — `/cs` is now `/algorithms`.** The menu, the address, and the title say "Algorithms"; `/about` is corrected to match the site as it is now.

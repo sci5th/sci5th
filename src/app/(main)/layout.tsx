@@ -21,7 +21,7 @@ function Logo() {
         height={96}
         unoptimized
       />
-      <h1 className="whitespace-nowrap px-1 font-sans text-lg text-ink-950 md:px-1.5 md:text-2xl lg:text-3xl">
+      <h1 className="whitespace-nowrap px-1 font-sans text-lg text-text-500 md:px-1.5 md:text-2xl lg:text-3xl">
         {BRAND.name}
       </h1>
       <Image

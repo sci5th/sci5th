@@ -21,15 +21,16 @@ no component library beyond Heroicons.
 
 ### Colors
 
-One dark ramp, two brand accents, six category accents, one feedback color.
+One dark ramp, two brand accents, six category accents, one color for the
+"Nature" root, one feedback color.
 Defined once in `tailwind.config.ts` under `theme.extend.colors` and mirrored
 as `:root` CSS variables in `globals.css` so the scoped `km-*` block consumes
 the same values.
 
 | Token | Hex | Role |
 |---|---|---|
-| `ink.950` | `#0f1218` | Deepest surface (footer) |
-| `ink.900` | `#161a22` | Card / panel (`.km-root`) |
+| `ink.950` | `#0f1218` | Deepest ink. No surface uses it now. |
+| `ink.900` | `#161a22` | Card / panel (`.km-root`), footer |
 | `ink.800` | `#1e2430` | Secondary surface (nav bar, toolbar inputs) |
 | `ink.700` | `#2a3140` | Page background, hover bg |
 | `ink.600` | `#3a4254` | Logo strip, pressed states |
@@ -38,14 +39,15 @@ the same values.
 | `text.100` | `#e9e8e2` | Primary text |
 | `text.300` | `#a5a79f` | Secondary text (subtitle, inactive nav) |
 | `text.500` | `#999a94` | Tertiary / placeholder / leaf marker. At least 4.5 : 1 on every text surface; do not go darker. |
-| `brand.blue` | `#a7c5e8` | Primary pastel — focus rings, active nav, `/` logo accent |
-| `brand.pink` | `#e7b9c7` | Secondary pastel — `/human-knowledge` logo accent |
+| `brand.blue` | `#a7c5e8` | Primary pastel — focus rings, active nav, e-mail link hover |
+| `brand.pink` | `#e7b9c7` | Secondary pastel — hover border of demo buttons, deep-link highlight in the tree |
 | `accent.leaf` / `accent.leaf-dim` | `#c9dca5` / `#a4c467` | Category — Formal Sciences (`cat-formal`), hue ~75°. Label uses `leaf`; icon uses `leaf-dim`. |
 | `accent.sky` / `accent.sky-dim` | `#a7c5e8` / `#6298d6` | Category — Natural Sciences (`cat-natural`), `sky` = `brand.blue`, hue ~212°. Icon uses `sky-dim`. |
 | `accent.sand` / `accent.sand-dim` | `#e3cf9b` / `#d0ae57` | Category — Applied Sciences & Technology (`cat-applied`), hue ~44°. Icon uses `sand-dim`. |
 | `accent.rose` / `accent.rose-dim` | `#e7b9c7` / `#d17893` | Category — Social Sciences (`cat-social`), `rose` = `brand.pink`, hue ~342°. Icon uses `rose-dim`. |
 | `accent.sage` / `accent.sage-dim` | `#a3d4bd` / `#68b893` | Category — Humanities (`cat-humanities`), hue ~152°. Icon uses `sage-dim`. |
 | `accent.lilac` / `accent.lilac-dim` | `#c4b0e3` / `#9470cc` | Category — Professions & Interdisciplinary (`cat-professions`), hue ~262°. Icon uses `lilac-dim`. |
+| `--cat-nature` | `#ffe3a8` | "Nature", the root row of the tree. The same gold as the Nature ball on the home page. CSS variable in `globals.css` only. |
 | `feedback.error` | `#d98b8b` | Only real errors — never instructional copy |
 
 All pastel accents pass WCAG AA (contrast ≥ 4.8 : 1) against `ink.900`.
@@ -58,19 +60,21 @@ font families.
 | Token | Family | Use |
 |---|---|---|
 | `font-sans` | `DM Sans` (CSS var `--font-sans`) | Shell, body, wordmark, tree title + subtitle |
-| `font-mono` | `JetBrains Mono` (CSS var `--font-mono`) | Knowledge tree labels and buttons only |
+| `font-mono` | `JetBrains Mono` (CSS var `--font-mono`) | Knowledge tree rows, the small label and buttons of the 404 and error cards, "loading…" in a demo |
+| `--font-accent` (CSS var only) | `Roboto` | The letters "AI" in the home page hero |
 
-Type scale (rem): `xs 0.75` · `sm 0.875` · `base 1` · `lg 1.125` · `xl 1.375` ·
-`2xl 1.75` · `3xl 2.25`. Line-height: shell `1.5–1.6`, tree `1.75`.
+Type scale (rem): `xs 0.75` · `sm 0.875` · `base 1` · `lg 1.125` · `xl 1.25` ·
+`2xl 1.5` · `3xl 1.875` · `4xl 2.25` (Tailwind defaults). The tree title is 1.75rem.
+Line-height: Tailwind defaults in the shell, `1.75` in the tree.
 
 ### Spacing, radius, shadow, motion
 
 - **Spacing** — Tailwind defaults. Page padding `px-4 md:px-8`, vertical
-  rhythm `py-6 md:py-10`.
+  rhythm `py-8 md:py-12`.
 - **Radius** — `sm 6px` (inputs, chips, buttons), `md 10px`, `lg 12px`
   (card / `.km-root`). Chrome (nav, logo strip, footer) stays square.
 - **Shadow** — dark mode relies on background contrast, not drop shadows.
-  Panels use a 1 px `line-700` border (see the home video frame). One
+  Panels use a 1 px `line-700` border (see the cards on `/about`). One
   elevation token exists for future use: `boxShadow.elevated` =
   `0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.35)`.
 - **Motion** — transitions `120–200 ms`. Non-essential motion is wrapped in
@@ -81,11 +85,11 @@ Type scale (rem): `xs 0.75` · `sm 0.875` · `base 1` · `lg 1.125` · `xl 1.375
 | Component | File | States | Notes |
 |---|---|---|---|
 | `RootLayout` | `src/app/layout.tsx` | — | Loads fonts, sets `color-scheme: dark`, applies `bg-ink-700 font-sans text-text-100`. |
-| `MainLayout` shell | `src/app/(main)/layout.tsx` | — | Wraps `Navigation` + `Logo` + `Footer`. Route-dependent accent logo (`/` → Blue, `/human-knowledge` → Pink). |
-| Navigation | `(main)/layout.tsx` | default, hover, focus-visible, active | Active link: full opacity, `text-brand-blue`, `pointer-events-none`. Focus ring: `brand.blue`, 2 px offset. |
-| Logo strip | `(main)/layout.tsx` | default, hover, focus-visible | `bg-ink-600` with Black wordmark + Black/Blue/Pink SVG pair. |
-| Footer | `(main)/layout.tsx` | default | `bg-ink-900`, `text-text-500`. |
-| Home tagline + hero | `(main)/page.tsx` + `ScienceTreeHero.tsx` | default, reduced-motion | Frameless 16:9 container (`bg-ink-700`, no border, no radius) so the hero blends seamlessly into the page background. Hosts the animated five-dimensions hero (autoplay + loop, no controls); honors `prefers-reduced-motion` by holding a static near-end composition. |
+| `MainLayout` shell | `src/app/(main)/layout.tsx` | — | Wraps `Navigation` + `Logo` + `Footer`. The accent logo is Blue on every page. |
+| Navigation | `src/components/Navigation.tsx` | default, hover, focus-visible, active | Active link: full opacity, `text-brand-blue`, `pointer-events-none`. Focus ring: `brand.blue`, 2 px offset. |
+| Logo strip | `(main)/layout.tsx` | default, hover, focus-visible | `bg-ink-600`: Black logo, the name "sci5th" in `text-text-500`, Blue logo. The Pink logo is a spare version. |
+| Footer | `(main)/layout.tsx` | default | `bg-ink-900`. AI note in `text-text-300`, copyright line in `text-text-500`. |
+| Home tagline + hero | `(main)/page.tsx` + `ScienceTreeHero.tsx` | default, reduced-motion | Frameless container (`bg-ink-700`, no border, no radius) that fills the space between the two tagline rows (`bg-ink-800`), so the hero blends seamlessly into the page background. Hosts the animated science tree: it plays once without sound, then holds the final frame. The "Play with music" button starts it again with music. Honors `prefers-reduced-motion` by showing the final frame. |
 | `UnityHero` + `UnityPlayer` | `src/components/UnityHero.tsx`, `UnityPlayer.tsx` | thumbnail, hover, focus-visible, loading, playing, fullscreen, error | Click-to-play Unity demo on `/algorithms` in a 16:9 frame on `border-line-700`. Nothing loads before Play; `AlgorithmList` runs one demo at a time. With `cameraControls`, `CameraButtons` appear under the frame (inside it in fullscreen). |
 | `HumanKnowledgeMap` | `src/components/HumanKnowledgeMap.tsx` | see below | Scoped `km-*` CSS, category colors, full ARIA treeview. |
 
@@ -101,7 +105,7 @@ Type scale (rem): `xs 0.75` · `sm 0.875` · `base 1` · `lg 1.125` · `xl 1.375
 | Empty state | shown when filtered result set is empty | `.km-empty` (*"No matches for '{query}'."*) |
 | Focus ring | 2 px `brand-blue`, `outline-offset: -2px` on rows, `+2px` elsewhere | `:focus-visible` |
 | Category color | applied at depth 0, inherited by descendants | `.cat-formal` · `.cat-natural` · `.cat-applied` · `.cat-social` · `.cat-humanities` · `.cat-professions` |
-| Deep-link target | pulse (2s Pink ring + fading pink tint) when the row is the target of `?focus=<systemPath>`; static Pink ring under `prefers-reduced-motion` | `.km-node[data-highlight="true"]` (`@keyframes km-pulse`) |
+| Deep-link target | pulse (4.5s Pink ring + fading pink tint) when the row is the target of `?focus=<systemPath>`; static Pink ring under `prefers-reduced-motion` | `.km-node[data-highlight="true"]` (`@keyframes km-pulse`) |
 
 ## Iconography
 
@@ -110,7 +114,7 @@ Two-tier semantic system. All glyphs are monochrome line icons from
 `aria-hidden="true"` (the row label is the accessible name).
 
 **Tier 1 — Top-level domains (depth 0).** `DOMAIN_ICONS` in
-`HumanKnowledgeMap.tsx`:
+`src/config/human-knowledge-tree.ts`:
 
 | Domain | Icon | Category token |
 |---|---|---|
@@ -121,7 +125,8 @@ Two-tier semantic system. All glyphs are monochrome line icons from
 | Humanities | `BookOpenIcon` | `accent.sage` · `accent.sage-dim` (icon) |
 | Professions & Interdisciplinary | `BriefcaseIcon` | `accent.lilac` · `accent.lilac-dim` (icon) |
 
-**Tier 2 — Mid-level fields.** `FIELD_ICONS` in `HumanKnowledgeMap.tsx`.
+**Tier 2 — Mid-level fields.** `FIELD_ICONS` in
+`src/config/human-knowledge-tree.ts`.
 Extend this map when adding a new field where a semantic Heroicons glyph
 exists; when none fits, omit — the label carries its meaning.
 
@@ -131,12 +136,12 @@ exists; when none fits, omit — the label carries its meaning.
 
 - Icon size: 14 px, vertically centered (see `.km-icon`, `.km-glyph`).
 - Color: inherits from the row's category class — never from depth.
-- `stroke-width: 1.75` (Heroicons default). Do not thicken.
+- `stroke-width: 1.5` (Heroicons default). Do not thicken.
 - No emoji in UI chrome.
 
 ## Patterns
 
-- **Page container** — `mx-auto w-full max-w-3xl px-4 md:px-8 py-6 md:py-10`.
+- **Page container** — `mx-auto w-full max-w-3xl px-4 md:px-8 py-8 md:py-12`.
 - **Panel / card** — `bg-ink-900`, `rounded-lg`, no shadow, `border
   border-line-700` when on a matching `ink-700/800` surface.
 - **Toolbar row** — input left (`flex-1`), ghost buttons right, `gap-2`,
@@ -146,14 +151,16 @@ exists; when none fits, omit — the label carries its meaning.
 - **Focus ring** — `outline: 2px solid var(--brand-blue); outline-offset: 2px`
   via `:focus-visible`. Applied site-wide.
 - **Active nav link** — full opacity, `text-brand-blue`, `pointer-events-none`.
-- **Logo accent rotation** — Blue on `/`, Pink on the knowledge page
-  (`/human-knowledge`). Pick by route in `MainLayout`.
+- **Logo pair** — Black on the left, Blue on the right, on every page.
 
 ## Accessibility
 
 - All `text.*` tokens pass WCAG AA (contrast ≥ 4.5 : 1) on every surface that
   carries text (`ink.950` to `ink.700`). Lowest pairing: `text.500` on
   `ink.700`, 4.59 : 1.
+- One exception: the name "sci5th" in the logo strip is `text.500` on
+  `ink.600`, 3.55 : 1. That passes for large text (24 px and up, 3 : 1). On
+  phones the name is 18 px; WCAG has no contrast rule for a logo name.
 - Knowledge tree implements the WAI-ARIA tree pattern:
   `role="tree"` on the container, `role="treeitem"` + `aria-level` +
   `aria-posinset` + `aria-setsize` + `aria-expanded` on rows, roving
@@ -189,5 +196,5 @@ exists; when none fits, omit — the label carries its meaning.
 
 ## Open Questions
 
-- When a second sci5th project is added, does the nav become a dropdown or
-  stay a flat list? **Deferred** — revisit before the third route is added.
+- The nav is now a flat list of four links. If more links are added, does it
+  become a dropdown? **Open.**
