@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-31 — Title colors.** The "Knowledge" title and the two algorithm names on `/algorithms` are now gold (`accent.sand-dim`, `#d0ae57`), and the "About" title is light gray (`text.300`), like "Algorithms".
 - **2026-12-31 — asitime and asiedulab pages removed.** At the owner's request both pages, their entries, code, and 107 pictures and videos are deleted from the site; the originals stay in `RR_ProjectsData`. Last version with both pages: commit `928f77f`.
 - **2026-12-31 — `/cs` is now `/algorithms`.** The menu, the address, and the title say "Algorithms"; `/about` is corrected to match the site as it is now.
 - **2026-12-31 — Darkest gray text made lighter.** `text.500` changed from `#6d6e68` to `#999a94`, because the old gray reached only 2.5 to 3.6 : 1 contrast. It now passes WCAG AA (4.5 : 1) on every text surface, and `DESIGN_SYSTEM.md` is corrected.

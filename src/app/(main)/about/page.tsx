@@ -9,7 +9,7 @@ export default function AboutPage() {
     <div className="flex flex-1 justify-center px-4 py-8 md:px-8 md:py-12">
       <article className="w-full max-w-3xl">
         <header className="mb-8 text-center">
-          <h1 className="text-3xl font-medium tracking-tight text-text-100 md:text-4xl">
+          <h1 className="text-3xl font-medium tracking-tight text-text-300 md:text-4xl">
             About
           </h1>
           <p className="mt-3 text-xs leading-snug text-text-300 md:text-sm">
