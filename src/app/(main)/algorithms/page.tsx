@@ -12,7 +12,7 @@ export default function AlgorithmsPage() {
     <div className="flex flex-1 justify-center px-4 py-8 md:px-8 md:py-12">
       <article className="flex w-full max-w-3xl flex-col items-center">
         <header className="mb-4 text-center">
-          <h1 className="text-3xl font-medium tracking-tight text-text-300 md:text-4xl">
+          <h1 className="text-3xl font-medium tracking-tight text-accent-sand-dim md:text-4xl">
             Algorithms
           </h1>
         </header>

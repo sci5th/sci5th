@@ -37,13 +37,13 @@ the same values.
 | `ink.500` | `#55607a` | Dividers, inactive chrome |
 | `line.700` | `rgba(255,255,255,.08)` | Borders, focus rings where low-contrast is desired |
 | `text.100` | `#e9e8e2` | Primary text |
-| `text.300` | `#a5a79f` | Secondary text (subtitle, inactive nav) |
+| `text.300` | `#a5a79f` | Secondary text (body text, subtitle, inactive nav, algorithm names) |
 | `text.500` | `#999a94` | Tertiary / placeholder / leaf marker. At least 4.5 : 1 on every text surface; do not go darker. |
 | `brand.blue` | `#a7c5e8` | Primary pastel — focus rings, active nav, e-mail link hover |
 | `brand.pink` | `#e7b9c7` | Secondary pastel — hover border of demo buttons, deep-link highlight in the tree |
 | `accent.leaf` / `accent.leaf-dim` | `#c9dca5` / `#a4c467` | Category — Formal Sciences (`cat-formal`), hue ~75°. Label uses `leaf`; icon uses `leaf-dim`. |
 | `accent.sky` / `accent.sky-dim` | `#a7c5e8` / `#6298d6` | Category — Natural Sciences (`cat-natural`), `sky` = `brand.blue`, hue ~212°. Icon uses `sky-dim`. |
-| `accent.sand` / `accent.sand-dim` | `#e3cf9b` / `#d0ae57` | Category — Applied Sciences & Technology (`cat-applied`), hue ~44°. Icon uses `sand-dim`. |
+| `accent.sand` / `accent.sand-dim` | `#e3cf9b` / `#d0ae57` | Category — Applied Sciences & Technology (`cat-applied`), hue ~44°. Icon uses `sand-dim`. `sand-dim` is also the color of the page titles "Knowledge", "Algorithms", and "About". |
 | `accent.rose` / `accent.rose-dim` | `#e7b9c7` / `#d17893` | Category — Social Sciences (`cat-social`), `rose` = `brand.pink`, hue ~342°. Icon uses `rose-dim`. |
 | `accent.sage` / `accent.sage-dim` | `#a3d4bd` / `#68b893` | Category — Humanities (`cat-humanities`), hue ~152°. Icon uses `sage-dim`. |
 | `accent.lilac` / `accent.lilac-dim` | `#c4b0e3` / `#9470cc` | Category — Professions & Interdisciplinary (`cat-professions`), hue ~262°. Icon uses `lilac-dim`. |
