@@ -37,7 +37,7 @@ the same values.
 | `line.700` | `rgba(255,255,255,.08)` | Borders, focus rings where low-contrast is desired |
 | `text.100` | `#e9e8e2` | Primary text |
 | `text.300` | `#a5a79f` | Secondary text (subtitle, inactive nav) |
-| `text.500` | `#6d6e68` | Tertiary / placeholder / leaf marker |
+| `text.500` | `#999a94` | Tertiary / placeholder / leaf marker. At least 4.5 : 1 on every text surface; do not go darker. |
 | `brand.blue` | `#a7c5e8` | Primary pastel — focus rings, active nav, `/` logo accent |
 | `brand.pink` | `#e7b9c7` | Secondary pastel — `/human-knowledge` logo accent |
 | `accent.leaf` / `accent.leaf-dim` | `#c9dca5` / `#a4c467` | Category — Formal Sciences (`cat-formal`), hue ~75°. Label uses `leaf`; icon uses `leaf-dim`. |
@@ -151,7 +151,9 @@ exists; when none fits, omit — the label carries its meaning.
 
 ## Accessibility
 
-- Dark-only UI passes WCAG AA for all token pairings used in-product.
+- All `text.*` tokens pass WCAG AA (contrast ≥ 4.5 : 1) on every surface that
+  carries text (`ink.950` to `ink.700`). Lowest pairing: `text.500` on
+  `ink.700`, 4.59 : 1.
 - Knowledge tree implements the WAI-ARIA tree pattern:
   `role="tree"` on the container, `role="treeitem"` + `aria-level` +
   `aria-posinset` + `aria-setsize` + `aria-expanded` on rows, roving

@@ -22,7 +22,7 @@ const config: Config = {
         text: {
           100: "#e9e8e2",
           300: "#a5a79f",
-          500: "#6d6e68",
+          500: "#999a94",
         },
         brand: {
           blue: "#a7c5e8",

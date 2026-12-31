@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2026-12-31 — Darkest gray text made lighter.** `text.500` changed from `#6d6e68` to `#999a94`, because the old gray reached only 2.5 to 3.6 : 1 contrast. It now passes WCAG AA (4.5 : 1) on every text surface, and `DESIGN_SYSTEM.md` is corrected.
 - **2026-12-30 — Young adults in the artwork.** Added to the high school level rule in `AGENTS.md`: people in pictures, reels, and covers look like first-year university students, not like school students; the text level stays the same.
 - **2026-12-30 — asiedulab topic "Two Physicists, One Team", and the owner's favorite palettes.** Added to `/asiedulab` under `#PhysicsTeam`, with one picture and a 120-second reel in the "Evening Garden" colors with new music ("Ghosts II"). The favorites (palettes Ghost Light, Night Sky, Neon, Evening Garden; music "Ghosts") are listed in `AGENTS.md`.
 - **2026-12-30 — Four asiedulab topics: Mathematical Physics and Theoretical Physics, each with its profession.** Added to `/asiedulab` under `#MathematicalPhysics` and `#TheoreticalPhysics`, with pictures, two maps of the fields, and four reels with new music (108, 135, 106, and 121 seconds). Each reel has its own color palette: sea, rose garden, night sky, and sunrise.
