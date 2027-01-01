@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2027-01-01 — `RR_ProjectsData` is now `RR_Database`.** The owner renamed the folder that holds the finished pictures, reels, logos, and music. `AGENTS.md` uses the new name; older entries below keep the old one.
 - **2026-12-31 — Page titles gold, algorithm names gray.** "About" and "Algorithms" are now gold (`accent.sand-dim`), like "Knowledge". The two algorithm names on `/algorithms` are light gray (`text.300`).
 - **2026-12-31 — Name in the logo strip made lighter, `DESIGN_SYSTEM.md` corrected.** "sci5th" is now `text.500` instead of `ink.950` (contrast on `ink.600`: 3.55 : 1, before 1.86 : 1). `DESIGN_SYSTEM.md` now matches the code: logo pair, text sizes, icon lines, page spacing, footer, the Nature gold, and file names.
 - **2026-12-31 — Title colors.** The "Knowledge" title and the two algorithm names on `/algorithms` are now gold (`accent.sand-dim`, `#d0ae57`), and the "About" title is light gray (`text.300`), like "Algorithms".
