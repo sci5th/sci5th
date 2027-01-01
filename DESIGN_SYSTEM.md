@@ -46,7 +46,7 @@ the same values.
 | `accent.sand` / `accent.sand-dim` | `#e3cf9b` / `#d0ae57` | Category — Applied Sciences & Technology (`cat-applied`), hue ~44°. Icon uses `sand-dim`. `sand-dim` is also the color of the page titles "Knowledge", "Algorithms", and "About". |
 | `accent.rose` / `accent.rose-dim` | `#e7b9c7` / `#d17893` | Category — Social Sciences (`cat-social`), `rose` = `brand.pink`, hue ~342°. Icon uses `rose-dim`. |
 | `accent.sage` / `accent.sage-dim` | `#a3d4bd` / `#68b893` | Category — Humanities (`cat-humanities`), hue ~152°. Icon uses `sage-dim`. |
-| `accent.lilac` / `accent.lilac-dim` | `#c4b0e3` / `#9470cc` | Category — Professions & Interdisciplinary (`cat-professions`), hue ~262°. Icon uses `lilac-dim`. |
+| `accent.lilac` / `accent.lilac-dim` | `#c4b0e3` / `#9470cc` | Category — Professions & Interdisciplinary Fields (`cat-professions`), hue ~262°. Icon uses `lilac-dim`. |
 | `--cat-nature` | `#ffe3a8` | "Nature", the root row of the tree. The same gold as the Nature ball on the home page. CSS variable in `globals.css` only. |
 | `feedback.error` | `#d98b8b` | Only real errors — never instructional copy |
 
@@ -100,7 +100,8 @@ Line-height: Tailwind defaults in the shell, `1.75` in the tree.
 | Search input | default, focus-visible, placeholder, has-value (×) | `.km-search`, `.km-search-clear` |
 | Help dropdown | closed, open, hover, focus-visible (chevron rotates 180°) | `.km-help`, `.km-help-summary`, `.km-help-chevron`, `.km-help-content` |
 | Toolbar button | default, hover, active, focus-visible, disabled | `.km-btn` |
-| Tree row | default, hover, focus-visible, open/closed, leaf/has-children | `.km-node[data-has-children]` |
+| Tree row | default, hover, focus-visible, open/closed, leaf/has-children; every row is clickable | `.km-node` |
+| Explanation | one at a time, under the clicked row: `font-sans`, 15 px, `text.100`, at most 62 characters wide, lined up with the label (on phones it uses the full width of the panel, with a thin `ink.500` line on the left); optional link to a demo in `brand.blue`. The Nature row starts with its explanation open | `.km-note`, `.km-note-link` |
 | Row label | wraps long text (`word-break: break-word`, `overflow-wrap: anywhere`) | `.km-label` |
 | Empty state | shown when filtered result set is empty | `.km-empty` (*"No matches for '{query}'."*) |
 | Focus ring | 2 px `brand-blue`, `outline-offset: -2px` on rows, `+2px` elsewhere | `:focus-visible` |
@@ -123,7 +124,7 @@ Two-tier semantic system. All glyphs are monochrome line icons from
 | Applied Sciences & Technology | `CogIcon` | `accent.sand` · `accent.sand-dim` (icon) |
 | Social Sciences | `UserGroupIcon` | `accent.rose` (= `brand.pink`) · `accent.rose-dim` (icon) |
 | Humanities | `BookOpenIcon` | `accent.sage` · `accent.sage-dim` (icon) |
-| Professions & Interdisciplinary | `BriefcaseIcon` | `accent.lilac` · `accent.lilac-dim` (icon) |
+| Professions & Interdisciplinary Fields | `BriefcaseIcon` | `accent.lilac` · `accent.lilac-dim` (icon) |
 
 **Tier 2 — Mid-level fields.** `FIELD_ICONS` in
 `src/config/human-knowledge-tree.ts`.

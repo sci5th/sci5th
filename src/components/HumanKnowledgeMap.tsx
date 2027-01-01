@@ -1,7 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -27,7 +34,8 @@ interface TreeRowProps {
   index: number;
   focusIndex: number;
   size: number;
-  onToggle: (path: string) => void;
+  showNote: boolean;
+  onActivate: (row: FlatRow) => void;
   onFocus: (index: number) => void;
   registerRef: (index: number, el: HTMLDivElement | null) => void;
   highlighted: boolean;
@@ -38,12 +46,14 @@ function TreeRow({
   index,
   focusIndex,
   size,
-  onToggle,
+  showNote,
+  onActivate,
   onFocus,
   registerRef,
   highlighted,
 }: TreeRowProps) {
   const { node, depth, hasChildren, isOpen, path, category } = row;
+  const noteId = `km-note-${index}`;
   const Glyph = iconFor(node.name);
   const categoryClass = category ? `cat-${category}` : "";
 
@@ -52,6 +62,8 @@ function TreeRow({
       ref={(el) => registerRef(index, el)}
       className={`km-node ${categoryClass}`.trim()}
       role="treeitem"
+      aria-label={node.name}
+      aria-describedby={showNote ? noteId : undefined}
       aria-level={depth + 1}
       aria-expanded={hasChildren ? isOpen : undefined}
       aria-posinset={index + 1}
@@ -63,7 +75,7 @@ function TreeRow({
       data-highlight={highlighted ? "true" : undefined}
       onClick={() => {
         onFocus(index);
-        if (hasChildren) onToggle(path);
+        onActivate(row);
       }}
       onFocus={() => onFocus(index)}
     >
@@ -86,6 +98,21 @@ function TreeRow({
         )}
         <span className="km-label">{node.name}</span>
       </span>
+      {showNote && (
+        // Clicks and keys inside the note must not toggle the row.
+        <span
+          className="km-note"
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          <span id={noteId}>{node.d}</span>{" "}
+          {node.demo && (
+            <Link className="km-note-link" href={node.demo}>
+              Open the demo
+            </Link>
+          )}
+        </span>
+      )}
     </div>
   );
 }
@@ -106,6 +133,9 @@ export default function HumanKnowledgeMap() {
   );
   const [focusIndex, setFocusIndex] = useState(0);
   const [highlightPath, setHighlightPath] = useState<string | null>(null);
+  // The one row whose explanation is shown. The root starts open, so
+  // visitors see right away that topics have explanations.
+  const [notePath, setNotePath] = useState<string | null>(DATA.name);
   const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
   const searchParams = useSearchParams();
   // Old links (from before "Nature" became the root) start at
@@ -171,6 +201,14 @@ export default function HumanKnowledgeMap() {
   );
   const activeToggle = isFiltering ? toggleFiltered : toggle;
 
+  const activate = useCallback(
+    (row: FlatRow) => {
+      if (row.hasChildren) activeToggle(row.path);
+      setNotePath((prev) => (prev === row.path ? null : row.path));
+    },
+    [activeToggle]
+  );
+
   // Deep-link support — when arriving with `?focus=<systemPath>`:
   //   1. Expand every ancestor so the target row is present in `rows`.
   //   2. After the re-render, find the row, scroll it into view, focus
@@ -211,6 +249,7 @@ export default function HumanKnowledgeMap() {
     handledFocusRef.current = focusParam;
     setFocusIndex(idx);
     setHighlightPath(focusParam);
+    setNotePath(focusParam);
 
     // Defer DOM access until after this render paints the row ref.
     const t = window.setTimeout(() => {
@@ -305,10 +344,8 @@ export default function HumanKnowledgeMap() {
           break;
         case "Enter":
         case " ":
-          if (row.hasChildren) {
-            e.preventDefault();
-            activeToggle(row.path);
-          }
+          e.preventDefault();
+          activate(row);
           break;
         case "Home":
           e.preventDefault();
@@ -322,7 +359,7 @@ export default function HumanKnowledgeMap() {
           break;
       }
     },
-    [rows, focusIndex, moveFocus, activeToggle]
+    [rows, focusIndex, moveFocus, activeToggle, activate]
   );
 
   return (
@@ -378,13 +415,16 @@ export default function HumanKnowledgeMap() {
             </summary>
             <div className="km-help-content">
               <ul>
-                <li>Click a row with a triangle to expand or collapse it.</li>
+                <li>
+                  Click a topic to read a short explanation. A topic with an
+                  arrow also opens or closes.
+                </li>
                 <li>Use the search field above to filter by name.</li>
                 <li>
                   Keyboard: <kbd>↑</kbd>/<kbd>↓</kbd> to move, <kbd>→</kbd>/
                   <kbd>←</kbd> to expand/collapse, <kbd>Enter</kbd> or{" "}
-                  <kbd>Space</kbd> to toggle, <kbd>Home</kbd>/<kbd>End</kbd> to
-                  jump to first/last.
+                  <kbd>Space</kbd> to read the explanation, <kbd>Home</kbd>/
+                  <kbd>End</kbd> to jump to first/last.
                 </li>
                 <li>
                   Use the buttons on the sides to expand or collapse the whole
@@ -407,6 +447,11 @@ export default function HumanKnowledgeMap() {
         </div>
       </div>
 
+      {/* Focus stays on the row, so screen readers hear the note from here. */}
+      <p className="sr-only" aria-live="polite">
+        {rows.find((row) => row.path === notePath)?.node.d}
+      </p>
+
       {/* Tree */}
       {rows.length === 0 ? (
         <p className="km-empty">No matches for &ldquo;{query.trim()}&rdquo;.</p>
@@ -420,24 +465,28 @@ export default function HumanKnowledgeMap() {
           {rows.map((row, i) => (
             <div
               key={row.path}
-              style={{
-                // Indent per depth level: 18px for the first six levels, then
-                // a smaller 10px step, so every level stays visibly deeper than
-                // its parent (a flat cap made depth 7, e.g. Supervised Learning
-                // / Classification, line up with its parent) while labels at
-                // the deepest levels still get a usable width on narrow
-                // (320px) viewports.
-                paddingLeft:
-                  row.depth > 0 ? `${treeIndent(row.depth)}px` : undefined,
-                position: "relative",
-              }}
+              style={
+                {
+                  // Indent per depth level: 18px for the first six levels, then
+                  // a smaller 10px step, so every level stays visibly deeper than
+                  // its parent (a flat cap made depth 7, e.g. Supervised Learning
+                  // / Classification, line up with its parent) while labels at
+                  // the deepest levels still get a usable width on narrow
+                  // (320px) viewports.
+                  // `--km-indent` lets a note use the full width on phones.
+                  "--km-indent": `${treeIndent(row.depth)}px`,
+                  paddingLeft: "var(--km-indent)",
+                  position: "relative",
+                } as CSSProperties
+              }
             >
               <TreeRow
                 row={row}
                 index={i}
                 focusIndex={focusIndex}
                 size={rows.length}
-                onToggle={activeToggle}
+                showNote={notePath === row.path && !!row.node.d}
+                onActivate={activate}
                 onFocus={setFocusIndex}
                 registerRef={registerRef}
                 highlighted={highlightPath === row.path}

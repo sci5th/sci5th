@@ -438,9 +438,10 @@ html {
 }
 
 .km-node {
-  cursor: default;
+  cursor: pointer;
   user-select: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   /* No padding or gap here — the inner `.km-row` owns the clickable label
      region. */
@@ -451,10 +452,6 @@ html {
   .km-node {
     min-height: 40px;
   }
-}
-
-.km-node[data-has-children="true"] {
-  cursor: pointer;
 }
 
 .km-node:focus-visible {
@@ -520,6 +517,45 @@ html {
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
+}
+
+/* Explanation under a clicked row, lined up with the label. */
+.km-note {
+  flex: 0 0 100%;
+  max-width: 62ch;
+  padding: 0 8px 10px 28px;
+  color: var(--text-100);
+  cursor: auto;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  user-select: text;
+}
+
+/* On phones a deep row is narrow, so its note starts at the panel's edge. */
+@media (max-width: 768px) {
+  .km-note {
+    flex-basis: calc(100% + var(--km-indent));
+    margin: 2px 0 10px calc(-1 * var(--km-indent));
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--ink-500);
+  }
+}
+
+.km-note-link {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.km-note-link:hover {
+  color: var(--text-100);
+}
+
+.km-note-link:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* Deep-link target highlight — pulses a Pink ring + tint on the row

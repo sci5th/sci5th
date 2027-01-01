@@ -17,7 +17,7 @@ export default function AlgorithmList({
     <ul className="mt-6 flex flex-col gap-12">
       {algorithms.map(
         ({ slug, title, summary, demo, thumbnail, unity, credit }) => (
-          <li key={slug}>
+          <li key={slug} id={slug} className="scroll-mt-8">
             <article className="flex flex-col gap-4">
               <h2 className="text-xl font-medium text-text-300 md:text-2xl">
                 {title}

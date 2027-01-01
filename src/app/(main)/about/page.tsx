@@ -24,12 +24,12 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-text-300 md:text-base">
             The topic tree on the Knowledge page is hand-curated with AI
-            assistance. The texts on the Algorithms page are drafted with AI
-            assistance, then lightly edited. We aim to describe each topic
-            correctly and in plain words, but subject-matter experts have not
-            reviewed this site. Treat it as a starting point for your own
-            reading, not as a source to cite. If you spot an error, please
-            report it.
+            assistance, and its short explanations are written with AI. The
+            texts on the Algorithms page are drafted with AI assistance, then
+            lightly edited. We aim to describe each topic correctly and in plain
+            words, but subject-matter experts have not reviewed this site. Treat
+            it as a starting point for your own reading, not as a source to
+            cite. If you spot an error, please report it.
           </p>
         </section>
 
