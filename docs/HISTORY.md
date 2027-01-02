@@ -8,6 +8,7 @@
 
 Newest first.
 
+- **2027-01-02 — One folder for social media files.** At the owner's request the folders `asitime` and `asiedulab` in `RR_Database` are now one folder, `asimedia`, with the same years, months, and weeks; the week folders have short names now (`week-1`). File names are as short as possible now: only the day and the topic (`28-physics.mp4`, `28-physics-cover.jpg`, news: `18-news.mp4`). There is one test folder for each day now (`test-2027-01-02`). `AGENTS.md` has the new folders and names, and a new rule: the names of all new folders and files are as short as possible.
 - **2027-01-01 — Home page music: the original version is back.** The owner did not like the cleaned version, so `public/home-music.mp3` is the original file of 27 December 2026 again, also in the favorites (`RR_Database/favorites/`). The cleaned studio-quality file was deleted.
 - **2027-01-01 — New favorite music.** The home page music ("Science tree music," clean version) and "The Way Back" from the reel "Nature made us" were added to the owner's favorites in `AGENTS.md` and `RR_Database/favorites/`.
 - **2027-01-01 — Home page music: background noise removed.** `public/home-music.mp3` was cleaned of its steady hiss, most strongly at the start and the end; the notes, the timing, and the 36-second length are the same. The studio-quality file is `RR_Database/science-tree/science-tree-2027-01-01-music.wav`.
